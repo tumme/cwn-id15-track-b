@@ -28,6 +28,7 @@ const CONFIG = {
     sub: "ข้อ 2 · Track B · ข้อความ", title: "ผลการวิเคราะห์อารมณ์ลูกค้า",
     rules: { R1: "ข้อความเชิงลบ", R2: "คำถาม", R3: "ไม่มั่นใจ", R4: "ใช้ไม่ได้" },
     cats: ["pos", "neu", "neg", "q"],
+    catLabels: { pos: "เชิงบวก", neu: "กลางๆ", neg: "เชิงลบ", q: "คำถาม" },
     catOf: (a) => a.label,
     distTitle: "ป้ายอารมณ์",
     fields: (a) => [["label", orDash(a.label)], ["conf", `${n(a.conf_pct)}%`], ["ความยาว L", n(a.text_len)]],
@@ -88,6 +89,7 @@ const CONFIG = {
     sub: "ข้อ 7 · Track A · ภาพ", title: "ผลการตรวจอุปกรณ์ความปลอดภัย",
     rules: { R1: "หมวกนิรภัย", R2: "หน้ากาก", R3: "เสื้อสะท้อนแสง", R4: "จำนวนคน" },
     cats: ["NH", "NM", "NV"],
+    catLabels: { NH: "ไม่สวมหมวก", NM: "ไม่สวมหน้ากาก", NV: "ไม่สวมเสื้อ" },
     counts: (a) => ({ NH: n(a.NH), NM: n(a.NM), NV: n(a.NV) }),
     distTitle: "การฝ่าฝืน (NH หมวก · NM หน้ากาก · NV เสื้อ)",
     fields: (a) => [["คน P", n(a.P)], ["ไม่สวมหมวก NH", n(a.NH)], ["ไม่สวมหน้ากาก NM", n(a.NM)], ["ไม่สวมเสื้อ NV", n(a.NV)], ["NV/P", pct(n(a.NV), n(a.P))]],
@@ -124,11 +126,19 @@ const CONFIG = {
 const CFG = CONFIG[PID];
 const RULE_KEYS = ["R1", "R2", "R3", "R4"];
 const LEVEL_COLOR = { WARN: "var(--warn)", ALERT: "var(--red)", INVALID: "var(--muted)" };
+const STATUS_TH = { OK: "ปกติ", WARN: "ต้องดู", ALERT: "จัดการทันที", INVALID: "ไม่ผ่านเงื่อนไข", ERROR: "ผิดพลาด", PENDING: "รอคิว", QUEUED: "รอคิว", PROCESSING: "กำลังวิเคราะห์", FAILED: "ล้มเหลว" };
+const StatusTag = ({ s }) => (
+  <span className={`st ${s}`}>
+    {STATUS_TH[s] || s}
+    <em className="st-code">{s}</em>
+  </span>
+);
+const SENTI = { pos: ["เชิงบวก", "pos"], neu: ["กลางๆ", "neu"], neg: ["เชิงลบ", "neg"], q: ["คำถาม", "q"] };
 const BOX_COLORS = {
-  car: "#111111", bus: "#c98a12", truck: "#ee3b3b",
-  RBC: "#ee3b3b", WBC: "#111111", Platelets: "#c98a12", rbc: "#ee3b3b", wbc: "#111111", plt: "#c98a12",
-  person: "#111111", Person: "#111111", no_hardhat: "#ee3b3b", "NO-Hardhat": "#ee3b3b", no_mask: "#c98a12", "NO-Mask": "#c98a12", no_vest: "#ee3b3b", "NO-Safety Vest": "#ee3b3b",
-  cola: "#ee3b3b", fanta: "#c98a12", sprite: "#111111",
+  car: "#1a73e8", bus: "#f9ab00", truck: "#d93025",
+  RBC: "#d93025", WBC: "#1a73e8", Platelets: "#f9ab00", rbc: "#d93025", wbc: "#1a73e8", plt: "#f9ab00",
+  person: "#1a73e8", Person: "#1a73e8", no_hardhat: "#d93025", "NO-Hardhat": "#d93025", no_mask: "#f9ab00", "NO-Mask": "#f9ab00", no_vest: "#d93025", "NO-Safety Vest": "#d93025",
+  cola: "#d93025", fanta: "#f9ab00", sprite: "#1a73e8",
 };
 
 function viewOf(it) {
@@ -162,7 +172,7 @@ function AnnotatedImage({ item, maxWidth = 52, showLabels = false }) {
         <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
           {visibleBoxes.map((b, idx) => {
             const [x1, y1, x2, y2] = b.xyxy || [0, 0, 0, 0];
-            const color = BOX_COLORS[b.cls] || "#ee3b3b";
+            const color = BOX_COLORS[b.cls] || "#d93025";
             return (
               <g key={idx}>
                 <rect x={x1} y={y1} width={Math.max(1, x2 - x1)} height={Math.max(1, y2 - y1)} fill="none" stroke={color} strokeWidth={showLabels ? 3 : 6} />
@@ -224,9 +234,9 @@ function LollipopChart({ counts }) {
 
   return (
     <svg className="lolli" viewBox="0 0 400 170" preserveAspectRatio="none">
-      <line x1="0" y1={base - h(avg)} x2={W} y2={base - h(avg)} stroke="#999" strokeDasharray="3 4" strokeWidth="1" />
-      <rect x="0" y={base - h(avg) - 9} width="64" height="18" rx="4" fill="#111" />
-      <text x="32" y={base - h(avg) + 4} fontSize="10" fill="#fff" textAnchor="middle" fontFamily="Inter">
+      <line x1="0" y1={base - h(avg)} x2={W} y2={base - h(avg)} stroke="#9aa0a6" strokeDasharray="3 4" strokeWidth="1" />
+      <rect x="0" y={base - h(avg) - 9} width="64" height="18" rx="4" fill="#1967d2" />
+      <text x="32" y={base - h(avg) + 4} fontSize="10" fill="#fff" textAnchor="middle" fontFamily="Roboto">
         เฉลี่ย {avg.toFixed(1)}
       </text>
       {keys.map((k, i) => {
@@ -235,21 +245,21 @@ function LollipopChart({ counts }) {
         const y = base - h(vals[i]);
         return (
           <g key={k}>
-            <line x1={x} y1={y} x2={x} y2={base} stroke={isTop ? "var(--red)" : "#555"} strokeWidth={isTop ? 2 : 1.4} />
+            <line x1={x} y1={y} x2={x} y2={base} stroke={isTop ? "var(--red)" : "#5f6368"} strokeWidth={isTop ? 2 : 1.4} />
             {isTop ? (
               <g>
                 <circle cx={x} cy={y} r="9" fill="var(--red)" />
-                <text x={x} y={y + 3.5} fontSize="9.5" fill="#fff" textAnchor="middle" fontFamily="Inter" fontWeight="600">
+                <text x={x} y={y + 3.5} fontSize="9.5" fill="#fff" textAnchor="middle" fontFamily="Roboto" fontWeight="600">
                   {vals[i]}
                 </text>
               </g>
             ) : (
-              <circle cx={x} cy={y} r="3.5" fill="#555" />
+              <circle cx={x} cy={y} r="3.5" fill="#5f6368" />
             )}
-            <text x={x} y={H - 16} fontSize="10" fill="#8c8c8c" textAnchor="middle" fontFamily="Inter">
+            <text x={x} y={H - 16} fontSize="10" fill="#5f6368" textAnchor="middle" fontFamily="Roboto">
               {k}
             </text>
-            <text x={x} y={H - 3} fontSize="10" fill="#111" textAnchor="middle" fontFamily="Inter">
+            <text x={x} y={H - 3} fontSize="10" fill="#202124" textAnchor="middle" fontFamily="Roboto">
               {vals[i]}
             </text>
           </g>
@@ -272,7 +282,7 @@ function Fields({ fields }) {
 }
 
 function Reasons({ reasons }) {
-  if (!reasons.length) return <span style={{ color: "var(--muted)", fontSize: 12 }}>ไม่ติดกฎ</span>;
+  if (!reasons.length) return <span className="pass">✓ ผ่านทุกกฎ</span>;
   return (
     <div style={{ display: "grid", gap: 3 }}>
       {reasons.map((r, i) => (
@@ -292,10 +302,10 @@ const clip = (s, max) => {
 
 const PORTRAIT_PIDS = new Set([3, 4, 8]);
 const LEGEND_BY_PID = {
-  1: [["car", "#111111"], ["bus", "#c98a12"], ["truck", "#ee3b3b"]],
-  7: [["person", "#111111"], ["NO-Hardhat", "#ee3b3b"], ["NO-Mask", "#c98a12"], ["NO-Vest", "#ee3b3b"]],
-  9: [["RBC", "#ee3b3b"], ["WBC", "#111111"], ["Platelets", "#c98a12"]],
-  10: [["cola", "#ee3b3b"], ["fanta", "#c98a12"], ["sprite", "#111111"]],
+  1: [["car", "#1a73e8"], ["bus", "#f9ab00"], ["truck", "#d93025"]],
+  7: [["person", "#1a73e8"], ["NO-Hardhat", "#d93025"], ["NO-Mask", "#f9ab00"], ["NO-Vest", "#d93025"]],
+  9: [["RBC", "#d93025"], ["WBC", "#1a73e8"], ["Platelets", "#f9ab00"]],
+  10: [["cola", "#d93025"], ["fanta", "#f9ab00"], ["sprite", "#1a73e8"]],
 };
 
 function CardInsights({ it }) {
@@ -441,8 +451,8 @@ function CardInsights({ it }) {
     return (
       <div style={{ display: "grid", gap: 8 }}>
         <div className="tag-row">
-          <span className={`tag-pill ${a.label === "neg" ? "red" : "dark"}`}>{orDash(a.label)}</span>
-          <span className="tag-pill">conf {conf}%</span>
+          <span className={`senti ${SENTI[a.label]?.[1] || ""}`} title={`label=${a.label}`}>{SENTI[a.label]?.[0] || orDash(a.label)}</span>
+          <span className="conf-txt">มั่นใจ {conf}%</span>
         </div>
         <div className="meter-wrap">
           <div className="meter-track"><i className={conf < 70 ? "red" : ""} style={{ width: `${Math.min(100, conf)}%` }} /></div>
@@ -483,6 +493,7 @@ function CardInsights({ it }) {
 
 export default function ResultsPage() {
   const [items, setItems] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const [user, setUser] = useState(null);
   const [fStatus, setFStatus] = useState("all");
   const [fCat, setFCat] = useState("all");
@@ -494,6 +505,7 @@ export default function ResultsPage() {
   const [quickSending, setQuickSending] = useState(false);
 
   async function clearAll() {
+    if (!window.confirm("ลบผลการตรวจทั้งหมด? ย้อนกลับไม่ได้")) return;
     await fetch("/api/results", { method: "DELETE" });
     load();
   }
@@ -547,6 +559,7 @@ export default function ResultsPage() {
     const data = await res.json();
     setItems(data.items || []);
     setUser(data.user || null);
+    setLoaded(true);
   }, []);
 
   useEffect(() => {
@@ -585,11 +598,11 @@ export default function ResultsPage() {
   }, [doneItems]);
 
   const statusRows = [
-    ["OK", "ปกติ", "var(--ink)"],
-    ["WARN", "ต้องดู", "#c98a12"],
+    ["OK", "ปกติ", "var(--green)"],
+    ["WARN", "ต้องดู", "#f9ab00"],
     ["ALERT", "จัดการทันที", "var(--red)"],
     ["INVALID", "ไม่ผ่านเงื่อนไข", "var(--muted)"],
-    ["PENDING", "กำลังประมวลผล", "var(--red)"],
+    ["PENDING", "กำลังประมวลผล", "var(--primary)"],
   ];
 
   const chipKeys = CFG.cats || CFG.groups;
@@ -635,6 +648,12 @@ export default function ResultsPage() {
   }
 
   const needAction = byStatus("WARN") + byStatus("ALERT");
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") { setDetailItem(null); setModalItem(null); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const detail = (detailItem && enriched.find((x) => x.id === detailItem)) || null;
 
   return (
@@ -658,7 +677,6 @@ export default function ResultsPage() {
               <button
                 type="button"
                 className="pill"
-                style={{ background: "var(--red)" }}
                 disabled={quickSending}
                 onClick={() => quickRef.current?.click()}
               >
@@ -679,7 +697,6 @@ export default function ResultsPage() {
               <button
                 type="button"
                 className="pill"
-                style={{ background: "var(--red)" }}
                 disabled={quickSending}
                 onClick={() => quickRef.current?.click()}
               >
@@ -688,7 +705,7 @@ export default function ResultsPage() {
             </>
           )}
           {items.length > 0 && (
-            <button type="button" className="pill ghost" onClick={clearAll}>
+            <button type="button" className="pill ghost danger" onClick={clearAll}>
               ล้างรายการ
             </button>
           )}
@@ -703,14 +720,14 @@ export default function ResultsPage() {
           <span className="proc-dot" />
           <div style={{ fontSize: 13.5 }}>
             <b>กำลังประมวลผลด้วย AI…</b>{" "}
-            <span style={{ color: "#bbb", fontSize: 12.5 }}>
+            <span style={{ color: "var(--muted)", fontSize: 12.5 }}>
               เสร็จแล้ว {doneItems.length} / {items.length} รายการ (เหลือ {items.length - doneItems.length})
             </span>
           </div>
           <div className="proc-bar">
             <i style={{ width: `${Math.max(8, Math.round((doneItems.length / Math.max(items.length, 1)) * 100))}%` }} />
           </div>
-          <span style={{ fontFamily: "var(--mono)", fontSize: 12, color: "#ff8d8d" }}>
+          <span style={{ fontFamily: "var(--mono)", fontSize: 12, color: "var(--primary-ink)" }}>
             {Math.round((doneItems.length / Math.max(items.length, 1)) * 100)}%
           </span>
         </div>
@@ -721,9 +738,10 @@ export default function ResultsPage() {
         <div className="toolbar">
           <h3>รายการทั้งหมด ({filtered.length})</h3>
           <div className="chips">
+            <span className="chips-label">ประเภท</span>
             {["all", ...chipKeys].map((c) => (
               <button key={c} className={`chip ${fCat === c ? "active" : ""}`} onClick={() => setFCat(c)}>
-                {c === "all" ? "ทั้งหมด" : c}
+                {c === "all" ? "ทุกประเภท" : CFG.catLabels?.[c] || c}
               </button>
             ))}
           </div>
@@ -732,12 +750,30 @@ export default function ResultsPage() {
             <button type="button" className={view === "table" ? "active" : ""} onClick={() => setView("table")}>ตาราง</button>
           </div>
           <div className="search">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8c8c8c" strokeWidth="2.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f6368" strokeWidth="2.5">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ค้นหาชื่อไฟล์หรือข้อความ" />
           </div>
+        </div>
+        <div className="toolbar sub">
+          <div className="chips" role="group" aria-label="กรองตามสถานะ">
+            <span className="chips-label">สถานะ</span>
+            {[["all", "ทุกสถานะ", null, enriched.length], ...statusRows.map(([k, l, col]) => [k, l, col, k === "PENDING" ? items.length - doneItems.length : k === "INVALID" ? byStatus("INVALID") + byStatus("ERROR") : byStatus(k)])].map(([k, l, col, cnt]) => (
+              <button key={k} type="button" data-testid={`status-filter-${k}`} className={`chip ${fStatus === k ? "active" : ""}`} onClick={() => setFStatus(k)}>
+                {col && <i className="dot" style={{ background: col }} />}
+                {l} <span className="cnt">{cnt}</span>
+              </button>
+            ))}
+          </div>
+          {LEGEND_BY_PID[PID] && (
+            <div className="rc-legend">
+              {LEGEND_BY_PID[PID].map(([lbl, col]) => (
+                <span key={lbl}><i style={{ background: col }} />{lbl}</span>
+              ))}
+            </div>
+          )}
         </div>
 
         {view === "cards" ? (
@@ -773,23 +809,16 @@ export default function ResultsPage() {
                         )}
                         <span className="rc-seq">#{it.seq != null ? String(it.seq).padStart(2, "0") : "—"}</span>
                           <span className="rc-st">
-                            <span className={`st ${it.status}`}>{it.status}</span>
+                            <StatusTag s={it.status} />
                           </span>
                         </div>
-                        {LEGEND_BY_PID[PID] && (
-                          <div className="rc-legend">
-                            {LEGEND_BY_PID[PID].map(([lbl, col]) => (
-                              <span key={lbl}><i style={{ background: col }} />{lbl}</span>
-                            ))}
-                          </div>
-                        )}
                       </>
                     )}
                     <div className="rc-body">
                       <div className="rc-title">
                         <div style={{ cursor: "pointer", flex: 1 }} onClick={() => setDetailItem(it.id)}>
                           <div className="fname">
-                            {it.has_image ? it.item_name : `#${it.item_name} ${clip(it.input_text, 80)}`}
+                            {it.has_image ? it.item_name : clip(it.input_text, 120)}
                           </div>
                           <div className="fmeta">
                             {it.unit} · {it.urgent ? <span className="urg">ด่วน</span> : "ปกติ"}
@@ -797,7 +826,7 @@ export default function ResultsPage() {
                             {it.original_status && it.original_status !== it.status ? ` · เดิม ${it.original_status}` : ""}
                           </div>
                         </div>
-                        {!it.has_image && <span className={`st ${it.status}`}>{it.status}</span>}
+                        {!it.has_image && <StatusTag s={it.status} />}
                       </div>
 
                       <div className="rc-section">
@@ -814,7 +843,7 @@ export default function ResultsPage() {
                         )}
                       </div>
 
-                      {!isProc && (
+                      {!isProc && it.answer_json && (
                         <div className="rc-section">
                           <Reasons reasons={it._v.reasons} />
                         </div>
@@ -838,7 +867,7 @@ export default function ResultsPage() {
                 );
               })}
             </div>
-            {filtered.length === 0 && <div className="empty">ไม่พบรายการที่ตรงกับตัวกรอง</div>}
+            {filtered.length === 0 && <div className="empty">{!loaded ? "กำลังโหลด…" : items.length === 0 ? (user?.role === "staff" ? <>ยังไม่มีผลการตรวจ · <a href="/submit">ส่งชุดแรก →</a></> : "ยังไม่มีผลการตรวจ") : "ไม่พบรายการที่ตรงกับตัวกรอง"}</div>}
           </>
         ) : (
         <div style={{ overflowX: "auto" }}>
@@ -850,7 +879,7 @@ export default function ResultsPage() {
                 <th>ผลจากโมเดล</th>
                 <th>เหตุผล (R1–R4)</th>
                 <th>สถานะ</th>
-                <th className="hide-md">upstream</th>
+                <th className="hide-md">เครื่อง AI</th>
                 {user?.role === "reviewer" && <th>แก้ผล</th>}
               </tr>
             </thead>
@@ -860,6 +889,8 @@ export default function ResultsPage() {
                 return (
                   <tr
                     key={it.id}
+                    className="row-click"
+                    onClick={() => setDetailItem(it.id)}
                     data-testid="result-row"
                     data-item={it.item_name}
                     data-unit={it.unit}
@@ -881,7 +912,7 @@ export default function ResultsPage() {
                         )}
                         <div>
                           <div className="fname" style={{ maxWidth: 280 }}>
-                            {it.has_image ? it.item_name : `#${it.item_name} ${clip(it.input_text, 80)}`}
+                            {it.has_image ? it.item_name : clip(it.input_text, 120)}
                           </div>
                           <div className="fmeta">
                             {it.unit} · {it.urgent ? <span className="urg">ด่วน</span> : "ปกติ"}
@@ -894,7 +925,7 @@ export default function ResultsPage() {
                       {isProc ? (
                         <span style={{ color: "var(--muted)" }}>กำลังวิเคราะห์…</span>
                       ) : it.answer_json ? (
-                        <div style={{ display: "grid", gap: 4, maxWidth: 360, overflowWrap: "anywhere" }}>
+                        PID === 2 ? <CardInsights it={it} /> : <div style={{ display: "grid", gap: 4, maxWidth: 360, overflowWrap: "anywhere" }}>
                           <Fields fields={it._v.fields} />
                           {it._v.gen && <div style={{ fontSize: 12, color: "var(--ink-2)" }}>“{clip(it._v.gen, 90)}”</div>}
                         </div>
@@ -904,7 +935,7 @@ export default function ResultsPage() {
                     </td>
                     <td style={{ minWidth: 220 }}>{!isProc && <Reasons reasons={it._v.reasons} />}</td>
                     <td>
-                      <span className={`st ${it.status}`}>{it.status}</span>
+                      <StatusTag s={it.status} />
                       {it.original_status && it.original_status !== it.status && (
                         <span style={{ color: "var(--muted)", fontSize: 11, marginLeft: 6 }}>
                           (เดิม: {it.original_status})
@@ -918,7 +949,7 @@ export default function ResultsPage() {
                     </td>
                     {user?.role === "reviewer" && (
                       <td>
-                        <button data-testid="override-open" className="btn-secondary" style={{ whiteSpace: "nowrap" }} onClick={() => openOverride(it)}>
+                        <button data-testid="override-open" className="btn-secondary" style={{ whiteSpace: "nowrap" }} onClick={(e) => { e.stopPropagation(); openOverride(it); }}>
                           แก้ผล
                         </button>
                       </td>
@@ -928,7 +959,7 @@ export default function ResultsPage() {
               })}
             </tbody>
           </table>
-          {filtered.length === 0 && <div className="empty">ไม่พบรายการที่ตรงกับตัวกรอง</div>}
+          {filtered.length === 0 && <div className="empty">{!loaded ? "กำลังโหลด…" : items.length === 0 ? (user?.role === "staff" ? <>ยังไม่มีผลการตรวจ · <a href="/submit">ส่งชุดแรก →</a></> : "ยังไม่มีผลการตรวจ") : "ไม่พบรายการที่ตรงกับตัวกรอง"}</div>}
         </div>
         )}
       </div>
@@ -939,7 +970,7 @@ export default function ResultsPage() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
               <div>
                 <strong>{detail.has_image ? detail.item_name : `ข้อความ #${detail.item_name}`}</strong>
-                <span className={`badge badge-${detail.status}`} style={{ marginLeft: 8 }}>{detail.status}</span>
+                <span className={`badge badge-${detail.status}`} style={{ marginLeft: 8 }}>{STATUS_TH[detail.status] || ""} · {detail.status}</span>
                 {detail.width ? <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>ขนาด {detail.width}×{detail.height}px</div> : null}
               </div>
               <button className="btn-secondary" onClick={() => setDetailItem(null)}>ปิด</button>
@@ -955,17 +986,17 @@ export default function ResultsPage() {
             )}
             <div style={{ display: "grid", gap: 14 }}>
               <div>
-                <small style={{ color: "var(--muted)" }}>ผลจากโมเดล</small>
-                <Fields fields={detail._v.fields} />
+                <small style={{ color: "var(--muted)", display: "block", marginBottom: 4 }}>ผลจากโมเดล</small>
+                {PID === 2 ? <CardInsights it={detail} /> : <Fields fields={detail._v.fields} />}
               </div>
               {detail._v.gen != null && (
                 <div>
-                  <small style={{ color: "var(--muted)" }}>{CFG.genLabel}</small>
+                  <small style={{ color: "var(--muted)", display: "block", marginBottom: 4 }}>{CFG.genLabel}</small>
                   <div style={{ whiteSpace: "pre-wrap", fontSize: 14 }}>{detail._v.gen || "—"}</div>
                 </div>
               )}
               <div>
-                <small style={{ color: "var(--muted)" }}>เหตุผลของสถานะ</small>
+                <small style={{ color: "var(--muted)", display: "block", marginBottom: 4 }}>เหตุผลของสถานะ</small>
                 <Reasons reasons={detail._v.reasons} />
               </div>
               <details>

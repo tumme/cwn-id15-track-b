@@ -4,10 +4,10 @@ import { useRouter } from "next/navigation";
 import AppShell from "../../components/AppShell.js";
 
 const QUICK = [
-  { u: "staff1", label: "staff1 · ผู้ส่งงาน (U1)" },
-  { u: "staff2", label: "staff2 · ผู้ส่งงาน (U2)" },
-  { u: "reviewer1", label: "reviewer1 · ผู้ตรวจทาน" },
-  { u: "admin1", label: "admin1 · ผู้ดูแลระบบ" },
+  { u: "staff1", role: "ผู้ส่งงาน · เขต U1" },
+  { u: "staff2", role: "ผู้ส่งงาน · เขต U2" },
+  { u: "reviewer1", role: "ผู้ตรวจทาน · ทุกเขต" },
+  { u: "admin1", role: "ผู้ดูแลระบบ" },
 ];
 
 export default function LoginPage() {
@@ -17,15 +17,16 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function onSubmit(e) {
-    e.preventDefault();
+  async function onSubmit(e, creds) {
+    e?.preventDefault();
+    const body = creds || { username, password };
     setError("");
     setLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify(body),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -44,7 +45,7 @@ export default function LoginPage() {
 
   return (
     <AppShell narrow>
-      <div style={{ maxWidth: 460, margin: "32px auto" }}>
+      <div className="login-wrap">
         <div className="page-head">
           <div>
             <small>ข้อ 2 · Track B · สิทธิ์การใช้งาน 3 บทบาท (G12)</small>
@@ -52,7 +53,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <section className="tile" style={{ minHeight: "auto" }}>
+        <section className="tile login-card">
           <form onSubmit={onSubmit} style={{ display: "grid", gap: 14 }}>
             <label style={{ display: "grid", gap: 6, fontSize: 13 }}>
               ชื่อผู้ใช้
@@ -90,20 +91,25 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid var(--line)" }}>
-            <div style={{ fontSize: 11.5, color: "var(--muted)", marginBottom: 8 }}>
-              คลิกเพื่อกรอกบัญชีทดสอบ (รหัสผ่าน: <code>Hw-test-pass</code>)
+          <div className="quick-login">
+            <div className="ql-title">
+              หรือเข้าด้วยบัญชีทดสอบ (รหัสผ่าน <code>Hw-test-pass</code>)
             </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            <div className="ql-grid">
               {QUICK.map((q) => (
                 <button
                   key={q.u}
                   type="button"
-                  className="btn-secondary"
-                  style={{ fontSize: 11.5, padding: "4px 10px" }}
-                  onClick={() => { setUsername(q.u); setPassword("Hw-test-pass"); setError(""); }}
+                  className="ql-btn"
+                  disabled={loading}
+                  onClick={() => {
+                    setUsername(q.u);
+                    setPassword("Hw-test-pass");
+                    onSubmit(null, { username: q.u, password: "Hw-test-pass" });
+                  }}
                 >
-                  {q.label}
+                  <b>{q.u}</b>
+                  <small>{q.role}</small>
                 </button>
               ))}
             </div>

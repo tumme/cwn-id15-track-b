@@ -38,7 +38,12 @@ export default function SubmitPage() {
   const lines = text.split(/\r?\n/).filter((l) => l.length > 0);
   const lim = urgent ? MAX_URG : MAX;
   const n = lines.length;
-  const overLen = lines.filter((l) => l.length > 500).length;
+  // count code points like the server (unicodeLength), not UTF-16 units
+  const longLines = lines.map((l, i) => (Array.from(l).length > 500 ? i + 1 : 0)).filter(Boolean);
+  const overLen = longLines.length;
+  let clientErr = "";
+  if (n > lim) clientErr = urgent ? `งานด่วนส่งได้ไม่เกิน ${MAX_URG} ข้อความ · ลบออก ${n - lim} บรรทัด หรือยกเลิกงานด่วน` : `ส่งได้ไม่เกิน ${MAX} ข้อความต่อชุด · ลบออก ${n - lim} บรรทัด`;
+  else if (overLen) clientErr = `บรรทัดที่ ${longLines.slice(0, 5).join(", ")}${overLen > 5 ? " …" : ""} ยาวเกิน 500 ตัวอักษร`;
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -61,6 +66,8 @@ export default function SubmitPage() {
       }
       setText("");
       router.push("/results");
+    } catch {
+      setError("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ · ลองอีกครั้ง");
     } finally {
       setSending(false);
     }
@@ -79,14 +86,14 @@ export default function SubmitPage() {
         <section className="tile">
           <div className="t-head">
             <div className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1967d2" strokeWidth="2.4">
                 <path d="M4 6h16M4 12h16M4 18h10" />
               </svg>
             </div>
-            <h3>ป้อนชุดข้อความ</h3>
+            <h3>1. ใส่ข้อความ</h3>
             <span className="r">1 บรรทัด / รายการ</span>
           </div>
-          <div className="t-sub">1 บรรทัดต่อ 1 ข้อความ · ระบบจะแยกอารมณ์ (pos / neu / neg / q) และความมั่นใจอัตโนมัติ</div>
+          <div className="t-sub">1 บรรทัดต่อ 1 ข้อความ · ระบบจะแยกอารมณ์ (เชิงบวก / กลางๆ / เชิงลบ / คำถาม) และความมั่นใจอัตโนมัติ</div>
           <label
             className={`drop ${drag ? "drag" : ""}`}
             style={{ minHeight: 112, marginTop: 14 }}
@@ -109,17 +116,13 @@ export default function SubmitPage() {
               <span>รองรับหลายไฟล์ .txt พร้อมกัน (1 บรรทัดต่อ 1 ข้อความ)</span>
             </div>
           </label>
-          {loadedFiles.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10, alignItems: "center" }}>
-              {loadedFiles.map((fn, i) => (
-                <span key={i} className="tag-pill">{fn}</span>
-              ))}
-              <button
-                type="button"
-                className="btn-secondary"
-                style={{ padding: "2px 9px", fontSize: 11 }}
-                onClick={() => { setText(""); setLoadedFiles([]); }}
-              >
+          {(loadedFiles.length > 0 || n > 0) && (
+            <div className="thumbs-head">
+              <span>
+                {n} บรรทัด
+                {loadedFiles.length > 0 && <> · จากไฟล์ {loadedFiles.map((fn, i) => <span key={i} className="tag-pill">{fn}</span>)}</>}
+              </span>
+              <button type="button" className="link-btn" onClick={() => { setText(""); setLoadedFiles([]); setError(""); }}>
                 ล้างทั้งหมด
               </button>
             </div>
@@ -136,20 +139,20 @@ export default function SubmitPage() {
         <section className="tile">
           <div className="t-head">
             <div className="ico">
-              <svg viewBox="0 0 24 24" fill="#111">
+              <svg viewBox="0 0 24 24" fill="#1967d2">
                 <rect x="4" y="4" width="7" height="7" />
                 <rect x="13" y="4" width="7" height="7" />
                 <rect x="4" y="13" width="7" height="7" />
-                <rect x="13" y="13" width="7" height="7" fill="#ee3b3b" />
+                <rect x="13" y="13" width="7" height="7" fill="#d93025" />
               </svg>
             </div>
-            <h3>ชุดนี้</h3>
-            <span className="r">{lim} max</span>
+            <h3>2. ตรวจแล้วส่ง</h3>
+            <span className="r">สูงสุด {lim}</span>
           </div>
 
           <div className="counter">
-            <b>{n}</b>
-            <span>ข้อความ</span>
+            <b style={{ color: n > lim ? "var(--red)" : undefined }}>{n}</b>
+            <span>/ {lim} ข้อความ</span>
           </div>
 
           <div className="cbar">
@@ -160,7 +163,7 @@ export default function SubmitPage() {
 
           <div className="rules">
             <div>ความยาวสูงสุดต่อข้อความ<b>500 ตัวอักษร</b></div>
-            <div>เกินความยาว<b style={{ color: overLen ? "var(--red)" : undefined }}>{overLen}</b></div>
+            <div>บรรทัดที่ยาวเกิน<b style={{ color: overLen ? "var(--red)" : undefined }}>{overLen}</b></div>
           </div>
 
           <label className={`urgent ${urgent ? "on" : ""}`}>
@@ -172,17 +175,18 @@ export default function SubmitPage() {
                 style={{ width: 18, height: 18, accentColor: "var(--red)", cursor: "pointer", flex: "none" }}
               />
               <div>
-                <strong>งานด่วน (G3 · ลัดคิว 4:1)</strong>
-                <small>ข้อความร้องเรียนเร่งด่วน · ไม่เกิน 5 ข้อความ</small>
+                <strong>งานด่วน · ลัดคิวก่อนงานปกติ</strong>
+                <small>ข้อความร้องเรียนเร่งด่วน · ไม่เกิน {MAX_URG} ข้อความ (G3 · 4:1)</small>
               </div>
             </label>
 
-          <div className="err" data-testid="submit-error">{error}</div>
+          <div className="err" data-testid="submit-error" role="alert">{error || clientErr}</div>
 
           <button data-testid="submit-send" type="submit" className="go" disabled={sending || n === 0}>
             <span>{sending ? "กำลังส่ง…" : n > 0 ? `ส่งชุดข้อความ ${n} รายการ${urgent ? " · ด่วน" : ""}` : "กรอกข้อความก่อนส่ง"}</span>
             <span className="arr">→</span>
           </button>
+          <div className="go-hint">ส่งแล้วจะพาไปหน้าผลการตรวจ ดูความคืบหน้าได้ทันที</div>
         </section>
       </form>
     </AppShell>

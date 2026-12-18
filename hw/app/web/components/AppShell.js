@@ -77,14 +77,14 @@ export default function AppShell({ children, requiredRoles, narrow = false }) {
       <nav className="nav">
         <Link href={user?.role === "admin" ? "/telemetry" : "/submit"} className="brand">
           <div className="ico">
-            <svg viewBox="0 0 24 24" fill="#111">
+            <svg viewBox="0 0 24 24" fill="#1967d2">
               <path d="M4 5h16v11H7l-3 3V5Z"/>
             </svg>
           </div>
           VoiceOfCustomer
         </Link>
 
-        <div className="nav-links">
+        {user && <div className="nav-links">
           {user?.role === "staff" && (
             <>
               <Link href="/submit" className={pathname === "/submit" ? "active" : ""}>
@@ -116,7 +116,7 @@ export default function AppShell({ children, requiredRoles, narrow = false }) {
               Before &amp; After
             </Link>
           )}
-        </div>
+        </div>}
 
         <div className="nav-right">
           {user ? (
@@ -144,7 +144,7 @@ export default function AppShell({ children, requiredRoles, narrow = false }) {
                 </button>
               </>
             )
-          ) : (
+          ) : pathname === "/login" ? null : (
             <Link href="/login" className="btn-out">
               เข้าสู่ระบบ
             </Link>

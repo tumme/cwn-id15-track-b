@@ -2,15 +2,23 @@
 import { useEffect, useState } from "react";
 import AppShell from "../../components/AppShell";
 
+const TARGET_TH = { "Higher is better": "ยิ่งสูงยิ่งดี", "Lower is better": "ยิ่งต่ำยิ่งดี" };
+
 export default function ComparePage() {
   const [data, setData] = useState(null);
+  const [failed, setFailed] = useState(false);
   const [filter, setFilter] = useState("all");
 
   useEffect(() => {
-    fetch("/api/compare").then((r) => r.json()).then(setData).catch(() => {});
+    fetch("/api/compare")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(setData)
+      .catch(() => setFailed(true));
   }, []);
 
-  const samples = (data?.samples || []).filter((s) => {
+  const all = data?.samples || [];
+  const fixedCount = all.filter((s) => !s.before_ok && s.after_ok).length;
+  const samples = all.filter((s) => {
     if (filter === "fixed") return !s.before_ok && s.after_ok;
     if (filter === "other") return s.before_ok || !s.after_ok;
     return true;
@@ -18,31 +26,25 @@ export default function ComparePage() {
 
   return (
     <AppShell requiredRoles={["staff", "reviewer", "admin"]}>
-      <div className="page-head" style={{ marginBottom: 20 }}>
+      <div className="page-head">
         <div>
-          <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600, letterSpacing: ".04em", textTransform: "uppercase" }}>
-            Model Evaluation · Before vs After Training
-          </div>
-          <h1 style={{ margin: "4px 0 6px", fontSize: 26, fontWeight: 700 }}>
-            {data ? data.problem : "Before & After"}
-          </h1>
+          <small>ผลโมเดล · ก่อนเทรน เทียบ หลังเทรน</small>
+          <h1>{data ? data.problem : "Before & After"}</h1>
           {data && (
-            <div style={{ fontSize: 13.5, color: "var(--muted)" }}>
+            <div className="cmp-sub">
               {data.subtitle} · <b>{data.gpu}</b>
+              <br />
+              ชุดทดสอบ: <b>{data.eval_set}</b>
             </div>
           )}
         </div>
       </div>
 
       {!data ? (
-        <div className="tile" style={{ padding: 32, textAlign: "center", color: "var(--muted)" }}>กำลังโหลดผลเปรียบเทียบ…</div>
+        <div className="panel empty">{failed ? "โหลดผลเปรียบเทียบไม่สำเร็จ" : "กำลังโหลดผลเปรียบเทียบ…"}</div>
       ) : (
         <>
-          <div style={{ fontSize: 12.5, color: "var(--muted)", marginBottom: 14 }}>
-            ชุดทดสอบ: <b>{data.eval_set}</b>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 14, marginBottom: 22 }}>
+          <div className="cmp-metrics">
             {data.metrics.map((m) => {
               const delta = m.after - m.before;
               const improved = m.lower_is_better ? delta < 0 : delta > 0;
@@ -51,114 +53,80 @@ export default function ComparePage() {
               const fmt = (v) => (m.unit ? `${v.toFixed(1)}${m.unit}` : v.toFixed(4));
               const deltaTxt = `${delta >= 0 ? "+" : ""}${m.unit ? delta.toFixed(1) + m.unit : delta.toFixed(4)}`;
               return (
-                <div key={m.name} className="tile" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 10 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                    <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>{m.name}</span>
-                    <span
-                      style={{
-                        fontSize: 11.5, fontWeight: 700, padding: "2px 8px", borderRadius: 999,
-                        background: improved ? "#E6F4EA" : "#FEF7E0",
-                        color: improved ? "#137333" : "#B06000",
-                      }}
-                    >
-                      {deltaTxt}
-                    </span>
+                <div key={m.name} className="kpi-card cmp-card">
+                  <div className="cmp-head">
+                    <span>{m.name}</span>
+                    <span className={`badge ${improved ? "badge-OK" : "badge-WARN"}`}>{deltaTxt}</span>
                   </div>
-
-                  <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-                    <span style={{ fontSize: 14, color: "var(--muted)", textDecoration: "line-through" }}>{fmt(m.before)}</span>
-                    <span style={{ fontSize: 14, color: "var(--muted)" }}>→</span>
-                    <span style={{ fontSize: 22, fontWeight: 700, color: improved ? "#137333" : "#1A73E8" }}>{fmt(m.after)}</span>
+                  <div className="cmp-val">
+                    <s>{fmt(m.before)}</s>
+                    <span>→</span>
+                    <b style={{ color: improved ? "var(--green)" : "var(--primary)" }}>{fmt(m.after)}</b>
                   </div>
-
-                  <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11, color: "var(--muted)" }}>
-                      <span style={{ width: 44 }}>Before</span>
-                      <div style={{ flex: 1, height: 7, background: "#E8EAED", borderRadius: 999, overflow: "hidden" }}>
-                        <div style={{ width: `${beforePct}%`, height: "100%", background: "#9AA0A6", borderRadius: 999 }} />
-                      </div>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11, color: "var(--ink)", fontWeight: 600 }}>
-                      <span style={{ width: 44 }}>After</span>
-                      <div style={{ flex: 1, height: 7, background: "#E8EAED", borderRadius: 999, overflow: "hidden" }}>
-                        <div style={{ width: `${afterPct}%`, height: "100%", background: improved ? "#34A853" : "#4285F4", borderRadius: 999 }} />
-                      </div>
-                    </div>
+                  <div className="cmp-bars">
+                    <span>ก่อน</span>
+                    <span className="meter-track"><i style={{ width: `${beforePct}%`, background: "var(--faint)" }} /></span>
+                    <span>หลัง</span>
+                    <span className="meter-track"><i style={{ width: `${afterPct}%`, background: improved ? "var(--green)" : "var(--primary)" }} /></span>
                   </div>
-
-                  <div style={{ fontSize: 11, color: "var(--muted)" }}>เกณฑ์: {m.target}</div>
+                  <div className="cmp-target">เกณฑ์: {TARGET_TH[m.target] || m.target}</div>
                 </div>
               );
             })}
           </div>
 
-          <div className="tile" style={{ padding: 18 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
-              <div>
-                <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>ตัวอย่างผลทำนายจริง (Before vs After)</h2>
-                <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>
-                  เปรียบเทียบคำตอบของโมเดลก่อนเทรน กับโมเดลหลังเทรน 2× NVIDIA L4 บนชุดทดสอบเดียวกัน
-                </div>
+          <div className="panel">
+            <div className="toolbar">
+              <div style={{ marginRight: "auto" }}>
+                <h3>ตัวอย่างผลทำนายจริง</h3>
+                <div className="hint">คำตอบของโมเดลก่อนเทรน เทียบกับหลังเทรน บนชุดทดสอบเดียวกัน</div>
               </div>
-              <div style={{ display: "flex", gap: 6 }}>
+              <div className="chips">
                 {[
-                  ["all", `ทั้งหมด (${data.samples.length})`],
-                  ["fixed", `หลังเทรนแก้ถูก (${data.samples.filter((s) => !s.before_ok && s.after_ok).length})`],
-                  ["other", "รายการอื่น"],
-                ].map(([k, lbl]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => setFilter(k)}
-                    className={filter === k ? "btn" : "btn-secondary"}
-                    style={{ padding: "5px 12px", fontSize: 12 }}
-                  >
-                    {lbl}
+                  ["all", "ทั้งหมด", all.length],
+                  ["fixed", "หลังเทรนแก้ถูก", fixedCount],
+                  ["other", "รายการอื่น", all.length - fixedCount],
+                ].map(([k, lbl, cnt]) => (
+                  <button key={k} type="button" onClick={() => setFilter(k)} className={`chip ${filter === k ? "active" : ""}`}>
+                    {lbl} <span className="cnt">{cnt}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             <div style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+              <table>
                 <thead>
-                  <tr style={{ borderBottom: "1px solid var(--line)", textAlign: "left", color: "var(--muted)", fontSize: 12 }}>
-                    <th style={{ padding: "8px 10px" }}>อินพุต</th>
-                    <th style={{ padding: "8px 10px" }}>เฉลยจริง</th>
-                    <th style={{ padding: "8px 10px" }}>Before (Baseline)</th>
-                    <th style={{ padding: "8px 10px" }}>After (Trained 2× L4)</th>
+                  <tr>
+                    <th>อินพุต</th>
+                    <th>เฉลยจริง</th>
+                    <th>ก่อนเทรน (Baseline)</th>
+                    <th>หลังเทรน</th>
                   </tr>
                 </thead>
                 <tbody>
                   {samples.map((s) => (
-                    <tr key={s.id} style={{ borderBottom: "1px solid var(--line)" }}>
-                      <td style={{ padding: "10px", maxWidth: 280, wordBreak: "break-word" }}>{s.input}</td>
-                      <td style={{ padding: "10px", fontWeight: 600 }}>{s.truth}</td>
-                      <td style={{ padding: "10px" }}>
-                        <span style={{
-                          display: "inline-block", padding: "3px 8px", borderRadius: 6, fontSize: 12,
-                          background: s.before_ok ? "#E6F4EA" : "#FCE8E6",
-                          color: s.before_ok ? "#137333" : "#C5221F",
-                        }}>
+                    <tr key={s.id}>
+                      <td style={{ maxWidth: 280, wordBreak: "break-word" }}>{s.input}</td>
+                      <td style={{ fontWeight: 500 }}>{s.truth}</td>
+                      <td>
+                        <span className={`badge ${s.before_ok ? "badge-OK" : "badge-ALERT"}`}>
                           {s.before_ok ? "✓ " : "✗ "}{s.before}
                         </span>
-                        <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>{s.before_ms} ms</div>
+                        <div className="ms">{s.before_ms} ms</div>
                       </td>
-                      <td style={{ padding: "10px" }}>
-                        <span style={{
-                          display: "inline-block", padding: "3px 8px", borderRadius: 6, fontSize: 12, fontWeight: 600,
-                          background: s.after_ok ? "#E6F4EA" : "#FEF7E0",
-                          color: s.after_ok ? "#137333" : "#B06000",
-                        }}>
+                      <td>
+                        <span className={`badge ${s.after_ok ? "badge-OK" : "badge-WARN"}`}>
                           {s.after_ok ? "✓ " : "✗ "}{s.after}
                         </span>
-                        <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>{s.after_ms} ms</div>
+                        <div className="ms">{s.after_ms} ms</div>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            {samples.length === 0 && <div className="empty">ไม่มีรายการในตัวกรองนี้</div>}
           </div>
         </>
       )}
