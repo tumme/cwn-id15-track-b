@@ -5,7 +5,7 @@
 เลขผู้สอบ: 15
 repository นี้: แทร็ก B ข้อ 2 VoiceOfCustomer
 
-แทร็ก A: ข้อ <เลขข้อA> <ชื่อโจทย์A>
+แทร็ก A: ข้อ 7 SiteGate
 github.com/tumme/cwn-id15-track-a
 
 แทร็ก B: ข้อ 2 VoiceOfCustomer
@@ -25,5 +25,5 @@ docker compose up -d --build
 
 ## ข้อมูลแทร็ก B
 - กลุ่มโจทย์: ข้อ 2 · 3 · 4 · 5 · 6 · 8 (Qwen3 LoRA/QLoRA + vLLM)
-- ป้ายเครื่อง (`STUDENT_TAG`): `hw-15b-<nonce6>`
+- ป้ายเครื่อง (`STUDENT_TAG`): `hw-15b-msa8j5`
 - Fine-grained token name: `hw-evidence-15b`
