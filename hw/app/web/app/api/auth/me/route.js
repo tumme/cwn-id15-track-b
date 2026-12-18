@@ -4,10 +4,10 @@ import { getSession } from "../../../../lib/auth.js";
 export async function GET() {
   const user = await getSession();
   const stamp = {
-    tag: process.env.STUDENT_TAG || "hw-15a-000000",
+    tag: process.env.STUDENT_TAG || "hw-15b-msa8j5",
     aiMode: process.env.AI_MODE || "mock",
     commit: process.env.GIT_COMMIT_SHORT || "dev",
-    instanceId: process.env.VAST_INSTANCE_ID || "",
+    instanceId: process.env.MODAL_TASK_ID || "",
     utc: new Date().toISOString(),
   };
   return NextResponse.json({
