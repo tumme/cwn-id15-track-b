@@ -88,8 +88,14 @@ def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_
 
     # ---- evidence repo + recorder (first job on the machine) ----
     tok = os.environ["GH_EVIDENCE_TOKEN"]
-    subprocess.run(["git", "clone", "-q", "--branch", "evidence-live", "--single-branch",
-                    f"https://x-access-token:{tok}@github.com/{REPO}.git", EVI], check=True)
+    for attempt in range(6):  # container networking can be briefly down at start; never echo the token-bearing URL
+        if subprocess.run(["git", "clone", "-q", "--branch", "evidence-live", "--single-branch",
+                           f"https://x-access-token:{tok}@github.com/{REPO}.git", EVI]).returncode == 0:
+            break
+        shutil.rmtree(EVI, ignore_errors=True)
+        time.sleep(10)
+    else:
+        raise RuntimeError("git clone of evidence-live failed 6 times")
     os.makedirs(FRAMES, exist_ok=True)
     inst = {"platform": "modal", "task_id": task_id, "label": TAG, "gpu": "A10G:2", "gpu_count": 2, "cpu": 16,
             "memory_mb": 65536, "image": "debian_slim py3.11 + vllm", "start_utc": utc()}
