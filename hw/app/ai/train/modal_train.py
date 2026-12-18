@@ -148,7 +148,7 @@ def main():
                 print(f"[UPSAMPLE] Added {len(q_only) * (args.upsample_q - 1)} rare 'q' rows -> total train={len(train_raw)}", flush=True)
 
     base_model = AutoModelForCausalLM.from_pretrained(
-        model_id, dtype=torch.bfloat16, device_map={"": local_rank}
+        model_id, dtype=torch.bfloat16, device_map={"": f"cuda:{local_rank}"}
     )
 
     before_metrics = None
