@@ -1,0 +1,275 @@
+"""
+Track B (Problem 02 · VoiceOfCustomer) — Multi-GPU 2× NVIDIA L4 DDP LoRA training
++ Before vs After validation Macro-F1 comparison on Modal.
+
+Usage (rehearsal):
+    modal run hw/app/ai/train/modal_train.py --nonce dryrun-voc --tag hw-15b-dry --name voc_rehearsal --max-samples 800 --epochs 2
+Usage (real T0):
+    modal run hw/app/ai/train/modal_train.py --nonce <NONCE> --tag hw-15b-<NONCE6> --name voc_t0 --max-samples 0 --epochs 2
+"""
+import os
+import subprocess
+import modal
+
+N_GPUS = 2
+
+TRAIN_WORKER_CODE = r'''
+import argparse, csv, hashlib, json, os, re, tarfile, time
+import torch
+import torch.distributed as dist
+from datasets import load_from_disk, concatenate_datasets
+from peft import LoraConfig, get_peft_model
+from sklearn.metrics import f1_score, accuracy_score
+from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments, TrainerCallback
+
+LABELS = ["pos", "neu", "neg", "q"]
+SYS_PROMPT = (
+    "คุณคือระบบจัดประเภทความเห็นลูกค้าภาษาไทย ตอบเป็น JSON รูปแบบเดียวเท่านั้น: "
+    '{"label":"pos|neu|neg|q"} โดย pos=ชม/พอใจ, neu=กลางๆ/ข่าว, neg=ตำหนิ/ไม่พอใจ, q=คำถาม'
+)
+
+def make_messages(text, label=None):
+    msgs = [
+        {"role": "system", "content": SYS_PROMPT},
+        {"role": "user", "content": str(text)[:500]},
+    ]
+    if label is not None:
+        msgs.append({"role": "assistant", "content": json.dumps({"label": label}, ensure_ascii=False)})
+    return msgs
+
+def parse_label(txt):
+    m = re.search(r'"label"\s*:\s*"(pos|neu|neg|q)"', txt)
+    if m:
+        return m.group(1)
+    for lb in LABELS:
+        if lb in txt.lower():
+            return lb
+    return "neu"
+
+@torch.no_grad()
+def eval_subset(model, tokenizer, val_ds, n_eval=100, tag="eval"):
+    model.eval()
+    preds, golds = [], []
+    subset = val_ds.select(range(min(n_eval, len(val_ds))))
+    for row in subset:
+        prompt = tokenizer.apply_chat_template(
+            make_messages(row["texts"]), tokenize=False, add_generation_prompt=True
+        )
+        inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=384).to(model.device)
+        out = model.generate(**inputs, max_new_tokens=16, do_sample=False, pad_token_id=tokenizer.eos_token_id)
+        gen = tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+        preds.append(parse_label(gen))
+        golds.append(LABELS[int(row["category"])])
+    mf1 = float(f1_score(golds, preds, labels=LABELS, average="macro", zero_division=0))
+    per_cls = {lb: round(float(v), 4) for lb, v in zip(LABELS, f1_score(golds, preds, labels=LABELS, average=None, zero_division=0))}
+    acc = float(accuracy_score(golds, preds))
+    print(f"[{tag}] n={len(golds)} macro_f1={mf1:.4f} acc={acc:.4f} per_class={per_cls}", flush=True)
+    return {"n": len(golds), "macro_f1": round(mf1, 4), "accuracy": round(acc, 4), "per_class_f1": per_cls}
+
+class SimpleDataset(torch.utils.data.Dataset):
+    def __init__(self, ds, tokenizer, max_len=256):
+        self.samples = []
+        for row in ds:
+            lb = LABELS[int(row["category"])]
+            full = tokenizer.apply_chat_template(make_messages(row["texts"], lb), tokenize=False)
+            prompt = tokenizer.apply_chat_template(make_messages(row["texts"]), tokenize=False, add_generation_prompt=True)
+            full_ids = tokenizer(full, truncation=True, max_length=max_len)["input_ids"]
+            prompt_len = len(tokenizer(prompt, truncation=True, max_length=max_len)["input_ids"])
+            labels = [-100] * min(prompt_len, len(full_ids)) + full_ids[min(prompt_len, len(full_ids)):]
+            self.samples.append({"input_ids": full_ids, "labels": labels})
+        self.pad_id = tokenizer.pad_token_id
+
+    def __len__(self):
+        return len(self.samples)
+
+    def __getitem__(self, i):
+        return self.samples[i]
+
+def collate(batch, pad_id):
+    max_l = max(len(x["input_ids"]) for x in batch)
+    input_ids, attn, labels = [], [], []
+    for x in batch:
+        l = len(x["input_ids"])
+        pad = max_l - l
+        input_ids.append(x["input_ids"] + [pad_id] * pad)
+        attn.append([1] * l + [0] * pad)
+        labels.append(x["labels"] + [-100] * pad)
+    return {
+        "input_ids": torch.tensor(input_ids, dtype=torch.long),
+        "attention_mask": torch.tensor(attn, dtype=torch.long),
+        "labels": torch.tensor(labels, dtype=torch.long),
+    }
+
+class LogCallback(TrainerCallback):
+    def __init__(self, csv_path):
+        self.csv_path = csv_path
+        self.t0 = time.time()
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        if not state.is_world_process_zero or not logs or "loss" not in logs:
+            return
+        exists = os.path.exists(self.csv_path)
+        with open(self.csv_path, "a", newline="") as f:
+            w = csv.writer(f)
+            if not exists:
+                w.writerow(["step", "epoch", "loss", "elapsed_s"])
+            w.writerow([state.global_step, round(state.epoch or 0, 3), round(logs["loss"], 4), round(time.time() - self.t0, 2)])
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--nonce", required=True)
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--max-samples", type=int, default=800)
+    ap.add_argument("--epochs", type=int, default=2)
+    ap.add_argument("--eval-n", type=int, default=100)
+    ap.add_argument("--upsample-q", type=int, default=5)
+    args = ap.parse_args()
+
+    local_rank = int(os.environ.get("LOCAL_RANK", "0"))
+    is_main = local_rank == 0
+    os.makedirs(args.out_dir, exist_ok=True)
+    seed = int(hashlib.sha256(args.nonce.encode()).hexdigest()[:8], 16) % (2**31 - 1)
+    torch.manual_seed(seed)
+
+    model_id = "Qwen/Qwen3-4B-Instruct-2507"
+    tokenizer = AutoTokenizer.from_pretrained(model_id)
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+
+    train_raw = load_from_disk("/data/voc/train").shuffle(seed=seed)
+    val_raw = load_from_disk("/data/voc/validation")
+    if args.max_samples > 0:
+        train_raw = train_raw.select(range(min(args.max_samples, len(train_raw))))
+    if args.upsample_q > 1:
+        q_only = train_raw.filter(lambda r: int(r["category"]) == 3)
+        if len(q_only) > 0:
+            train_raw = concatenate_datasets([train_raw] + [q_only] * (args.upsample_q - 1)).shuffle(seed=seed)
+            if is_main:
+                print(f"[UPSAMPLE] Added {len(q_only) * (args.upsample_q - 1)} rare 'q' rows -> total train={len(train_raw)}", flush=True)
+
+    base_model = AutoModelForCausalLM.from_pretrained(
+        model_id, dtype=torch.bfloat16, device_map={"": local_rank}
+    )
+
+    before_metrics = None
+    if is_main:
+        before_metrics = eval_subset(base_model, tokenizer, val_raw, n_eval=args.eval_n, tag="BEFORE (Base Qwen3-4B)")
+    if dist.is_initialized():
+        dist.barrier()
+
+    base_model.config.use_cache = False
+    base_model.enable_input_require_grads()
+    lora_cfg = LoraConfig(
+        r=16, lora_alpha=32, lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
+        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    )
+    model = get_peft_model(base_model, lora_cfg)
+    if is_main:
+        model.print_trainable_parameters()
+
+    train_ds = SimpleDataset(train_raw, tokenizer)
+    t_start = time.time()
+    t_args = TrainingArguments(
+        output_dir=os.path.join(args.out_dir, "ckpt"),
+        num_train_epochs=args.epochs,
+        per_device_train_batch_size=4,
+        gradient_accumulation_steps=4,
+        learning_rate=2e-4,
+        lr_scheduler_type="cosine",
+        warmup_steps=10,
+        bf16=True,
+        gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
+        logging_steps=10,
+        save_strategy="no",
+        report_to="none",
+        ddp_find_unused_parameters=False,
+        seed=seed,
+    )
+    trainer = Trainer(
+        model=model,
+        args=t_args,
+        train_dataset=train_ds,
+        data_collator=lambda b: collate(b, tokenizer.pad_token_id),
+        callbacks=[LogCallback(os.path.join(args.out_dir, "train-log.csv"))],
+    )
+    trainer.train()
+    train_sec = round(time.time() - t_start, 2)
+
+    if is_main:
+        unwrapped = trainer.model.module if hasattr(trainer.model, "module") else trainer.model
+        after_metrics = eval_subset(unwrapped, tokenizer, val_raw, n_eval=args.eval_n, tag="AFTER (LoRA Trained)")
+        w_dir = os.path.join(args.out_dir, "weights")
+        adapter_dir = os.path.join(w_dir, "adapter")
+        os.makedirs(adapter_dir, exist_ok=True)
+        unwrapped.save_pretrained(adapter_dir)
+        tokenizer.save_pretrained(adapter_dir)
+        tar_path = os.path.join(w_dir, "adapter.tar.gz")
+        with tarfile.open(tar_path, "w:gz") as tf:
+            tf.add(adapter_dir, arcname="adapter")
+        report = {
+            "problem": "02_VoiceOfCustomer",
+            "model": model_id,
+            "gpus": "2x NVIDIA L4 (DDP torchrun)",
+            "nonce": args.nonce,
+            "tag": args.tag,
+            "seed": seed,
+            "train_samples": len(train_ds),
+            "epochs": args.epochs,
+            "train_seconds": train_sec,
+            "before": before_metrics,
+            "after": after_metrics,
+            "delta_macro_f1": round(after_metrics["macro_f1"] - before_metrics["macro_f1"], 4),
+            "adapter_mb": round(os.path.getsize(tar_path) / (1024 * 1024), 2),
+        }
+        open(os.path.join(args.out_dir, "comparison_report.json"), "w").write(json.dumps(report, indent=2, ensure_ascii=False))
+        print("COMPARISON_REPORT:", json.dumps(report, ensure_ascii=False), flush=True)
+
+if __name__ == "__main__":
+    main()
+'''
+
+image = (
+    modal.Image.debian_slim(python_version="3.11")
+    .pip_install("torch", "transformers>=4.51", "peft", "accelerate", "datasets", "scikit-learn", "numpy")
+)
+data = modal.Volume.from_name("hw-data")
+hf_cache = modal.Volume.from_name("hf-cache", create_if_missing=True)
+results = modal.Volume.from_name("hw-results", create_if_missing=True)
+
+app = modal.App("cwn-voc-2gpu-ddp", image=image)
+
+@app.function(
+    gpu=f"L4:{N_GPUS}",
+    volumes={"/data": data, "/root/.cache/huggingface": hf_cache, "/results": results},
+    timeout=70 * 60,
+)
+def train_voc_2gpu(nonce: str, tag: str, name: str, max_samples: int, epochs: int, eval_n: int, upsample_q: int):
+    worker = "/root/voc_ddp_worker.py"
+    open(worker, "w").write(TRAIN_WORKER_CODE)
+    out_dir = f"/results/{name}"
+    try:
+        subprocess.run(
+            [
+                "torchrun", f"--nproc_per_node={N_GPUS}", worker,
+                "--nonce", nonce, "--tag", tag, "--out-dir", out_dir,
+                "--max-samples", str(max_samples), "--epochs", str(epochs),
+                "--eval-n", str(eval_n), "--upsample-q", str(upsample_q),
+            ],
+            check=True,
+        )
+    finally:
+        results.commit()
+        hf_cache.commit()
+
+@app.local_entrypoint()
+def main(
+    nonce: str = "dryrun-voc-02",
+    tag: str = "hw-15b-dry",
+    name: str = "voc_rehearsal",
+    max_samples: int = 0,
+    epochs: int = 2,
+    eval_n: int = 200,
+    upsample_q: int = 5,
+):
+    train_voc_2gpu.remote(nonce, tag, name, max_samples, epochs, eval_n, upsample_q)

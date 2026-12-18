@@ -1,0 +1,163 @@
+{
+  "problem": "P02 VoiceOfCustomer",
+  "track": "B",
+  "tag": "hw-15b-t0",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "Read interview & author 15+ User Stories",
+      "skill": "agile-product-owner",
+      "phase": "A1",
+      "depends_on": [],
+      "outputs": [
+        "hw/docs/USER-STORIES.md"
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "Write FR/BR (G1-G12, R1-R4) & NFR",
+      "skill": "product-manager-toolkit",
+      "phase": "A2",
+      "depends_on": [
+        "B01"
+      ],
+      "outputs": [
+        "hw/docs/REQUIREMENTS.md"
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "Design system architecture & PostgreSQL outbox",
+      "skill": "senior-architect",
+      "phase": "A3",
+      "depends_on": [
+        "B02"
+      ],
+      "outputs": [
+        "hw/docs/DESIGN.md"
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "Author test data matrix & 3 secret boundary bugs",
+      "skill": "senior-qa",
+      "phase": "A4",
+      "depends_on": [
+        "B02"
+      ],
+      "outputs": [
+        "hw/docs/TEST-DATA.md",
+        "hw/docs/BUGS-SECRET.md"
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "Review Phase A docs against rubric A1-A4",
+      "skill": "review",
+      "phase": "A-review",
+      "depends_on": [
+        "B03",
+        "B04"
+      ],
+      "outputs": [
+        "hw/docs/REQUIREMENTS.md"
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "Build PostgreSQL outbox, rules engine & dispatcher",
+      "skill": "senior-backend",
+      "phase": "W1",
+      "depends_on": [
+        "B05"
+      ],
+      "outputs": [
+        "hw/app/web/lib/db.js",
+        "hw/app/web/lib/rules.js",
+        "hw/app/web/lib/dispatcher.js"
+      ]
+    },
+    {
+      "id": "B07",
+      "title": "Build Next.js UI (/login, /submit, /results, /report, /telemetry)",
+      "skill": "senior-frontend",
+      "phase": "W2",
+      "depends_on": [
+        "B06"
+      ],
+      "outputs": [
+        "hw/app/web/app/"
+      ]
+    },
+    {
+      "id": "B08",
+      "title": "Configure NGINX least_conn failover & mock-ai-0/1",
+      "skill": "senior-devops",
+      "phase": "W3",
+      "depends_on": [
+        "B06"
+      ],
+      "outputs": [
+        "hw/app/nginx/nginx.conf",
+        "hw/app/mock-ai/server.js"
+      ]
+    },
+    {
+      "id": "B09",
+      "title": "Run Playwright E2E V1-V17, charters & bug-hunt GIFs",
+      "skill": "pw",
+      "phase": "D",
+      "depends_on": [
+        "B07",
+        "B08"
+      ],
+      "outputs": [
+        "hw/test/TEST-PLAN.md",
+        "hw/test/CHARTERS.md",
+        "hw/test/EXPLORATION.md",
+        "hw/test/BUG-HUNT.md",
+        "hw/evidence/gif/"
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "Train Qwen3-4B-Instruct-2507 (LoRA 4 classes: pos / neu / neg / q) on 2x GPU DDP (<=60m)",
+      "skill": "senior-ml-engineer",
+      "phase": "M",
+      "depends_on": [
+        "B05"
+      ],
+      "outputs": [
+        "hw/results/train/"
+      ]
+    },
+    {
+      "id": "B11",
+      "title": "Serve 2-GPU behind NGINX, run hidden_eval, loadgen & failover",
+      "skill": "senior-devops",
+      "phase": "C",
+      "depends_on": [
+        "B08",
+        "B10"
+      ],
+      "outputs": [
+        "hw/results/quality/",
+        "hw/results/serving/"
+      ]
+    },
+    {
+      "id": "B12",
+      "title": "Final review, hw_checker precheck, DELIVERY.md & hw-final tag",
+      "skill": "review",
+      "phase": "E",
+      "depends_on": [
+        "B09",
+        "B11"
+      ],
+      "outputs": [
+        "hw/evidence/PRECHECK.txt",
+        "hw/DELIVERY.md"
+      ]
+    }
+  ]
+}

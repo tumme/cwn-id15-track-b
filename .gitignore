@@ -1,0 +1,35 @@
+# Secrets & local env (ห้าม commit เด็ดขาด — หัก 10 คะแนน)
+.env
+.env.local
+.env.*.local
+!.env.example
+*storage-state*.json
+*storage_state*.json
+*vast_state*.json
+*.pem
+*.key
+
+# Hidden eval input files (commit เฉพาะ manifest.csv เท่านั้น)
+hidden_eval/
+
+# Weights (แนบใน GitHub Release hw-final แทน ไม่ commit ลง main)
+hw/results/train/weights/
+*.pt
+*.pth
+*.safetensors
+*.bin
+adapter.tar.gz
+
+# Build / dependencies / runtime
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Runtime NGINX mock logs
+hw/app/logs/*.log
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
