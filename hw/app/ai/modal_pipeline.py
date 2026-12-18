@@ -45,7 +45,6 @@ WORKERS = {"c1": [8001], "c2": [8001], "c3": [8001, 8002]}
               secrets=[modal.Secret.from_name("hw-api-key"), modal.Secret.from_name("hw-gh-15b")])
 def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_wait_s: int = 1800, api_key: str = ""):
     import csv, glob, hashlib, json, shutil, signal, subprocess, sys, threading, time, urllib.request
-    from concurrent.futures import ThreadPoolExecutor
     from datetime import datetime, timezone
 
     def utc():
@@ -103,6 +102,27 @@ def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_
     time.sleep(5)
     say("recorder: " + open(f"{HOME}/recorder.log").read().strip().splitlines()[0])
 
+    # setup outputs: split.json = the problem's row selection (8,000 train / 800 validation), id = row number,
+    # sha256 of the UTF-8 text after stripping; plus the validation texts (first 500 chars) for val_predictions
+    import random
+    from datasets import load_from_disk
+    seed = int(hashlib.sha256(NONCE.encode()).hexdigest()[:8], 16)  # problem formula, no modulo
+    tr_ds, va_ds = load_from_disk("/data/voc/train"), load_from_disk("/data/voc/validation")
+    assert (len(tr_ds), len(va_ds)) == (21628, 2404)
+    sel = {"train": (tr_ds, sorted(random.Random(seed).sample(range(21628), 8000))),
+           "val": (va_ds, sorted(random.Random(seed).sample(range(2404), 800)))}
+    split = {k: [{"id": i, "sha256": hashlib.sha256(str(ds[i]["texts"]).strip().encode()).hexdigest()} for i in idx]
+             for k, (ds, idx) in sel.items()}
+    json.dump(split, open(f"{RES}/train/split.json", "w"), indent=1)
+    vdir = f"{HOME}/val_texts"
+    os.makedirs(vdir, exist_ok=True)
+    with open(f"{HOME}/val_manifest.csv", "w") as f:
+        f.write("id,truth\n")
+        for i in sel["val"][1]:
+            open(f"{vdir}/{i}.txt", "w", encoding="utf-8").write(str(va_ds[i]["texts"]).strip()[:500])
+            f.write(f"{i},{['pos', 'neu', 'neg', 'q'][int(va_ds[i]['category'])]}\n")
+    say(f"split.json seed={seed} train={len(split['train'])} val={len(split['val'])}")
+
     # ---- dashboard frames every 20 s during train + eval ----
     sys.path.insert(0, f"{HOME}/dashboard")
     import render_frame
@@ -134,11 +154,11 @@ def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_
     src = open(f"{HOME}/ai/train/modal_train.py").read()
     worker = f"{HOME}/voc_ddp_worker.py"
     open(worker, "w").write(src.split("TRAIN_WORKER_CODE = r\'\'\'", 1)[1].split("\'\'\'", 1)[0])
-    seed = int(hashlib.sha256(NONCE.encode()).hexdigest()[:8], 16) % (2 ** 31 - 1)
     cfg = {"tag": TAG, "base_model": BASE_MODEL, "method": "lora", "seed": seed, "epochs": epochs, "batch_size": 32,
            "learning_rate": 0.0002, "image_size": None, "lora_rank": 16, "gpus": 2, "conf_threshold": None,
            "selected_checkpoint": "weights/adapter.tar.gz", "platform": "modal A10G:2",
-           "note": "effective batch = 4 per GPU * 4 grad_accum * 2 GPUs = 32; upsample_q=5"}
+           "note": "effective batch = 4 per GPU * 4 grad_accum * 2 GPUs = 32; the 8,000 rows of split.json only, "
+                   "'q' rows of that set repeated 5x (upsample_q=5); val-log val_metric = validation macro-F1 (800 rows)"}
     json.dump(cfg, open(f"{RES}/train/train-config.json", "w"), indent=2)
     open(f"{RES}/train/prompt.md", "w").write(
         "# Prompt (baseline · trained · serving benchmark · web GPU mode)\n\n"
@@ -146,15 +166,27 @@ def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_
         "- temperature 0 · max_tokens 16 · logprobs on · model `trained` (LoRA) or the base model for baseline\n")
     t_tr = time.time()
     subprocess.run(["torchrun", "--nproc_per_node=2", worker, "--nonce", NONCE, "--tag", TAG, "--out-dir", f"{RES}/train",
-                    "--max-samples", str(max_samples), "--epochs", str(epochs), "--eval-n", "200", "--upsample-q", "5"],
+                    "--max-samples", str(max_samples), "--epochs", str(epochs), "--eval-n", "200", "--upsample-q", "5",
+                    "--split", f"{RES}/train/split.json"],
                    check=True, cwd=HOME)
     train_s = round(time.time() - t_tr, 1)
     shutil.rmtree(f"{RES}/train/ckpt", ignore_errors=True)  # resumable checkpoints are not results
     rep = json.load(open(f"{RES}/train/comparison_report.json"))
-    with open(f"{RES}/train/val-log.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["point", "macro_f1", "accuracy"])
-        for k in ("before", "after"):
-            w.writerow([k, rep[k].get("macro_f1"), rep[k].get("accuracy")])
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    tr_ = list(csv.DictReader(open(f"{RES}/train/train-log.csv")))
+    va_ = list(csv.DictReader(open(f"{RES}/train/val-log.csv")))
+    fig, ax = plt.subplots(figsize=(10, 5), dpi=110)
+    ax.plot([int(r["step"]) for r in tr_], [float(r["train_loss"]) for r in tr_], lw=0.7, label="train_loss (per step)")
+    ax.plot([int(r["step"]) for r in va_], [float(r["val_loss"]) for r in va_], "o-", ms=4, label="val_loss (per epoch)")
+    ax.set_xlabel("optimizer step"); ax.set_ylabel("loss"); ax.grid(alpha=0.3)
+    ax2 = ax.twinx()
+    ax2.plot([int(r["step"]) for r in va_], [float(r["val_metric"]) for r in va_], "s-", ms=4, color="green", label="val macro-F1")
+    ax2.set_ylabel("val macro-F1"); ax2.set_ylim(0, 1)
+    ax.legend(loc="upper left"); ax2.legend(loc="upper right")
+    ax.set_title(f"{TAG} · train/val loss and validation macro-F1")
+    fig.tight_layout(); fig.savefig(f"{RES}/train/curves.png"); plt.close(fig)
     results_vol.commit(); hf_cache.commit()
 
     # ---- EVAL (vLLM with the adapter, through NGINX) ----
@@ -185,36 +217,29 @@ def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_
         if mode != "c3":
             conf = "\n".join(l for l in conf.splitlines() if "server 127.0.0.1:800" not in l or ":8001 " in l)
         open("/tmp/nginx.conf", "w").write(conf)
+        # the committed copies never hold the real key
+        name = {"c1": "nginx_c1.conf", "c2": "nginx_c2.conf", "c3": "nginx.conf"}[mode]
+        open(f"{RES}/serving/{name}", "w").write(conf.replace(key, "YOUR_API_KEY"))
         subprocess.run(["nginx", "-t", "-q", "-c", "/tmp/nginx.conf"], check=True)
         running = subprocess.run(["pgrep", "-f", "nginx: master"], capture_output=True).returncode == 0
         subprocess.run(["nginx", "-c", "/tmp/nginx.conf"] + (["-s", "reload"] if running else []), check=True)
         time.sleep(1)
         say(f"stack up mode={mode}")
 
-    def run_eval(model, vllm_model, out):
+    def run_eval(model, vllm_model, out, val=False):
+        src = (["--manifest", f"{HOME}/val_manifest.csv", "--input-dir", vdir, "--append"] if val
+               else ["--manifest", f"{he}/manifest.csv", "--input-dir", he])
         subprocess.run([sys.executable, f"{HOME}/ai/eval/run_eval.py", "--nonce", NONCE, "--tag", TAG, "--model", model,
-                        "--vllm-model", vllm_model, "--manifest", f"{he}/manifest.csv", "--input-dir", he,
-                        "--system-prompt", SYS_PROMPT, "--max-tokens", "16", "--out", out, "--api-key", key], check=True)
+                        "--vllm-model", vllm_model, "--system-prompt", SYS_PROMPT, "--max-tokens", "16", "--out", out,
+                        "--api-key", key, "--concurrency", "16" if val else "4"] + src, check=True)
 
     start_stack("c3")
+    # validation (800 rows of split.json) through the same NGINX: baseline = base model, trained = LoRA adapter
+    vp = f"{RES}/train/val_predictions.jsonl"
+    run_eval("baseline", BASE_MODEL, vp, val=True)
+    run_eval("trained", "trained", vp, val=True)
     run_eval("baseline", BASE_MODEL, f"{RES}/quality/baseline_predictions.jsonl")
     run_eval("trained", "trained", f"{RES}/quality/predictions.jsonl")
-    # val_predictions.jsonl: trained adapter on every validation text (straight to GPU 0, not part of the hidden eval)
-    from datasets import load_from_disk
-    val = load_from_disk("/data/voc/validation")
-
-    def predict(i):
-        body = json.dumps({"model": "trained", "temperature": 0, "max_tokens": 16, "logprobs": True,
-                           "messages": [{"role": "system", "content": SYS_PROMPT},
-                                        {"role": "user", "content": str(val[i]["texts"])[:500]}]}).encode()
-        r = json.loads(urllib.request.urlopen(urllib.request.Request(
-            "http://127.0.0.1:8001/v1/chat/completions", body, {"Content-Type": "application/json"}), timeout=60).read())
-        return {"tag": TAG, "idx": i, "text": r["choices"][0]["message"]["content"],
-                "gold": ["pos", "neu", "neg", "q"][int(val[i]["category"])]}
-
-    with ThreadPoolExecutor(16) as ex, open(f"{RES}/train/val_predictions.jsonl", "w") as f:
-        for row in ex.map(predict, range(len(val))):
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
     dash["on"] = False
     tar = f"{RES}/train/weights/adapter.tar.gz"
     json.dump({"tag": TAG, "base_model": BASE_MODEL, "train_seconds": train_s, "epochs": epochs,
@@ -222,10 +247,10 @@ def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_
                           "bytes": os.path.getsize(tar)}]}, open(f"{RES}/train/model-card.json", "w"), indent=2)
     results_vol.commit()
 
-    def loadgen(mode):
+    def loadgen(mode, extra=()):
         subprocess.run([sys.executable, f"{HOME}/ai/loadgen/run_loadgen.py", "--mode", mode, "--nonce", NONCE, "--tag", TAG,
                         "--vllm-model", "trained", "--manifest", f"{he}/manifest.csv", "--input-dir", he,
-                        "--max-tokens", "16", "--out-dir", f"{RES}/serving", "--api-key", key], check=True)
+                        "--max-tokens", "16", "--out-dir", f"{RES}/serving", "--api-key", key, *extra], check=True)
 
     # ---- SERVE / LOAD / FAILOVER ----
     phase("serve")
@@ -242,8 +267,10 @@ def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_
             results_vol.commit()
         start_stack("c3")
         phase("failover")
-        status("failover", failover_t0=time.time())
-        loadgen("failover")
+        cap3 = json.load(open(f"{RES}/serving/summary.json")).get("c3", {}).get("capacity", 16)
+        n_f = max(1, int(cap3 * 0.5))  # README: N_f = max(1, floor(capacity of c3 x 0.5))
+        status("failover", failover_t0=time.time(), failover_n=n_f)
+        loadgen("failover", ("--failover-n", str(n_f)))
         status("failover_done")
         t_wait = time.time()
         while not CTL.get("go_teardown") and time.time() - t_wait < 600:

@@ -14,8 +14,10 @@ import modal
 N_GPUS = 2
 
 TRAIN_WORKER_CODE = r'''
-import argparse, csv, hashlib, json, os, re, tarfile, time
+import argparse, csv, hashlib, json, math, os, re, tarfile, time
+from datetime import datetime, timezone
 import torch
+import torch.nn.functional as F
 import torch.distributed as dist
 from datasets import load_from_disk, concatenate_datasets
 from peft import LoraConfig, get_peft_model
@@ -55,7 +57,7 @@ def eval_subset(model, tokenizer, val_ds, n_eval=100, tag="eval"):
         prompt = tokenizer.apply_chat_template(
             make_messages(row["texts"]), tokenize=False, add_generation_prompt=True
         )
-        inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=384).to(model.device)
+        inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=1024).to(model.device)
         out = model.generate(**inputs, max_new_tokens=16, do_sample=False, pad_token_id=tokenizer.eos_token_id)
         gen = tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
         preds.append(parse_label(gen))
@@ -67,7 +69,7 @@ def eval_subset(model, tokenizer, val_ds, n_eval=100, tag="eval"):
     return {"n": len(golds), "macro_f1": round(mf1, 4), "accuracy": round(acc, 4), "per_class_f1": per_cls}
 
 class SimpleDataset(torch.utils.data.Dataset):
-    def __init__(self, ds, tokenizer, max_len=256):
+    def __init__(self, ds, tokenizer, max_len=768):  # 500 Thai chars + system prompt must keep the answer
         self.samples = []
         for row in ds:
             lb = LABELS[int(row["category"])]
@@ -100,19 +102,72 @@ def collate(batch, pad_id):
         "labels": torch.tensor(labels, dtype=torch.long),
     }
 
+def utc():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
+
+def append_row(path, cols, row):
+    new = not os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(cols)
+        w.writerow(row)
+
+@torch.no_grad()
+def val_scores(model, tokenizer, val_rows, bs=32):
+    """Score the 4 possible answers per text (sum of answer-token logprobs): val_loss = mean token
+    loss of the gold answer, val_metric = macro-F1 of the best-scoring answer. One forward pass each."""
+    was_training = model.training
+    model.eval()
+    cands = [(i, lb) for i in range(len(val_rows)) for lb in LABELS]
+    ds = SimpleDataset([{"texts": val_rows[i]["texts"], "category": LABELS.index(lb)} for i, lb in cands], tokenizer)
+    score, gold_loss, gold_tok = {}, 0.0, 0
+    pad = tokenizer.pad_token_id
+    for s in range(0, len(ds), bs):
+        batch = [ds[j] for j in range(s, min(s + bs, len(ds)))]
+        L = max(len(x["input_ids"]) for x in batch)
+        # left padding puts every answer at the end, so only the last K positions need logits
+        ids = torch.tensor([[pad] * (L - len(x["input_ids"])) + x["input_ids"] for x in batch], device=model.device)
+        lab = torch.tensor([[-100] * (L - len(x["labels"])) + x["labels"] for x in batch], device=model.device)
+        attn = (torch.arange(L, device=model.device)[None] >= torch.tensor([L - len(x["input_ids"]) for x in batch], device=model.device)[:, None]).long()
+        K = int((lab != -100).sum(1).max()) + 1
+        logits = model(input_ids=ids, attention_mask=attn, position_ids=(attn.cumsum(-1) - 1).clamp(min=0),
+                       logits_to_keep=K).logits[:, :-1].float()
+        tgt = lab[:, L - K + 1:]
+        nll = F.cross_entropy(logits.transpose(1, 2), tgt.clamp(min=0), reduction="none") * (tgt != -100)
+        for k in range(nll.shape[0]):
+            i, lb = cands[s + k]
+            score[(i, lb)] = -float(nll[k].sum())
+            if LABELS[int(val_rows[i]["category"])] == lb:
+                gold_loss += float(nll[k].sum()); gold_tok += int((tgt[k] != -100).sum())
+    preds = [max(LABELS, key=lambda lb: score[(i, lb)]) for i in range(len(val_rows))]
+    golds = [LABELS[int(r["category"])] for r in val_rows]
+    if was_training:
+        model.train()
+    return gold_loss / max(gold_tok, 1), float(f1_score(golds, preds, labels=LABELS, average="macro", zero_division=0))
+
 class LogCallback(TrainerCallback):
-    def __init__(self, csv_path):
-        self.csv_path = csv_path
-        self.t0 = time.time()
+    """README formats: train-log.csv one row per optimizer step, val-log.csv one row per epoch."""
+    TRAIN_COLS = ["tag", "ts_utc", "step", "epoch", "train_loss", "lr", "gpu_mem_mb"]
+    VAL_COLS = ["tag", "ts_utc", "epoch", "step", "val_loss", "val_metric"]
+
+    def __init__(self, out_dir, tag, tokenizer, val_rows):
+        self.out_dir, self.tag, self.tok, self.val_rows = out_dir, tag, tokenizer, val_rows
+
     def on_log(self, args, state, control, logs=None, **kwargs):
         if not state.is_world_process_zero or not logs or "loss" not in logs:
             return
-        exists = os.path.exists(self.csv_path)
-        with open(self.csv_path, "a", newline="") as f:
-            w = csv.writer(f)
-            if not exists:
-                w.writerow(["step", "epoch", "loss", "elapsed_s"])
-            w.writerow([state.global_step, round(state.epoch or 0, 3), round(logs["loss"], 4), round(time.time() - self.t0, 2)])
+        append_row(os.path.join(self.out_dir, "train-log.csv"), self.TRAIN_COLS,
+                   [self.tag, utc(), state.global_step, max(1, math.ceil(state.epoch or 0)), round(logs["loss"], 5),
+                    f"{logs.get('learning_rate', 0):.6g}", round(torch.cuda.memory_reserved() / 1e6, 1)])
+
+    def on_epoch_end(self, args, state, control, model=None, **kwargs):
+        if not state.is_world_process_zero:
+            return
+        vl, vm = val_scores(model, self.tok, self.val_rows)
+        append_row(os.path.join(self.out_dir, "val-log.csv"), self.VAL_COLS,
+                   [self.tag, utc(), round(state.epoch), state.global_step, round(vl, 5), round(vm, 5)])
+        print(f"[VAL] epoch={round(state.epoch)} val_loss={vl:.4f} macro_f1={vm:.4f}", flush=True)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -123,12 +178,13 @@ def main():
     ap.add_argument("--epochs", type=int, default=2)
     ap.add_argument("--eval-n", type=int, default=100)
     ap.add_argument("--upsample-q", type=int, default=5)
+    ap.add_argument("--split", required=True, help="split.json written in setup: the only rows used")
     args = ap.parse_args()
 
     local_rank = int(os.environ.get("LOCAL_RANK", "0"))
     is_main = local_rank == 0
     os.makedirs(args.out_dir, exist_ok=True)
-    seed = int(hashlib.sha256(args.nonce.encode()).hexdigest()[:8], 16) % (2**31 - 1)
+    seed = int(hashlib.sha256(args.nonce.encode()).hexdigest()[:8], 16)  # problem formula, no modulo
     torch.manual_seed(seed)
 
     model_id = "Qwen/Qwen3-4B-Instruct-2507"
@@ -136,10 +192,13 @@ def main():
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    train_raw = load_from_disk("/data/voc/train").shuffle(seed=seed)
-    val_raw = load_from_disk("/data/voc/validation")
-    if args.max_samples > 0:
-        train_raw = train_raw.select(range(min(args.max_samples, len(train_raw))))
+    # only the rows of split.json (8,000 train / 800 validation); texts are cut to 500 chars in make_messages
+    split = json.load(open(args.split))
+    tr_idx = [r["id"] for r in split["train"]]
+    if args.max_samples > 0:  # dry run only
+        tr_idx = tr_idx[:args.max_samples]
+    train_raw = load_from_disk("/data/voc/train").select(tr_idx).shuffle(seed=seed)
+    val_raw = load_from_disk("/data/voc/validation").select([r["id"] for r in split["val"]])
     if args.upsample_q > 1:
         q_only = train_raw.filter(lambda r: int(r["category"]) == 3)
         if len(q_only) > 0:
@@ -180,7 +239,7 @@ def main():
         bf16=True,
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
-        logging_steps=10,
+        logging_steps=1,
         save_strategy="steps",
         save_steps=200,
         save_total_limit=2,
@@ -193,7 +252,7 @@ def main():
         args=t_args,
         train_dataset=train_ds,
         data_collator=lambda b: collate(b, tokenizer.pad_token_id),
-        callbacks=[LogCallback(os.path.join(args.out_dir, "train-log.csv"))],
+        callbacks=[LogCallback(args.out_dir, args.tag, tokenizer, val_raw)],
     )
     ckpt_dir = os.path.join(args.out_dir, "ckpt")
     has_ckpt = os.path.isdir(ckpt_dir) and any(d.startswith("checkpoint-") for d in os.listdir(ckpt_dir))
@@ -244,7 +303,7 @@ results = modal.Volume.from_name("hw-results", create_if_missing=True)
 app = modal.App("cwn-voc-2gpu-ddp", image=image)
 
 @app.function(
-    gpu=f"L4:{N_GPUS}",
+    gpu=f"A10G:{N_GPUS}",
     volumes={"/data": data, "/root/.cache/huggingface": hf_cache, "/results": results},
     timeout=70 * 60,
 )

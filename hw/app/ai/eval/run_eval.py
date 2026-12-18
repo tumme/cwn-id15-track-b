@@ -56,10 +56,13 @@ def main():
     ap.add_argument("--url", default="http://127.0.0.1:8080/v1/chat/completions")
     ap.add_argument("--api-key", default=os.environ.get("AI_API_KEY", "mock-dev-key"))
     ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--append", action="store_true", help="append (val_predictions holds baseline + trained)")
     args = ap.parse_args()
 
     with open(args.manifest) as f:
-        ids = [r["id"] for r in csv.DictReader(f)]
+        rows = list(csv.DictReader(f))
+    ids = [r["id"] for r in rows]
+    truth = {r["id"]: r["truth"] for r in rows if r.get("truth")}  # validation manifests carry the gold label
     ordered = compute_order(args.nonce, ids)
 
     def build_messages(item_id: str) -> list[dict]:
@@ -142,8 +145,10 @@ def main():
             }
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with ThreadPoolExecutor(max_workers=args.concurrency) as ex, open(args.out, "w") as out_f:
+    with ThreadPoolExecutor(max_workers=args.concurrency) as ex, open(args.out, "a" if args.append else "w") as out_f:
         for rec in ex.map(eval_one, ordered):
+            if truth:
+                rec["truth"] = truth[rec["id"]]
             out_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out_f.flush()
     print(f"Wrote {len(ordered)} Track B predictions to {args.out}")

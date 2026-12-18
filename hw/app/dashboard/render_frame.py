@@ -84,30 +84,30 @@ def render(out_path, *, phase, nonce, tag, app_id, task_id, started, results_csv
             ax.text(0.03, yy - 0.02, lab, color=DIM, fontsize=9, transform=ax.transAxes)
             ax.text(0.78, yy - 0.02, f"{util}%" if lab == "util" else f"{mu}/{mt} MiB", color=FG, fontsize=9, family="monospace", transform=ax.transAxes)
 
-    # 3 · loss chart
+    # 3 · loss chart: README log files (train-log.csv per optimizer step, val-log.csv per epoch)
     ax = fig.add_axes([0.06, 0.08, 0.40, 0.36], facecolor="#171a21")
-    rows = _results_csv(results_csv)
-    ax.set_title("3 · train / val loss · mAP50 (validation)", color=BLUE, fontsize=11, loc="left")
+    tr = _results_csv(results_csv)
+    va = _results_csv(os.path.join(os.path.dirname(results_csv or "."), "val-log.csv"))
+    ax.set_title("3 · train loss · val loss · val metric", color=BLUE, fontsize=11, loc="left")
     ax.tick_params(colors=DIM, labelsize=8)
-    for s in ax.spines.values():
-        s.set_color("#2a2f3a")
-    if rows and "loss" in rows[0]:  # Track B LoRA: train-log.csv (step, epoch, loss)
-        ax.set_title("3 · train loss (LoRA, 2x A10G DDP)", color=BLUE, fontsize=11, loc="left")
-        ax.plot([int(r["step"]) for r in rows], [float(r["loss"]) for r in rows], color=RED, label="train loss")
-        ax.legend(loc="upper right", fontsize=8, facecolor=BG, labelcolor=FG, edgecolor=BG)
-        ax.set_xlabel("step", color=DIM, fontsize=8)
-    elif rows:
-        ep = [int(float(r["epoch"])) for r in rows]
-        ax.plot(ep, [float(r["train/box_loss"]) for r in rows], color=RED, label="train box_loss")
-        ax.plot(ep, [float(r["val/box_loss"]) for r in rows], color=YEL, label="val box_loss")
-        ax2 = ax.twinx(); ax2.tick_params(colors=DIM, labelsize=8)
-        ax2.plot(ep, [float(r["metrics/mAP50(B)"]) for r in rows], color=GREEN, label="mAP50")
-        ax2.set_ylim(0, 1)
+    for s_ in ax.spines.values():
+        s_.set_color("#2a2f3a")
+    if tr:
+        ax.plot([int(r["step"]) for r in tr], [float(r["train_loss"]) for r in tr], color=RED, lw=0.8, label="train_loss")
+        if va:
+            ax.plot([int(r["step"]) for r in va], [float(r["val_loss"]) for r in va], "o-", color=YEL, ms=3, label="val_loss")
+            ax2 = ax.twinx(); ax2.tick_params(colors=DIM, labelsize=8); ax2.set_ylim(0, 1)
+            ax2.plot([int(r["step"]) for r in va], [float(r["val_metric"]) for r in va], "s-", color=GREEN, ms=3, label="val_metric")
+            ax2.legend(loc="upper right", fontsize=8, facecolor=BG, labelcolor=FG, edgecolor=BG)
         ax.legend(loc="upper left", fontsize=8, facecolor=BG, labelcolor=FG, edgecolor=BG)
-        ax2.legend(loc="upper right", fontsize=8, facecolor=BG, labelcolor=FG, edgecolor=BG)
-        ax.set_xlabel("epoch", color=DIM, fontsize=8)
+        ax.set_xlabel("optimizer step", color=DIM, fontsize=8)
+        last = tr[-1]
+        txt = f"step {last['step']} · epoch {last['epoch']} · train_loss {float(last['train_loss']):.4f}"
+        if va:
+            txt += f"  |  val_loss {float(va[-1]['val_loss']):.4f} · val_metric {float(va[-1]['val_metric']):.4f}"
+        fig.text(0.06, 0.015, txt, color=FG, fontsize=8.5, family="monospace")
     else:
-        ax.text(0.5, 0.5, "waiting for epoch 1 …", color=DIM, ha="center", transform=ax.transAxes)
+        ax.text(0.5, 0.5, "waiting for the first optimizer step …", color=DIM, ha="center", transform=ax.transAxes)
 
     # 4 · eval progress
     ax = fig.add_axes([0.52, 0.06, 0.46, 0.4], facecolor="#171a21"); ax.axis("off")
@@ -116,12 +116,12 @@ def render(out_path, *, phase, nonce, tag, app_id, task_id, started, results_csv
         rs = _jsonl(p)
         err = sum(1 for r in rs if r.get("error") or r.get("status") != 200)
         ups = Counter((r.get("x_upstream") or "-").split(",")[-1].strip() for r in rs)
-        g0 = sum(v for k, v in ups.items() if ":81" in k); g1 = sum(v for k, v in ups.items() if ":82" in k)
+        g0 = sum(v for k, v in ups.items() if ":81" in k or k.endswith(":8001")); g1 = sum(v for k, v in ups.items() if ":82" in k or k.endswith(":8002"))
         y = 0.68 - i * 0.36
         ax.text(0.03, y + 0.08, f"{lab}  {len(rs)} / {total_items}   errors {err}", color=FG, fontsize=11, family="monospace", transform=ax.transAxes)
         ax.add_patch(plt.Rectangle((0.03, y - 0.03), 0.9, 0.06, color="#2a2f3a", transform=ax.transAxes))
         ax.add_patch(plt.Rectangle((0.03, y - 0.03), 0.9 * min(len(rs) / max(total_items, 1), 1), 0.06, color=GREEN, transform=ax.transAxes))
-        ax.text(0.03, y - 0.13, f"upstream GPU0 (81xx) {g0} · GPU1 (82xx) {g1}", color=DIM, fontsize=9.5, transform=ax.transAxes)
+        ax.text(0.03, y - 0.13, f"upstream GPU0 {g0} · GPU1 {g1}", color=DIM, fontsize=9.5, transform=ax.transAxes)
 
     tmp = out_path + ".tmp.jpg"
     fig.savefig(tmp, format="jpg", facecolor=BG, pil_kwargs={"quality": 70, "optimize": True})
