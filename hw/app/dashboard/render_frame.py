@@ -1,6 +1,6 @@
 """Live Training Dashboard for the Modal run: renders one 1280x720 JPEG (quality 70) per call.
 
-Panels: top-left GPU box (Modal app / task id, 2x L4, uptime, $/h) · top-right nvidia-smi of both GPUs ·
+Panels: top-left GPU box (Modal app / task id, 2x A10G, uptime, $/h) · top-right nvidia-smi of both GPUs ·
 bottom-left train/val loss + mAP50 from results.csv · bottom-right eval progress of the prediction files.
 Corner: UTC clock, nonce, short sha of ~/evidence HEAD, current phase.
 Runs inside the GPU container (Modal has no SSH tunnel to a local browser), called every 20 s.
@@ -61,8 +61,8 @@ def render(out_path, *, phase, nonce, tag, app_id, task_id, started, results_csv
     # 1 · GPU box
     ax = fig.add_axes([0.02, 0.52, 0.46, 0.4], facecolor="#171a21"); ax.axis("off")
     up = int(time.time() - started)
-    lines = [("Platform", "Modal · gpu=L4:2 (1 container)"), ("App id", app_id or "-"), ("Task id", task_id or "-"),
-             ("Label", tag), ("GPUs", "2x NVIDIA L4 24 GB"), ("Uptime", f"{up // 3600:d}h {up % 3600 // 60:02d}m {up % 60:02d}s"),
+    lines = [("Platform", "Modal · gpu=A10G:2 (1 container)"), ("App id", app_id or "-"), ("Task id", task_id or "-"),
+             ("Label", tag), ("GPUs", "2x NVIDIA A10G 24 GB"), ("Uptime", f"{up // 3600:d}h {up % 3600 // 60:02d}m {up % 60:02d}s"),
              ("Billing", "Modal usage page (per-second GPU billing)")]
     ax.text(0.03, 0.9, "1 · Instance", color=BLUE, fontsize=12, weight="bold", transform=ax.transAxes)
     for i, (k, v) in enumerate(lines):
@@ -92,7 +92,7 @@ def render(out_path, *, phase, nonce, tag, app_id, task_id, started, results_csv
     for s in ax.spines.values():
         s.set_color("#2a2f3a")
     if rows and "loss" in rows[0]:  # Track B LoRA: train-log.csv (step, epoch, loss)
-        ax.set_title("3 · train loss (LoRA, 2x L4 DDP)", color=BLUE, fontsize=11, loc="left")
+        ax.set_title("3 · train loss (LoRA, 2x A10G DDP)", color=BLUE, fontsize=11, loc="left")
         ax.plot([int(r["step"]) for r in rows], [float(r["loss"]) for r in rows], color=RED, label="train loss")
         ax.legend(loc="upper right", fontsize=8, facecolor=BG, labelcolor=FG, edgecolor=BG)
         ax.set_xlabel("step", color=DIM, fontsize=8)

@@ -1,4 +1,4 @@
-"""Track B (VoiceOfCustomer) end-to-end GPU run on Modal, in ONE 2x L4 container, with the course recorder.
+"""Track B (VoiceOfCustomer) end-to-end GPU run on Modal, in ONE 2x A10G container, with the course recorder.
 
 Phases written to ~/hw/PHASE (recorder.py logs every change and pushes evidence-live):
   setup -> train (LoRA, torchrun 2 GPU) -> eval (vLLM + NGINX) -> serve -> load -> failover -> teardown
@@ -40,7 +40,7 @@ app = modal.App("cwn-id15-track-b-pipeline", image=image)
 WORKERS = {"c1": [8001], "c2": [8001], "c3": [8001, 8002]}
 
 
-@app.function(gpu="L4:2", cpu=16, memory=65536, timeout=6 * 60 * 60,
+@app.function(gpu="A10G:2", cpu=16, memory=65536, timeout=6 * 60 * 60,
               volumes={"/data": data_vol, "/vol": results_vol, "/root/.cache/huggingface": hf_cache},
               secrets=[modal.Secret.from_name("hw-api-key"), modal.Secret.from_name("hw-gh-15b")])
 def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_wait_s: int = 1800, api_key: str = ""):
@@ -92,7 +92,7 @@ def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_
     subprocess.run(["git", "clone", "-q", "--branch", "evidence-live", "--single-branch",
                     f"https://x-access-token:{tok}@github.com/{REPO}.git", EVI], check=True)
     os.makedirs(FRAMES, exist_ok=True)
-    inst = {"platform": "modal", "task_id": task_id, "label": TAG, "gpu": "L4:2", "gpu_count": 2, "cpu": 16,
+    inst = {"platform": "modal", "task_id": task_id, "label": TAG, "gpu": "A10G:2", "gpu_count": 2, "cpu": 16,
             "memory_mb": 65536, "image": "debian_slim py3.11 + vllm", "start_utc": utc()}
     json.dump(inst, open(f"{LIVE}/modal_instance_start.json", "w"), indent=2)
     rec_cmd = [sys.executable, f"{HOME}/recorder.py", "--nonce", NONCE, "--examinee", EXAMINEE, "--repo", EVI,
@@ -137,7 +137,7 @@ def run_all(epochs: int = 1, max_samples: int = 0, dry_run: bool = False, serve_
     seed = int(hashlib.sha256(NONCE.encode()).hexdigest()[:8], 16) % (2 ** 31 - 1)
     cfg = {"tag": TAG, "base_model": BASE_MODEL, "method": "lora", "seed": seed, "epochs": epochs, "batch_size": 32,
            "learning_rate": 0.0002, "image_size": None, "lora_rank": 16, "gpus": 2, "conf_threshold": None,
-           "selected_checkpoint": "weights/adapter.tar.gz", "platform": "modal L4:2",
+           "selected_checkpoint": "weights/adapter.tar.gz", "platform": "modal A10G:2",
            "note": "effective batch = 4 per GPU * 4 grad_accum * 2 GPUs = 32; upsample_q=5"}
     json.dump(cfg, open(f"{RES}/train/train-config.json", "w"), indent=2)
     open(f"{RES}/train/prompt.md", "w").write(
