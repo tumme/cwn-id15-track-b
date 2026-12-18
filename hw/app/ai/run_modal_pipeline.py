@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--work", required=True, help="scratch dir: hidden eval, overrides, db backup, logs")
     ap.add_argument("--traffic-dir", required=True, help="file with validation texts (one per line) used as web traffic")
     ap.add_argument("--playwright", required=True)
+    ap.add_argument("--attach", action="store_true", help="re-attach to the running app (log in --work) after the driver died")
     a = ap.parse_args()
     os.makedirs(a.out_gif_dir, exist_ok=True)
     os.makedirs(a.work, exist_ok=True)
@@ -51,15 +52,21 @@ def main():
     backup = os.path.join(a.work, "web-db.dump")
     sh(f"docker exec id15-track-b-db-1 pg_dump -U postgres -Fc hw > {backup}")
 
-    CTL.clear()
     modal_bin = os.path.join(os.path.dirname(sys.executable), "modal")
     cmd = [modal_bin, "run", "--detach", os.path.join(HERE, "modal_pipeline.py"), "--epochs", str(a.epochs), "--max-samples", str(a.max_samples)]
     if a.dry_run:
         cmd.append("--dry-run")
-    log = open(os.path.join(a.work, "modal_run.log"), "w")
-    proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=HW, env={**os.environ, "HW_AI_API_KEY": key})
-    print(f"modal run started (log {log.name})", flush=True)
+    if a.attach:  # the app keeps running remotely; only the driver loop restarts
+        log = open(os.path.join(a.work, "modal_run.log"), "a")
+        proc = None
+        print(f"attached to the running app (log {log.name})", flush=True)
+    else:
+        CTL.clear()
+        log = open(os.path.join(a.work, "modal_run.log"), "w")
+        proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=HW, env={**os.environ, "HW_AI_API_KEY": key})
+        print(f"modal run started (log {log.name})", flush=True)
 
+    log_start = len(open(log.name).read()) if a.attach else 0  # tracebacks written before attaching are old news
     seen, web_gpu, scenes = None, False, {}
 
     def scene(name, extra):
@@ -71,13 +78,18 @@ def main():
 
     try:
         while True:
-            st = CTL.get("status")
+            try:
+                st = CTL.get("status")
+            except modal.exception.ConnectionError as e:  # a brief network drop must not kill the run
+                print(f"CTL read failed, retrying: {e}", flush=True)
+                time.sleep(10)
+                continue
             if st != seen:
                 print(f"{time.strftime('%H:%M:%S')} status={st} phase={CTL.get('phase')}", flush=True)
                 seen = st
-            if "Traceback (most recent call last)" in open(log.name).read():
+            if "Traceback (most recent call last)" in open(log.name).read()[log_start:]:
                 raise SystemExit(f"GPU run raised an exception, see {log.name}")
-            if proc.poll() is not None and st not in ("done",):
+            if proc is not None and proc.poll() is not None and st not in ("done",):
                 time.sleep(5)
                 if CTL.get("status") != "done":
                     raise SystemExit(f"modal run exited rc={proc.returncode}, see {log.name}")
