@@ -2,7 +2,7 @@
 
 > **โปรเจกต์:** VoiceOfCustomer — แยกอารมณ์ข้อความลูกค้าภาษาไทย (แทร็ก B: `Qwen/Qwen3-4B-Instruct-2507` + LoRA/QLoRA + vLLM + NGINX)  
 > **ผู้จัดทำ:** เกียรติบรรจง ชาวน่าน (รหัสพนักงาน `33562` · เลขผู้สอบ `15` · Repository `cwn-id15-track-b`)  
-> **ป้ายเครื่อง:** `hw-15b-msa8j5` *(แทนที่ `msa8j5` ด้วย 6 ตัวแรกของ `nonce` ในวัน T0)*  
+> **ป้ายเครื่อง:** `hw-15b-<nonce6>` *(แทนที่ `<nonce6>` ด้วย 6 ตัวแรกของ `nonce` ในวัน T0)*  
 > **อ้างอิง:** [โจทย์กลาง](../../../../../README.md) · [โจทย์ 2 · VoiceOfCustomer](../../../../../problems/02_voice_of_customer.md) · [REQUIREMENTS.md](REQUIREMENTS.md)
 
 ---
@@ -299,7 +299,7 @@ stateDiagram-v2
 - **รูปแบบล็อก NGINX (ใช้เหมือนกันทั้งโหมด GPU และโหมดจำลอง):**
 
 ```nginx
-log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-15b-msa8j5';
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-15b-<nonce6>';
 access_log /root/hw/results/serving/nginx_access.log hw;   # โหมดจำลอง mount ที่ hw/app/logs/nginx_access.log
 error_log  /root/hw/results/serving/nginx_error.log warn;
 add_header X-Request-Id $request_id always;
@@ -377,7 +377,7 @@ docker compose up -d --build
 ```
 
 - หลังคำสั่งที่ 3 จบ `GET http://127.0.0.1:3430/api/health` ต้องตอบ HTTP `200` พร้อม `{"status":"ok"}` ภายใน **600 วินาที** โดยไม่ต้องแก้ไฟล์ใด
-- ค่าใน `.env.example` เป็นโหมดจำลอง: `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-15b-msa8j5`
+- ค่าใน `.env.example` เป็นโหมดจำลอง: `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-15b-<nonce6>`
 - ชื่อ service ใน `docker-compose.yml` ต้องใช้ชื่อตายตัว: `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1`
 - NGINX ของโหมดจำลองใช้ `least_conn` + Failover และ `log_format hw` เขียนล็อกที่ `hw/app/logs/nginx_access.log` (mount ออกมานอก container)
 - ชุดขนาด 30 ข้อความต้องได้สถานะสุดท้ายครบภายใน **60 วินาที**

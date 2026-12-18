@@ -158,7 +158,7 @@ export default function AppShell({ children, requiredRoles, narrow = false }) {
 
       <footer className="footer-stamp" data-testid="build-stamp">
         <span>
-          VoiceOfCustomer (ข้อ 2) · tag={stamp?.tag || "hw-15b-msa8j5"} · mode={stamp?.aiMode || "mock"} · commit={stamp?.commit || "dev"}
+          VoiceOfCustomer (ข้อ 2) · tag={stamp?.tag || "hw-15b-000000"} · mode={stamp?.aiMode || "mock"} · commit={stamp?.commit || "dev"}
           {stamp?.instanceId ? ` · instance=${stamp.instanceId}` : ""}
         </span>
         <span>{clock || stamp?.utc || ""}</span>

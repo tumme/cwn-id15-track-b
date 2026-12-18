@@ -2,7 +2,7 @@
 
 > **โปรเจกต์:** VoiceOfCustomer — แยกอารมณ์ข้อความลูกค้าภาษาไทย (แทร็ก B)  
 > **ผู้จัดทำ:** เกียรติบรรจง ชาวน่าน (รหัสพนักงาน `33562` · เลขผู้สอบ `15` · Repository `cwn-id15-track-b`)  
-> **ป้ายเครื่อง:** `hw-15b-msa8j5` *(แทนที่ `msa8j5` และ `SEED` จาก `nonce` ที่ได้รับในวัน T0)*  
+> **ป้ายเครื่อง:** `hw-15b-<nonce6>` *(แทนที่ `<nonce6>` และ `SEED` จาก `nonce` ที่ได้รับในวัน T0)*  
 > **อ้างอิง:** [โจทย์กลาง](../../../../../README.md) · [โจทย์ 2 · VoiceOfCustomer](../../../../../problems/02_voice_of_customer.md) · [USER-STORIES.md](USER-STORIES.md)
 
 ---
@@ -23,7 +23,7 @@
 | **FR-10** | รายงานรายวัน (`/report`) | หน้า `/report` ต้องเปิดมาที่วันที่ปัจจุบันตามเวลา `Asia/Bangkok` แสดงตารางแยกตามหน่วยงาน `U1` (ทีม Facebook) และ `U2` (ทีม LINE) คำนวณ `total`, `ok`, `warn`, `alert`, `invalid`, `error`, `ok_rate` (G9) และไฮไลต์สีแดงเมื่อ `ok_rate < 60.0` (G10) |
 | **FR-11** | การส่งออกไฟล์ CSV | ปุ่ม `report-export-csv` ต้องดาวน์โหลดไฟล์ CSV ที่มีคอลัมน์ตามลำดับ `date,unit,total,ok,warn,alert,invalid,error,ok_rate` (G11) และตัวเลขตรงกับหน้า `/report` |
 | **FR-12** | หน้าติดตามสถานะระบบ (`/telemetry`) | หน้า `/telemetry` (เฉพาะ `admin1`) ต้องแสดง `telemetry-pending` (จำนวนรายการปกติสถานะ `QUEUED` + `PROCESSING`) และรายการ `upstream-row` แสดง `data-upstream`, `data-state` (`up`/`down`), และ `data-count` ตั้งแต่ reset โดยไม่แสดงเนื้อหาข้อความลูกค้า |
-| **FR-13** | ป้ายระบุรุ่น (`build-stamp`) | ทุกหน้าเว็บต้องแสดง `build-stamp` ท้ายหน้า ประกอบด้วย `STUDENT_TAG` (`hw-15b-msa8j5`), `AI_MODE`, รหัส commit แบบสั้น, เวลา UTC ของเซิร์ฟเวอร์ (และ instance id ของ Vast.ai เมื่ออยู่ในโหมด GPU) |
+| **FR-13** | ป้ายระบุรุ่น (`build-stamp`) | ทุกหน้าเว็บต้องแสดง `build-stamp` ท้ายหน้า ประกอบด้วย `STUDENT_TAG` (`hw-15b-<nonce6>`), `AI_MODE`, รหัส commit แบบสั้น, เวลา UTC ของเซิร์ฟเวอร์ (และ instance id ของ Vast.ai เมื่ออยู่ในโหมด GPU) |
 | **FR-14** | โหมดจำลองและ Test API | ระบบต้องมี `docker-compose.yml` ที่รัน `web`, `db`, `nginx`, `mock-ai-0`, `mock-ai-1` ในโหมด `AI_MODE=mock` โดย `mock-ai-0/1` ตอบผลตามส่วนนำ `[[<label>:<conf_pct>]] ` (ไม่มีส่วนนำ = `neu` 90), `poison` (HTTP 500 ทุกครั้ง), `fail2` (HTTP 500 2 ครั้งแรก แล้วสำเร็จครั้งที่ 3) พร้อม Test API `POST /api/test/reset` และ `POST /api/test/dispatcher` (เมื่อ `ENABLE_TEST_API=1` และมี `X-Test-Key: hw-test-key`) และ `GET /api/health` |
 | **FR-15** | โหมดทดสอบบั๊ก (`BUG_MODE=1`) | ระบบต้องรองรับตัวแปรสภาพแวดล้อม `BUG_MODE=1` ที่ทำให้กติกา 3 ข้อในกลุ่ม R1–R4 และ G3–G6 ผิดเฉพาะที่ค่าขอบ (ตาม `BUGS-SECRET.md`) เพื่อใช้ในการทดสอบจับบั๊กในระยะ D5 และ V17 |
 | **FR-16** | ไปป์ไลน์เทรน วัดผล และ Serving | โปรเจกต์ต้องมีสคริปต์ครบชุดใต้ `hw/app/ai/`: เตรียมข้อมูล `train` 8,000 / `validation` 800 ข้อความจาก `pythainlp/wisesight_sentiment` (ห้ามเปิด `test`, ตัดข้อความ > 500 ตัวอักษรเหลือ 500 ตัวอักษรแรก, บันทึก `split.json` และ `prompt.md`), เทรน LoRA/QLoRA บน `Qwen/Qwen3-4B-Instruct-2507` ภายใน 60 นาที, เปิดบริการ vLLM (`127.0.0.1:8001` / `8002`) + NGINX (`c1`/`c2`/`c3`), วัดคุณภาพชุดลับ 200 ข้อความ, ยิงโหลด `loadgen`, ทดสอบ Failover, และ Live Training Dashboard (`app/dashboard/`) |
@@ -78,7 +78,7 @@
 | **NFR-05** | คุณภาพโมเดลและเวลาเทรน | โมเดล `Qwen/Qwen3-4B-Instruct-2507` + LoRA/QLoRA เทรนด้วย `train` 8,000 ข้อความและ `validation` 800 ข้อความจาก `pythainlp/wisesight_sentiment` โดยใช้ `SEED` จาก `nonce` และวัดทั้ง Baseline และโมเดลที่เทรนด้วย `temperature = 0`, `max_tokens = 16`, system prompt ชุดเดียวกัน ต้องมี **`macro_f1` ≥ 0.450** บนชุดวัดผลลับ 200 ข้อความ และสูงกว่า Baseline อย่างน้อย **0.030** (รายงาน `macro_f1` และ `recall_neg` ทศนิยม 3 ตำแหน่ง, `accuracy_pct` ทศนิยม 1 ตำแหน่ง); ช่วง `train` ต้องไม่เกิน **60 นาที** | `02_voice_of_customer.md` §2–§3, §6–§7 |
 | **NFR-06** | ความเร็วในการเปิดระบบและโหมดจำลอง | การเปิดเว็บโหมดจำลองด้วย `cp .env.example .env && docker compose up -d --build` ต้องทำให้ `GET http://127.0.0.1:3430/api/health` ตอบ `200 {"status":"ok"}` ภายใน **600 วินาที** และชุดขนาด 30 ข้อความ (`MOCK_DELAY_MS=200`) ต้องประมวลผลจนได้สถานะสุดท้ายครบภายใน **60 วินาที** | `README.md` ข้อกำหนดเว็บ §1 |
 | **NFR-07** | ความปลอดภัยและความลับของข้อมูล | พอร์ต `8080` ของ NGINX เป็นพอร์ตเดียวที่เปิดออกภายนอกบนเครื่องเช่าและบังคับตรวจ `Authorization: Bearer <AI_API_KEY>`; ห้าม commit `.env`, API key, token หรือ storage state ลง repository ทุก branch; ห้ามส่งข้อความลูกค้าหรือชุดวัดผลลับไปยังบริการ AI ภายนอก และห้ามใช้ split `test` (2,671 ข้อความ) หรือแถวนอก `split.json` ในการเทรน | `02_voice_of_customer.md` §1.1, §2 · `README.md` K6 |
-| **NFR-08** | การตรวจสอบย้อนหลังและหลักฐาน | ล็อก NGINX ต้องใช้รูปแบบ `hw` ต่อเนื่องโดยมีป้ายเครื่อง `hw-15b-msa8j5` ทุกบรรทัดและผูก `X-Request-Id` / `X-Upstream` แบบ 1 : 1 กับไฟล์ผล (`baseline_predictions.jsonl`, `predictions.jsonl`, `loadgen_raw.jsonl`) ส่วนเว็บเก็บ header ของคำขอประมวลผลไว้กับแต่ละรายการ; ไฟล์หลักฐานต้องไม่เกินเพดานขนาด (JPEG ≤ 150 KB, MP4 ≤ 10 MB, GIF ≤ 3 MB, รวม `evidence/` ≤ 200 MB) | `README.md` ระบบหลักฐาน & K7–K8 |
+| **NFR-08** | การตรวจสอบย้อนหลังและหลักฐาน | ล็อก NGINX ต้องใช้รูปแบบ `hw` ต่อเนื่องโดยมีป้ายเครื่อง `hw-15b-<nonce6>` ทุกบรรทัดและผูก `X-Request-Id` / `X-Upstream` แบบ 1 : 1 กับไฟล์ผล (`baseline_predictions.jsonl`, `predictions.jsonl`, `loadgen_raw.jsonl`) ส่วนเว็บเก็บ header ของคำขอประมวลผลไว้กับแต่ละรายการ; ไฟล์หลักฐานต้องไม่เกินเพดานขนาด (JPEG ≤ 150 KB, MP4 ≤ 10 MB, GIF ≤ 3 MB, รวม `evidence/` ≤ 200 MB) | `README.md` ระบบหลักฐาน & K7–K8 |
 
 ---
 

@@ -11,21 +11,25 @@
  *
  * Usage:
  *   NONCE=k7m2qx9d4tza OUT_MP4=/path/to/vast_backcheck.mp4 \
- *     node /Volumes/External/Labs/05_Final_Homework/_prep_id15/evidence_tools/record_vast_backcheck.mjs
+ *     node hw/app/dashboard/record_vast_backcheck.mjs
  */
 import { chromium } from "playwright";
 import { execFileSync } from "child_process";
 import fs from "fs";
 import os from "os";
 import path from "path";
+import { fileURLToPath } from "url";
 
-const NONCE = process.env.NONCE || "msa8j5xlvo2p";
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const PREP_DIR = process.env.PREP_DIR || path.resolve(SCRIPT_DIR, "../../../../_prep_id15");
+
+const NONCE = process.env.NONCE || "000000000000";
 const STORAGE_STATE =
   process.env.VAST_STATE ||
-  "/Volumes/External/Labs/05_Final_Homework/_prep_id15/secrets/vast_state.json";
+  path.join(PREP_DIR, "secrets", "vast_state.json");
 const OUT_MP4 =
   process.env.OUT_MP4 ||
-  "/Volumes/External/Labs/05_Final_Homework/_prep_id15/evidence_tools/vast_backcheck.mp4";
+  path.join(PREP_DIR, "evidence_tools", "vast_backcheck.mp4");
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "vast-backcheck-"));
 

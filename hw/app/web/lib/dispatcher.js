@@ -1,5 +1,5 @@
 import { pool, ensureDb } from "./db.js";
-import { evaluateRules } from "./rules.js";
+import { evaluateRoadCount } from "./rules.js";
 
 const AI_BASE_URL = (process.env.AI_BASE_URL || "http://nginx:8080").replace(/\/$/, "");
 const AI_API_KEY = process.env.AI_API_KEY || "mock-dev-key";
@@ -132,7 +132,7 @@ async function processItem(item) {
       if (resp.ok) {
         const data = await resp.json();
         const shortSide = Math.min(item.width || 640, item.height || 640);
-        const finalStatus = evaluateRules(data.answer, shortSide);
+        const finalStatus = evaluateRoadCount(data.answer, shortSide);
 
         if (lastUpstream) {
           await pool.query(

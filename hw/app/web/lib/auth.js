@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
 
-const SECRET = process.env.SESSION_SECRET || "voc-cwn-id15-secret";
+const SECRET = process.env.SESSION_SECRET || "roadcount-cwn-id15-secret";
 export const COOKIE_NAME = "rc_session";
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 

@@ -11,24 +11,28 @@
  *
  * Usage:
  *   NONCE=k7m2qx9d4tza TAG=hw-15a-k7m2qx SSH_HOST=root@<vast-ip> SSH_PORT=<port> \
- *     node /Volumes/External/Labs/05_Final_Homework/_prep_id15/evidence_tools/dashboard_server.mjs
+ *     node hw/app/dashboard/dashboard_server.mjs
  */
 import http from "http";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const PREP_DIR = process.env.PREP_DIR || path.resolve(SCRIPT_DIR, "../../../../_prep_id15");
 
 const execFileAsync = promisify(execFile);
 
 const PORT = Number(process.env.DASHBOARD_PORT || 3499);
-const NONCE = process.env.NONCE || "msa8j5xlvo2p";
-const TAG = process.env.TAG || "hw-15b-msa8j5";
+const NONCE = process.env.NONCE || "000000000000";
+const TAG = process.env.TAG || "hw-15a-000000";
 const SSH_HOST = process.env.SSH_HOST || ""; // e.g. root@1.2.3.4
 const SSH_PORT = process.env.SSH_PORT || "22";
 const VAST_SHOT_PATH =
   process.env.VAST_SHOT_PATH ||
-  "/Volumes/External/Labs/05_Final_Homework/_prep_id15/evidence_tools/latest_vast.jpg";
+  path.join(PREP_DIR, "evidence_tools", "latest_vast.jpg");
 const EXPECTED_EVAL_TOTAL = Number(process.env.EVAL_TOTAL || 200);
 
 let cachedMetrics = {

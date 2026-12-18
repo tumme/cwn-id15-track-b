@@ -10,13 +10,17 @@
  *
  * Usage:
  *   PHASE=train SSH_HOST=root@<ip> SSH_PORT=<port> \
- *     node /Volumes/External/Labs/05_Final_Homework/_prep_id15/evidence_tools/capture_timelapse.mjs
+ *     node hw/app/dashboard/capture_timelapse.mjs
  */
 import { chromium } from "playwright";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const PREP_DIR = process.env.PREP_DIR || path.resolve(SCRIPT_DIR, "../../../../_prep_id15");
 
 const execFileAsync = promisify(execFile);
 
@@ -24,13 +28,13 @@ const PHASE = process.env.PHASE || "train"; // train or eval
 const DASHBOARD_URL = process.env.DASHBOARD_URL || "http://127.0.0.1:3499";
 const STORAGE_STATE =
   process.env.VAST_STATE ||
-  "/Volumes/External/Labs/05_Final_Homework/_prep_id15/secrets/vast_state.json";
+  path.join(PREP_DIR, "secrets", "vast_state.json");
 const VAST_SHOT_PATH =
   process.env.VAST_SHOT_PATH ||
-  "/Volumes/External/Labs/05_Final_Homework/_prep_id15/evidence_tools/latest_vast.jpg";
+  path.join(PREP_DIR, "evidence_tools", "latest_vast.jpg");
 const LOCAL_FRAMES_DIR =
   process.env.LOCAL_FRAMES_DIR ||
-  `/Volumes/External/Labs/05_Final_Homework/_prep_id15/evidence_tools/frames_${PHASE}`;
+  path.join(PREP_DIR, "evidence_tools", `frames_${PHASE}`);
 const SSH_HOST = process.env.SSH_HOST || "";
 const SSH_PORT = process.env.SSH_PORT || "22";
 const MAX_FRAMES = Number(process.env.MAX_FRAMES || 180); // <= 60 min at 20s interval

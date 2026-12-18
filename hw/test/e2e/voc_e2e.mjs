@@ -5,11 +5,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 import assert from "assert";
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import { execFileSync } from "child_process";
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:3430";
 const TEST_KEY = process.env.TEST_KEY || "hw-test-key";
-const GIF_OUT = process.env.GIF_OUT || "/Volumes/External/Labs/05_Final_Homework/cwn-id15-track-b/hw/evidence/gif/TC-01-voc-e2e.gif";
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const GIF_OUT = process.env.GIF_OUT || path.resolve(SCRIPT_DIR, "../../evidence/gif/TC-01-voc-e2e.gif");
 
 async function resetDb() {
   const r = await fetch(`${BASE}/api/test/reset`, { method: "POST", headers: { "x-test-key": TEST_KEY } });

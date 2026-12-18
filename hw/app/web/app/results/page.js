@@ -133,7 +133,7 @@ const BOX_COLORS = {
 
 function viewOf(it) {
   const a = it.answer_json || {};
-  const shortSide = Math.min(it.width || 640, it.height || 640); // same input the dispatcher gives evaluateRules
+  const shortSide = Math.min(it.width || 640, it.height || 640); // same input the dispatcher gives evaluateRoadCount
   return {
     a,
     counts: CFG.counts ? CFG.counts(a) : null,
