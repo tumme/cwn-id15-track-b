@@ -23,6 +23,9 @@ from datetime import datetime, timezone
 LEVELS_B = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
 
 
+KILL_TREE = "kt(){ for c in $(pgrep -P $1); do kt $c; done; kill -9 $1 2>/dev/null; }; "
+
+
 def utc_from_ts(ts: float) -> str:
     return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
@@ -220,7 +223,9 @@ def main():
         def killer():
             time.sleep(30.0)
             stop_holder["stop"] = time.time()
-            subprocess.run(["bash", "-c", "kill $(lsof -t -iTCP:8002 -sTCP:LISTEN) 2>/dev/null; true"])
+            # SIGKILL the 8002 server and its engine children: SIGTERM lets uvicorn drain the open streams, which then
+            # hang to the 60 s timeout, and least_conn keeps NGINX off 8002 until they end (no connect error logged)
+            subprocess.run(["bash", "-c", KILL_TREE + "for p in $(lsof -t -iTCP:8002 -sTCP:LISTEN); do kt $p; done; true"])
 
         threading.Thread(target=killer, daemon=True).start()
         recs = run_level("failover", args.failover_n, 1, 90.0, 0.0, items, args.url, args.api_key, args.tag, raw_path)
