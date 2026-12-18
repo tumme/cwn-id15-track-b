@@ -1,0 +1,35 @@
+{
+  "problem": "02_VoiceOfCustomer",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "gpus": "2x NVIDIA L4 (DDP torchrun)",
+  "nonce": "msa8j5xlvo2p",
+  "tag": "hw-15b-msa8j5",
+  "seed": 552668369,
+  "train_samples": 23532,
+  "epochs": 1,
+  "train_seconds": 2526.45,
+  "before": {
+    "n": 200,
+    "macro_f1": 0.3916,
+    "accuracy": 0.465,
+    "per_class_f1": {
+      "pos": 0.2581,
+      "neu": 0.4908,
+      "neg": 0.6842,
+      "q": 0.1333
+    }
+  },
+  "after": {
+    "n": 200,
+    "macro_f1": 0.569,
+    "accuracy": 0.685,
+    "per_class_f1": {
+      "pos": 0.4138,
+      "neu": 0.7321,
+      "neg": 0.7664,
+      "q": 0.3636
+    }
+  },
+  "delta_macro_f1": 0.1774,
+  "adapter_mb": 118.71
+}
