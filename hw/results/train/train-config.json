@@ -1,0 +1,15 @@
+{
+  "tag": "hw-15b-msa8j5",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "method": "lora",
+  "seed": 552668369,
+  "epochs": 1,
+  "batch_size": 32,
+  "learning_rate": 0.0002,
+  "image_size": null,
+  "lora_rank": 16,
+  "gpus": 2,
+  "conf_threshold": null,
+  "selected_checkpoint": "weights/adapter.tar.gz",
+  "note": "nonce sha256[:8]=2700152016; modal_train.py computed seed = sha256[:8] % (2**31 - 1) = 552668369; effective batch = 4 * 4 grad_accum * 2 GPUs = 32; upsample_q=5 (total 23532 rows)"
+}
