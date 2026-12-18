@@ -214,7 +214,7 @@ def main():
         report = {
             "problem": "02_VoiceOfCustomer",
             "model": model_id,
-            "gpus": "2x NVIDIA L4 (DDP torchrun)",
+            "gpus": f"{os.environ.get("WORLD_SIZE", "?")}x {torch.cuda.get_device_name(0)} (DDP torchrun)",
             "nonce": args.nonce,
             "tag": args.tag,
             "seed": seed,
