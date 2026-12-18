@@ -515,7 +515,13 @@ export default function ResultsPage() {
 
   async function clearAll() {
     if (!window.confirm("ลบผลการตรวจทั้งหมด? ย้อนกลับไม่ได้")) return;
-    await fetch("/api/results", { method: "DELETE" });
+    const r = await fetch("/api/results", { method: "DELETE" });
+    if (!r.ok) {
+      window.alert(r.status === 403
+        ? "ไม่มีสิทธิ์ล้างรายการ"
+        : "ล้างรายการไม่สำเร็จ (" + r.status + ")");
+      return;
+    }
     load();
   }
 

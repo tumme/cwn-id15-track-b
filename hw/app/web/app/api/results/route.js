@@ -31,10 +31,15 @@ export async function GET() {
 }
 
 export async function DELETE() {
-  if (!process.env.AUTO_LOGIN_USER) {
-    return NextResponse.json({ error: "forbidden" }, { status: 403 });
-  }
   await ensureDb();
+  const user = await getSession();
+  if (!user) return NextResponse.json({ error: "กรุณาเข้าสู่ระบบ" }, { status: 401 });
+  if (user.role === "admin") return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (user.role === "staff") { // staff clears only their own unit
+    await pool.query("DELETE FROM overrides WHERE item_id IN (SELECT id FROM items WHERE unit = $1)", [user.unit]);
+    await pool.query("DELETE FROM items WHERE unit = $1", [user.unit]);
+    return NextResponse.json({ ok: true });
+  }
   await pool.query("DELETE FROM overrides");
   await pool.query("DELETE FROM items");
   await pool.query("UPDATE dispatcher_state SET paused = FALSE, consecutive_urgent = 0, next_seq = 1 WHERE id = 1");
