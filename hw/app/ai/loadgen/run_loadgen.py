@@ -4,7 +4,7 @@ Track B: Closed-loop Streaming Load Generator & Failover Tester (hw_checker K7, 
 - Levels: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
 - stream=True, temperature=0, stream_options={"include_usage": True}
 - Measures ttft_ms (p95), speed_tps (p5), tokens_per_s, error_rate, stream_broken.
-- Failover: 90s, stops GPU 1 (port 8002) at t=30s.
+- Failover: 90s, stops GPU 1 (port 8002 listener only, NGINX untouched) at t=30s.
 """
 import argparse
 import base64
@@ -220,7 +220,7 @@ def main():
         def killer():
             time.sleep(30.0)
             stop_holder["stop"] = time.time()
-            subprocess.run(["bash", "-c", "fuser -k 8002/tcp || pkill -f 'port 8002' || true"])
+            subprocess.run(["bash", "-c", "kill $(lsof -t -iTCP:8002 -sTCP:LISTEN) 2>/dev/null; true"])
 
         threading.Thread(target=killer, daemon=True).start()
         recs = run_level("failover", args.failover_n, 1, 90.0, 0.0, items, args.url, args.api_key, args.tag, raw_path)

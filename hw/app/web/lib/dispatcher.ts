@@ -3,6 +3,37 @@ import { evaluateRoadCount } from "./rules";
 
 const AI_BASE_URL = (process.env.AI_BASE_URL || "http://nginx:8080").replace(/\/$/, "");
 const AI_API_KEY = process.env.AI_API_KEY || "mock-dev-key";
+const GPU = process.env.AI_MODE === "gpu";
+// GPU mode: NGINX -> vLLM (OpenAI API, LoRA "trained"); same system prompt as training (results/train/prompt.md)
+const SYS_PROMPT =
+  'คุณคือระบบจัดประเภทความเห็นลูกค้าภาษาไทย ตอบเป็น JSON รูปแบบเดียวเท่านั้น: {"label":"pos|neu|neg|q"} โดย pos=ชม/พอใจ, neu=กลางๆ/ข่าว, neg=ตำหนิ/ไม่พอใจ, q=คำถาม';
+
+// vLLM reply -> {raw, answer}; conf_pct = floor(exp(sum of logprobs of the tokens that spell the label value) * 100)
+export function fromChat(j, text) {
+  const choice = j?.choices?.[0] || {};
+  const content = String(choice.message?.content || "");
+  const logprobs = (choice.logprobs?.content || []).map((t) => ({ token: t.token, logprob: t.logprob }));
+  const raw = { text: content, logprobs, completion_tokens: j?.usage?.completion_tokens ?? logprobs.length };
+  let label;
+  try {
+    label = JSON.parse(content.trim()).label;
+  } catch {
+    return { raw, answer: null };
+  }
+  if (typeof label !== "string") return { raw, answer: null };
+  const m = /"label"\s*:\s*"([^"]*)"/.exec(content);
+  let sum = 0;
+  if (m) {
+    const start = m.index + m[0].length - 1 - m[1].length, end = start + m[1].length;
+    let pos = 0;
+    for (const t of logprobs) {
+      const next = pos + t.token.length;
+      if (next > start && pos < end) sum += t.logprob;
+      pos = next;
+    }
+  }
+  return { raw, answer: { label: label.trim().toLowerCase(), conf_pct: Math.floor(Math.exp(sum) * 100), text_len: Array.from(text).length } };
+}
 const CONCURRENCY = 4;
 
 async function claimNextItem() {
@@ -109,13 +140,18 @@ async function processItem(item) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 60_000);
     try {
-      const resp = await fetch(`${AI_BASE_URL}/v1/detect`, {
+      const text = item.input_text || item.error_text || "";
+      const resp = await fetch(GPU ? `${AI_BASE_URL}/v1/chat/completions` : `${AI_BASE_URL}/v1/detect`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${AI_API_KEY}`,
         },
-        body: JSON.stringify({
+        body: GPU ? JSON.stringify({
+          model: "trained",
+          messages: [{ role: "system", content: SYS_PROMPT }, { role: "user", content: Array.from(text).slice(0, 500).join("") }],
+          temperature: 0, max_tokens: 16, logprobs: true,
+        }) : JSON.stringify({
           item_id: item.id,
           filename: item.item_name,
           text: item.error_text || "",
@@ -130,11 +166,26 @@ async function processItem(item) {
       lastReqId = resp.headers.get("x-request-id") || lastReqId;
 
       if (resp.ok) {
-        const data = await resp.json();
+        const data = GPU ? fromChat(await resp.json(), item.input_text || item.error_text || "") : await resp.json();
+        if (GPU && !data.answer) { // G5: reply is not the JSON we asked for
+          lastError = `model output is not JSON: ${String(data.raw.text).slice(0, 80)}`;
+          continue;
+        }
         const shortSide = Math.min(item.width || 640, item.height || 640);
         const finalStatus = evaluateRoadCount(data.answer, shortSide);
 
         if (lastUpstream) {
+          // NGINX lists every upstream it tried ("a, b"): the earlier ones failed, only the last answered
+          const tried = lastUpstream.split(",").map((s) => s.trim()).filter(Boolean);
+          lastUpstream = tried[tried.length - 1];
+          for (const failed of tried.slice(0, -1)) {
+            await pool.query(
+              `INSERT INTO upstream_stats (upstream, success_count, last_ok, last_seen)
+               VALUES ($1, 0, FALSE, NOW())
+               ON CONFLICT (upstream) DO UPDATE SET last_ok = FALSE, last_seen = NOW()`,
+              [failed]
+            );
+          }
           await pool.query(
             `INSERT INTO upstream_stats (upstream, success_count, last_ok, last_seen)
              VALUES ($1, 1, TRUE, NOW())
@@ -164,13 +215,14 @@ async function processItem(item) {
       }
 
       lastError = `HTTP ${resp.status}`;
-      if (lastUpstream) {
+      // every upstream NGINX tried for this request failed
+      for (const failed of (lastUpstream || "").split(",").map((s) => s.trim()).filter(Boolean)) {
         await pool.query(
           `INSERT INTO upstream_stats (upstream, success_count, last_ok, last_seen)
            VALUES ($1, 0, FALSE, NOW())
            ON CONFLICT (upstream) DO UPDATE
            SET last_ok = FALSE, last_seen = NOW()`,
-          [lastUpstream]
+          [failed]
         );
       }
     } catch (err) {

@@ -11,6 +11,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 import os
 import urllib.error
 import urllib.request
@@ -24,6 +25,20 @@ def utc_now() -> str:
 
 def compute_order(nonce: str, ids: list[str]) -> list[str]:
     return sorted(ids, key=lambda i: hashlib.sha256(f"{nonce}:{i}".encode()).hexdigest())
+
+
+def label_conf_pct(lps):
+    """floor(exp(sum logprob of the tokens that spell the label value) * 100); same rule as web/lib/dispatcher.ts"""
+    text, spans = "", []
+    for t in lps:
+        spans.append((len(text), len(text) + len(t["token"]), t["logprob"]))
+        text += t["token"]
+    m = re.search(r'"label"\s*:\s*"([^"]*)"', text)
+    if not m:
+        return 0
+    a, b = m.span(1)
+    s = sum(lp for (x, y, lp) in spans if x < b and y > a)
+    return max(0, min(100, int(math.floor(math.exp(s) * 100))))
 
 
 def main():
@@ -101,8 +116,7 @@ def main():
                     answer = None
                     err = f"json parse error: {pe}"
                 if isinstance(answer, dict) and lps:
-                    conf = math.exp(sum(x["logprob"] for x in lps[:4]))
-                    answer["conf_pct"] = max(0, min(100, int(math.floor(conf * 100))))
+                    answer["conf_pct"] = label_conf_pct(lps)
                 return {
                     "tag": args.tag, "id": item_id, "model": args.model,
                     "request_id": resp.headers.get("X-Request-Id"),

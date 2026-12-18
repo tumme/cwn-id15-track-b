@@ -19,13 +19,15 @@ export async function GET() {
   );
 
   const now = Date.now();
+  // the dispatcher sends continuously while busy: an upstream silent for 10 s while another answered is down
+  const STALE_MS = 10_000;
   const anyRecentOther = upRes.rows.some(
-    (r) => r.last_ok && now - new Date(r.last_seen).getTime() <= 30_000
+    (r) => r.last_ok && now - new Date(r.last_seen).getTime() <= STALE_MS
   );
 
   const upstreams = upRes.rows.map((r) => {
     const ageMs = now - new Date(r.last_seen).getTime();
-    const isDown = !r.last_ok || (anyRecentOther && ageMs > 30_000);
+    const isDown = !r.last_ok || (anyRecentOther && ageMs > STALE_MS);
     return {
       upstream: r.upstream,
       count: r.success_count,
