@@ -154,12 +154,13 @@ function viewOf(it) {
   };
 }
 
-function AnnotatedImage({ item, maxWidth = 52, showLabels = false }) {
+function AnnotatedImage({ item, maxWidth = 52, showLabels = false, scanning = false }) {
   const w = item.width || 640;
   const h = item.height || 640;
   const boxes = item.raw_json?.boxes || [];
   const confThr = item.raw_json?.conf_threshold ?? 0.25;
-  const visibleBoxes = boxes.filter((b) => (b.conf ?? 1) >= confThr);
+  // real YOLO also returns non-violation classes (Hardhat, Machinery…); show only classes in the legend
+  const visibleBoxes = boxes.filter((b) => (b.conf ?? 1) >= confThr && (PID !== 7 || BOX_COLORS[b.cls]));
 
   if (!item.has_image) {
     return <span style={{ color: "var(--muted)", fontSize: 11 }}>TXT</span>;
@@ -174,12 +175,12 @@ function AnnotatedImage({ item, maxWidth = 52, showLabels = false }) {
             const [x1, y1, x2, y2] = b.xyxy || [0, 0, 0, 0];
             const color = BOX_COLORS[b.cls] || "#d93025";
             return (
-              <g key={idx}>
-                <rect x={x1} y={y1} width={Math.max(1, x2 - x1)} height={Math.max(1, y2 - y1)} fill="none" stroke={color} strokeWidth={showLabels ? 3 : 6} />
+              <g key={idx} className="mk" style={{ animationDelay: `${Math.min(idx, 12) * 50}ms` }}>
+                <rect x={x1} y={y1} width={Math.max(1, x2 - x1)} height={Math.max(1, y2 - y1)} rx="3" fill={color} fillOpacity="0.1" stroke={color} strokeWidth={showLabels ? 2.5 : maxWidth <= 80 ? 1.5 : 2} vectorEffect="non-scaling-stroke" />
                 {showLabels && (
                   <>
                     <rect x={x1} y={Math.max(0, y1 - 18)} width={Math.min(w - x1, 90)} height={18} fill={color} fillOpacity="0.9" />
-                    <text x={x1 + 4} y={Math.max(13, y1 - 4)} fill="#fff" fontSize="12" fontWeight="600" fontFamily="Inter, sans-serif">
+                    <text x={x1 + 4} y={Math.max(13, y1 - 4)} fill="#fff" fontSize="12" fontWeight="600" fontFamily="Roboto, sans-serif">
                       {b.cls} {b.conf != null ? b.conf.toFixed(2) : ""}
                     </text>
                   </>
@@ -188,6 +189,14 @@ function AnnotatedImage({ item, maxWidth = 52, showLabels = false }) {
             );
           })}
         </svg>
+      )}
+      {scanning && (
+        <div className="rc-mark-layer">
+          <div className="rc-scan-beam" />
+          <div className="rc-mbox m1" data-lbl="1 · ตรวจจับ" />
+          <div className="rc-mbox m2" data-lbl="2 · วิเคราะห์" />
+          <div className="rc-mbox m3" data-lbl="3 · ตรวจสอบ" />
+        </div>
       )}
     </div>
   );
@@ -784,7 +793,7 @@ export default function ResultsPage() {
                 return (
                   <article
                     key={it.id}
-                    className={`res-card ${isProc ? "scanning" : ""}`}
+                    className={`res-card ${isProc ? "scanning" : ""} ${it.has_image ? "has-img" : ""}`}
                     data-testid="result-row"
                     data-item={it.item_name}
                     data-unit={it.unit}
@@ -799,14 +808,7 @@ export default function ResultsPage() {
                     {it.has_image && (
                       <>
                         <div className={`rc-media ${PORTRAIT_PIDS.has(PID) ? "portrait" : "wide"}`} onClick={() => setDetailItem(it.id)} title="คลิกเพื่อขยายดูรายละเอียด">
-                          <AnnotatedImage item={it} maxWidth="100%" showLabels={false} />
-                          {isProc && (
-                          <div className="rc-mark-layer">
-                            <div className="rc-mbox m1" data-lbl="MARK 01 · DETECT" />
-                            <div className="rc-mbox m2" data-lbl="MARK 02 · ANALYZE" />
-                            <div className="rc-mbox m3" data-lbl="MARK 03 · VERIFY" />
-                          </div>
-                        )}
+                          <AnnotatedImage item={it} maxWidth={300} showLabels={false} scanning={isProc} />
                         <span className="rc-seq">#{it.seq != null ? String(it.seq).padStart(2, "0") : "—"}</span>
                           <span className="rc-st">
                             <StatusTag s={it.status} />

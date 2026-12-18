@@ -866,7 +866,7 @@ footer.footer-stamp {
   background: var(--primary);
   transition: width 0.4s ease;
 }
-.res-card.scanning { border-color: var(--red); }
+.res-card.scanning { border-color: var(--primary); }
 .res-card.scanning .rc-media img { filter: grayscale(0.45) contrast(0.95); opacity: 0.82; }
 .rc-scan-grid {
   position: absolute;
@@ -881,8 +881,8 @@ footer.footer-stamp {
   right: 0;
   height: 2.5px;
   top: 0;
-  background: var(--red);
-  box-shadow: 0 0 12px 2px rgba(238,59,59,0.65);
+  background: var(--primary);
+  box-shadow: 0 0 12px 2px rgba(26,115,232,0.55);
   animation: scan 1.1s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -912,18 +912,18 @@ footer.footer-stamp {
 }
 .rc-mbox {
   position: absolute;
-  border: 2px solid var(--red);
-  background: rgba(238, 59, 59, 0.08);
-  border-radius: 2px;
+  border: 2px solid var(--primary);
+  background: rgba(26, 115, 232, 0.10);
+  border-radius: 3px;
   opacity: 0;
-  animation: markLock 1.8s ease-in-out infinite;
+  animation: markLock 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
 }
 .rc-mbox::before {
   content: attr(data-lbl);
   position: absolute;
   top: -16px;
   left: -2px;
-  background: var(--red);
+  background: var(--primary);
   color: #fff;
   font-family: var(--mono);
   font-size: 9.5px;
@@ -932,15 +932,16 @@ footer.footer-stamp {
   border-radius: 2px 2px 0 0;
   white-space: nowrap;
 }
-.rc-mbox.m1 { left: 10%; top: 14%; width: 42%; height: 22%; animation-delay: 0s; border-color: #111; background: rgba(17,17,17,0.08); }
-.rc-mbox.m1::before { background: #111; }
-.rc-mbox.m2 { left: 28%; top: 44%; width: 54%; height: 22%; animation-delay: 0.45s; border-color: #c98a12; background: rgba(201,138,18,0.10); }
-.rc-mbox.m2::before { background: #c98a12; }
-.rc-mbox.m3 { left: 16%; top: 72%; width: 68%; height: 18%; animation-delay: 0.9s; }
+.rc-mbox.m1 { left: 10%; top: 14%; width: 42%; height: 22%; animation-delay: 0s; }
+.rc-mbox.m1::before { background: var(--primary); }
+.rc-mbox.m2 { left: 28%; top: 44%; width: 54%; height: 22%; animation-delay: 0.5s; border-color: var(--yellow); background: rgba(249,171,0,0.12); }
+.rc-mbox.m2::before { background: var(--yellow); color: var(--ink); }
+.rc-mbox.m3 { left: 16%; top: 72%; width: 68%; height: 18%; animation-delay: 1s; border-color: var(--green); background: rgba(24,128,56,0.10); }
+.rc-mbox.m3::before { background: var(--green); }
 @keyframes markLock {
-  0%   { opacity: 0; transform: scale(1.08); }
-  20%  { opacity: 1; transform: scale(1); }
-  75%  { opacity: 0.95; transform: scale(1); }
+  0%   { opacity: 0; transform: scale(1.15); }
+  15%  { opacity: 1; transform: scale(1); }
+  70%  { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: scale(0.98); }
 }
 
@@ -1033,3 +1034,24 @@ tr.row-click:hover td { background: var(--bg); }
 .chips { align-items: center; }
 .chips-label { font-size: 11.5px; color: var(--muted); margin-right: 4px; }
 .res-card .rc-title > div { min-width: 0; }
+
+/* ---- Result card with picture: picture left, results right ---- */
+.res-card.has-img {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+}
+.res-card.has-img .rc-media { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: auto; min-height: 280px; border-bottom: 0; border-right: 1px solid var(--line); background: var(--bg); }
+.res-card.has-img .rc-body { grid-column: 2; grid-row: 1; padding: 20px 24px; }
+.res-card.has-img .rc-foot { grid-column: 2; grid-row: 2; }
+@media (max-width: 800px) {
+  .res-card.has-img { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .res-card.has-img .rc-media, .res-card.has-img .rc-body, .res-card.has-img .rc-foot { grid-column: 1; grid-row: auto; }
+  .res-card.has-img .rc-media { min-height: 0; aspect-ratio: 4 / 3; border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+/* ---- Final marks reveal ---- */
+.mk { transform-box: fill-box; transform-origin: center; animation: mkIn 0.35s ease-out both; }
+@keyframes mkIn { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mk, .rc-mbox, .rc-scan-beam { animation: none; } .rc-mbox { opacity: 1; } }
