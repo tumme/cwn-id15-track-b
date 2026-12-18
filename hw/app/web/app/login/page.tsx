@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import AppShell from "../../components/AppShell.js";
+import AppShell from "../../components/AppShell";
 
 const QUICK = [
   { u: "staff1", role: "ผู้ส่งงาน · เขต U1" },
@@ -17,7 +17,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function onSubmit(e, creds) {
+  async function onSubmit(e: any, creds?: any) {
     e?.preventDefault();
     const body = creds || { username, password };
     setError("");

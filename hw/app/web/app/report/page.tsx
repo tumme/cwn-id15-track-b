@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
-import AppShell from "../../components/AppShell.js";
+import AppShell from "../../components/AppShell";
 import { OK_RATE_RED_THRESHOLD } from "../../lib/rules.js";
 
 function todayBangkok() {

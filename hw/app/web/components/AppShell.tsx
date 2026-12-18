@@ -10,7 +10,7 @@ const ACCOUNTS = [
   { username: "admin1", label: "admin1 · admin", dest: "/telemetry" },
 ];
 
-export default function AppShell({ children, requiredRoles, narrow = false }) {
+export default function AppShell({ children, requiredRoles = null, narrow = false }: { children?: any; requiredRoles?: string[] | null; narrow?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
   const [user, setUser] = useState(null);

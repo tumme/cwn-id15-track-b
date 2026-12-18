@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import AppShell from "../../components/AppShell.js";
+import AppShell from "../../components/AppShell";
 
 const MAX = 30;
 const MAX_URG = 5;
@@ -17,7 +17,7 @@ export default function SubmitPage() {
   const fileRef = useRef(null);
 
   async function onTxtFiles(fileList) {
-    const arr = Array.from(fileList || []).filter((f) => /\.(txt|csv|log|md)$/i.test(f.name) || f.type.startsWith("text/"));
+    const arr = Array.from<File>(fileList || []).filter((f) => /\.(txt|csv|log|md)$/i.test(f.name) || f.type.startsWith("text/"));
     if (!arr.length) {
       setError("กรุณาเลือกไฟล์ข้อความ (.txt / .csv)");
       return;

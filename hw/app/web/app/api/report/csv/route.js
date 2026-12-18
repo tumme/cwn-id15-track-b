@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { ensureDb } from "../../../../lib/db.js";
 import { getSession } from "../../../../lib/auth.js";
 import { bangkokToday } from "../../../../lib/rules.js";
-import { buildReportRows } from "../route.js";
+import { buildReportRows } from "../../../../lib/reportRows.js";
 
 export async function GET(req) {
   await ensureDb();

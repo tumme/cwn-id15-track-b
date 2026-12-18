@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
-import AppShell from "../../components/AppShell.js";
+import AppShell from "../../components/AppShell";
 import { explainStatus, computeOkRate, isReportRed, OK_RATE_RED_THRESHOLD } from "../../lib/rules.js";
 
-const PID = 2;
+const PID: number = 2;
 
 const n = (v) => Number(v ?? 0) || 0;
 const pct = (a, b) => (b > 0 ? `${Math.round((a * 100) / b)}%` : "—");
@@ -123,7 +123,7 @@ const CONFIG = {
     },
   },
 };
-const CFG = CONFIG[PID];
+const CFG: any = CONFIG[PID];
 const RULE_KEYS = ["R1", "R2", "R3", "R4"];
 const LEVEL_COLOR = { WARN: "var(--warn)", ALERT: "var(--red)", INVALID: "var(--muted)" };
 const STATUS_TH = { OK: "ปกติ", WARN: "ต้องดู", ALERT: "จัดการทันที", INVALID: "ไม่ผ่านเงื่อนไข", ERROR: "ผิดพลาด", PENDING: "รอคิว", QUEUED: "รอคิว", PROCESSING: "กำลังวิเคราะห์", FAILED: "ล้มเหลว" };
@@ -134,7 +134,7 @@ const StatusTag = ({ s }) => (
   </span>
 );
 const SENTI = { pos: ["เชิงบวก", "pos"], neu: ["กลางๆ", "neu"], neg: ["เชิงลบ", "neg"], q: ["คำถาม", "q"] };
-const BOX_COLORS = {
+const BOX_COLORS: Record<string, any> = {
   car: "#1a73e8", bus: "#f9ab00", truck: "#d93025",
   RBC: "#d93025", WBC: "#1a73e8", Platelets: "#f9ab00", rbc: "#d93025", wbc: "#1a73e8", plt: "#f9ab00",
   person: "#1a73e8", Person: "#1a73e8", no_hardhat: "#d93025", "NO-Hardhat": "#d93025", no_mask: "#f9ab00", "NO-Mask": "#f9ab00", no_vest: "#d93025", "NO-Safety Vest": "#d93025",
@@ -150,7 +150,7 @@ function viewOf(it) {
     cat: CFG.catOf ? CFG.catOf(a) : CFG.group ? CFG.group(a) : null,
     fields: CFG.fields(a),
     gen: CFG.gen ? CFG.gen(a) : null,
-    reasons: it.answer_json ? explainStatus(a, shortSide) : [],
+    reasons: it.answer_json ? (explainStatus as any)(a, shortSide) : [],
   };
 }
 
@@ -504,9 +504,9 @@ export default function ResultsPage() {
   const [items, setItems] = useState([]);
   const [loaded, setLoaded] = useState(false);
   const [user, setUser] = useState(null);
-  const [fStatus, setFStatus] = useState("all");
-  const [fCat, setFCat] = useState("all");
-  const [fRule, setFRule] = useState("all");
+  const [fStatus, setFStatus] = useState<any>("all");
+  const [fCat, setFCat] = useState<any>("all");
+  const [fRule, setFRule] = useState<any>("all");
   const [q, setQ] = useState("");
   const [view, setView] = useState(PID === 2 || PID === 5 ? "table" : "cards");
   const [detailItem, setDetailItem] = useState(null);
@@ -526,9 +526,9 @@ export default function ResultsPage() {
   }
 
   async function onQuickTxtUpload(fileList) {
-    const arr = Array.from(fileList || []);
+    const arr = Array.from<File>(fileList || []);
     if (!arr.length) return;
-    const texts = [];
+    const texts: string[] = [];
     for (const f of arr) {
       const c = await f.text();
       texts.push(...c.split(/\r?\n/).map((l) => l.trim()).filter(Boolean));
@@ -549,13 +549,13 @@ export default function ResultsPage() {
   }
 
   async function onQuickUpload(fileList) {
-    const arr = Array.from(fileList || []);
+    const arr = Array.from<File>(fileList || []);
     if (!arr.length) return;
     setQuickSending(true);
     try {
       const fd = new FormData();
       fd.append("urgent", "false");
-      for (const f of arr) fd.append("files", f);
+      for (const f of arr) fd.append("files", f as Blob);
       await fetch("/api/batches", { method: "POST", body: fd });
       load();
     } finally {
@@ -607,8 +607,8 @@ export default function ResultsPage() {
   const topCat = Object.entries(dist).sort((a, b) => b[1] - a[1])[0]?.[0] || "—";
 
   const ruleHits = useMemo(() => {
-    const m = { R1: 0, R2: 0, R3: 0, R4: 0 };
-    for (const it of doneItems) for (const r of new Set(it._v.reasons.map((x) => x.rule))) m[r] += 1;
+    const m: Record<string, number> = { R1: 0, R2: 0, R3: 0, R4: 0 };
+    for (const it of doneItems) for (const r of new Set<string>(it._v.reasons.map((x: any) => x.rule))) m[r] += 1;
     return m;
   }, [doneItems]);
 

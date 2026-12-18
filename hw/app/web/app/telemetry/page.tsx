@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
-import AppShell from "../../components/AppShell.js";
+import AppShell from "../../components/AppShell";
 
 function fmtTime(v) {
   if (!v) return "—";
@@ -12,7 +12,7 @@ function fmtTime(v) {
 }
 
 export default function TelemetryPage() {
-  const [data, setData] = useState({ pending: 0, upstreams: [], dispatcher: {} });
+  const [data, setData] = useState<any>({ pending: 0, upstreams: [], dispatcher: {} });
   const [dlq, setDlq] = useState({ count: 0, items: [] });
   const [msg, setMsg] = useState("");
   const [retrying, setRetrying] = useState(false);
@@ -51,7 +51,7 @@ export default function TelemetryPage() {
     }
   }
 
-  const ups = data.upstreams || [];
+  const ups: any[] = data.upstreams || [];
   const upCount = ups.filter((u) => u.state === "up").length;
   const paused = Boolean(data.dispatcher?.paused);
 
