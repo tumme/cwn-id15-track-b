@@ -4,8 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-// rules.js is ESM inside a non-module package, so load its source as a module directly.
-const src = fs.readFileSync(new URL("../app/web/lib/rules.js", import.meta.url), "utf8");
+// rules.ts is ESM inside a non-module package, so load its source as a module directly.
+const src = fs.readFileSync(new URL("../app/web/lib/rules.ts", import.meta.url), "utf8");
 const rules = await import("data:text/javascript;base64," + Buffer.from(src).toString("base64"));
 
 const PID = 2;

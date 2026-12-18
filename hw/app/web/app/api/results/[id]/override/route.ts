@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { pool, ensureDb } from "../../../../../lib/db.js";
-import { getSession } from "../../../../../lib/auth.js";
-import { unicodeLength } from "../../../../../lib/rules.js";
+import { pool, ensureDb } from "../../../../../lib/db";
+import { getSession } from "../../../../../lib/auth";
+import { unicodeLength } from "../../../../../lib/rules";
 
 const VALID_STATUSES = new Set(["OK", "WARN", "ALERT", "INVALID"]);
 

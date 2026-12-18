@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { pool, ensureDb } from "../../../../lib/db.js";
-import { encodeSession, COOKIE_NAME } from "../../../../lib/auth.js";
-import { startDispatcher } from "../../../../lib/dispatcher.js";
+import { pool, ensureDb } from "../../../../lib/db";
+import { encodeSession, COOKIE_NAME } from "../../../../lib/auth";
+import { startDispatcher } from "../../../../lib/dispatcher";
 
 export async function POST(req) {
   await ensureDb();

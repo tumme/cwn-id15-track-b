@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { pool, ensureDb } from "../../../../lib/db.js";
+import { pool, ensureDb } from "../../../../lib/db";
 
 function checkTestApi(req) {
   if (process.env.ENABLE_TEST_API !== "1") return false;
@@ -12,8 +12,9 @@ export async function POST(req) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   await ensureDb();
-  const body = await req.json().catch(() => ({}));
-  const paused = Boolean(body.paused);
-  await pool.query("UPDATE dispatcher_state SET paused = $1 WHERE id = 1", [paused]);
-  return NextResponse.json({ ok: true, paused });
+  await pool.query("TRUNCATE TABLE overrides, items, upstream_stats RESTART IDENTITY CASCADE");
+  await pool.query(
+    "UPDATE dispatcher_state SET paused = FALSE, consecutive_urgent = 0, next_seq = 1 WHERE id = 1"
+  );
+  return NextResponse.json({ ok: true });
 }

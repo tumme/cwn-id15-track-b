@@ -1,5 +1,5 @@
-import { pool, ensureDb } from "./db.js";
-import { evaluateRoadCount } from "./rules.js";
+import { pool, ensureDb } from "./db";
+import { evaluateRoadCount } from "./rules";
 
 const AI_BASE_URL = (process.env.AI_BASE_URL || "http://nginx:8080").replace(/\/$/, "");
 const AI_API_KEY = process.env.AI_API_KEY || "mock-dev-key";

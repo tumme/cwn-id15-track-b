@@ -72,9 +72,9 @@
         "B05"
       ],
       "outputs": [
-        "hw/app/web/lib/db.js",
-        "hw/app/web/lib/rules.js",
-        "hw/app/web/lib/dispatcher.js"
+        "hw/app/web/lib/db.ts",
+        "hw/app/web/lib/rules.ts",
+        "hw/app/web/lib/dispatcher.ts"
       ]
     },
     {

@@ -1,5 +1,5 @@
-import { pool } from "./db.js";
-import { computeOkRate, isReportRed } from "./rules.js";
+import { pool } from "./db";
+import { computeOkRate, isReportRed } from "./rules";
 
 export async function buildReportRows(dateStr) {
   const res = await pool.query(

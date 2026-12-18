@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { pool, ensureDb } from "../../../lib/db.js";
-import { getSession } from "../../../lib/auth.js";
-import { bangkokToday } from "../../../lib/rules.js";
-import { buildReportRows } from "../../../lib/reportRows.js";
+import { pool, ensureDb } from "../../../lib/db";
+import { getSession } from "../../../lib/auth";
+import { bangkokToday } from "../../../lib/rules";
+import { buildReportRows } from "../../../lib/reportRows";
 
 export async function GET(req) {
   await ensureDb();

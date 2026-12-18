@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "../../../lib/auth.js";
+import { getSession } from "../../../lib/auth";
 import { COMPARE_DATA } from "../../../lib/compareData";
 
 export async function GET() {

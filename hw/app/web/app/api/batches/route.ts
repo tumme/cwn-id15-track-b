@@ -1,9 +1,9 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { pool, ensureDb } from "../../../lib/db.js";
-import { getSession } from "../../../lib/auth.js";
-import { startDispatcher } from "../../../lib/dispatcher.js";
-import { MAX_NORMAL_PENDING, unicodeLength, validateBatchMeta } from "../../../lib/rules.js";
+import { pool, ensureDb } from "../../../lib/db";
+import { getSession } from "../../../lib/auth";
+import { startDispatcher } from "../../../lib/dispatcher";
+import { MAX_NORMAL_PENDING, unicodeLength, validateBatchMeta } from "../../../lib/rules";
 
 export async function POST(req) {
   await ensureDb();

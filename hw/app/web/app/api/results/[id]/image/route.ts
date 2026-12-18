@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { pool, ensureDb } from "../../../../../lib/db.js";
-import { getSession } from "../../../../../lib/auth.js";
+import { pool, ensureDb } from "../../../../../lib/db";
+import { getSession } from "../../../../../lib/auth";
 
 export async function GET(_req, context) {
   await ensureDb();

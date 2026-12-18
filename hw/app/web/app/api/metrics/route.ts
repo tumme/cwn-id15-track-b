@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ensureDb, pool } from "../../../lib/db.js";
+import { ensureDb, pool } from "../../../lib/db";
 
 export async function GET() {
   await ensureDb();

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
 import AppShell from "../../components/AppShell";
-import { OK_RATE_RED_THRESHOLD } from "../../lib/rules.js";
+import { OK_RATE_RED_THRESHOLD } from "../../lib/rules";
 
 function todayBangkok() {
   return new Intl.DateTimeFormat("en-CA", {

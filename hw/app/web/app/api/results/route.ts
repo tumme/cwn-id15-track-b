@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { pool, ensureDb } from "../../../lib/db.js";
-import { getSession } from "../../../lib/auth.js";
-import { startDispatcher } from "../../../lib/dispatcher.js";
+import { pool, ensureDb } from "../../../lib/db";
+import { getSession } from "../../../lib/auth";
+import { startDispatcher } from "../../../lib/dispatcher";
 
 const COLS = `id, batch_id, item_name, unit, urgent, status, original_status, seq, attempts,
   upstream, request_id, width, height, (image_data IS NOT NULL) AS has_image,

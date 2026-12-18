@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import AppShell from "../../components/AppShell";
-import { explainStatus, computeOkRate, isReportRed, OK_RATE_RED_THRESHOLD } from "../../lib/rules.js";
+import { explainStatus, computeOkRate, isReportRed, OK_RATE_RED_THRESHOLD } from "../../lib/rules";
 
 const PID: number = 2;
 

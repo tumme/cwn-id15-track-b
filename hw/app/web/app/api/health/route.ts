@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { ensureDb } from "../../../lib/db.js";
-import { startDispatcher } from "../../../lib/dispatcher.js";
+import { ensureDb } from "../../../lib/db";
+import { startDispatcher } from "../../../lib/dispatcher";
 
 export async function GET() {
   try {
