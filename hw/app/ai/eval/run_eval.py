@@ -27,18 +27,24 @@ def compute_order(nonce: str, ids: list[str]) -> list[str]:
     return sorted(ids, key=lambda i: hashlib.sha256(f"{nonce}:{i}".encode()).hexdigest())
 
 
-def label_conf_pct(lps):
-    """floor(exp(sum logprob of the tokens that spell the label value) * 100); same rule as web/lib/dispatcher.ts"""
+def label_tokens(lps):
+    """the tokens that spell the value of "label" (README: raw.logprobs holds only these, in order)"""
     text, spans = "", []
     for t in lps:
-        spans.append((len(text), len(text) + len(t["token"]), t["logprob"]))
+        spans.append((len(text), len(text) + len(t["token"]), t))
         text += t["token"]
     m = re.search(r'"label"\s*:\s*"([^"]*)"', text)
     if not m:
-        return 0
+        return []
     a, b = m.span(1)
-    s = sum(lp for (x, y, lp) in spans if x < b and y > a)
-    return max(0, min(100, int(math.floor(math.exp(s) * 100))))
+    return [t for (x, y, t) in spans if x < b and y > a]
+
+
+def label_conf_pct(lps):
+    """floor(exp(sum logprob of the label-value tokens) * 100); same rule as web/lib/dispatcher.ts"""
+    if not lps:
+        return 0
+    return max(0, min(100, int(math.floor(math.exp(sum(t["logprob"] for t in lps)) * 100))))
 
 
 def main():
@@ -110,7 +116,7 @@ def main():
                 ch = data["choices"][0]
                 text = ch["message"]["content"]
                 lp_content = (ch.get("logprobs") or {}).get("content") or []
-                lps = [{"token": t["token"], "logprob": float(t["logprob"])} for t in lp_content]
+                lps = label_tokens([{"token": t["token"], "logprob": float(t["logprob"])} for t in lp_content])
                 comp_toks = (data.get("usage") or {}).get("completion_tokens", len(lps))
                 try:
                     answer = json.loads(text)
