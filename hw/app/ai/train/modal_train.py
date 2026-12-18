@@ -181,7 +181,9 @@ def main():
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
         logging_steps=10,
-        save_strategy="no",
+        save_strategy="steps",
+        save_steps=200,
+        save_total_limit=2,
         report_to="none",
         ddp_find_unused_parameters=False,
         seed=seed,
@@ -193,7 +195,9 @@ def main():
         data_collator=lambda b: collate(b, tokenizer.pad_token_id),
         callbacks=[LogCallback(os.path.join(args.out_dir, "train-log.csv"))],
     )
-    trainer.train()
+    ckpt_dir = os.path.join(args.out_dir, "ckpt")
+    has_ckpt = os.path.isdir(ckpt_dir) and any(d.startswith("checkpoint-") for d in os.listdir(ckpt_dir))
+    trainer.train(resume_from_checkpoint=True if has_ckpt else None)
     train_sec = round(time.time() - t_start, 2)
 
     if is_main:
