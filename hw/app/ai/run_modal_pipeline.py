@@ -95,7 +95,7 @@ def main():
                         raise SystemExit("AI_API_KEY in hw/app/.env does not match the hw-api-key Modal secret")
                 ov = os.path.join(a.work, "override-gpu.yml")
                 open(ov, "w").write(json.dumps({"services": {"web": {"environment": {
-                    "AI_MODE": "gpu", "AI_BASE_URL": url, "MODAL_TASK_ID": CTL.get("task_id") or "",
+                    "AI_MODE": "gpu", "AI_BASE_URL": url, "AI_API_KEY": key, "MODAL_TASK_ID": CTL.get("task_id") or "",
                     "GIT_COMMIT_SHORT": subprocess.run(["git", "-C", HW, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()}}}}))
                 sh(compose + ["-f", ov, "up", "-d", "web"], cwd=HW_APP)
                 time.sleep(8)
