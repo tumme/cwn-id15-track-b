@@ -7,7 +7,7 @@
 | ค่าย | Anthropic | Google |
 | CLI | Claude Code | Google Antigravity CLI (`agy` 1.6.1) |
 | โมเดล | Claude Opus 5.5 | `gemini-4-neon-high` |
-| บัญชี | บัญชี Claude ของผู้สอบ | บัญชี Google ของผู้สอบที่ล็อกอินใน `agy` |
+| บัญชี | `Kaitbanjong.c@chawanich.digital` (Anthropic) | `kiatbanjong.cha@gmail.com` (Google · ล็อกอินใน `agy`) |
 
 - **วันที่ตรวจ:** 2026-12-19 ราว 11:26 น. (เวลาไทย)
 - **คำสั่ง:** `agy -p "<prompt>" --model gemini-4-neon-high --mode plan --new-project` รันในโฟลเดอร์แยกที่มีสำเนาไฟล์ 4 ไฟล์ ผู้ตรวจอ่านได้อย่างเดียว (`--mode plan`)
