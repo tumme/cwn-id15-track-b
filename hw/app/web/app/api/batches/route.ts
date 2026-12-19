@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { pool, ensureDb } from "../../../lib/db";
 import { getSession } from "../../../lib/auth";
 import { startDispatcher } from "../../../lib/dispatcher";
-import { MAX_NORMAL_PENDING, unicodeLength, validateBatchMeta } from "../../../lib/rules";
+import { MAX_NORMAL_PENDING, messageLength, validateBatchMeta } from "../../../lib/rules";
 
 export async function POST(req) {
   await ensureDb();
@@ -31,7 +31,7 @@ export async function POST(req) {
   if (metaErr) return NextResponse.json({ error: metaErr }, { status: 400 });
 
   for (let i = 0; i < texts.length; i++) {
-    const len = unicodeLength(texts[i]);
+    const len = messageLength(texts[i]);
     if (len < 1 || len > 500) {
       return NextResponse.json({ error: `ข้อความบรรทัดที่ ${i + 1} ต้องยาว 1–500 ตัวอักษร (G2)` }, { status: 400 });
     }

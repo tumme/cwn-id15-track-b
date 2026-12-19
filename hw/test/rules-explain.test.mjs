@@ -47,3 +47,13 @@ test(`problem ${PID}: explainStatus agrees with evaluateRoadCount`, () => {
     for (const r of reasons) assert.match(r.rule, /^R[1-4]$/);
   }
 });
+
+test("G2 length cap does not count the [[label:conf]] lead-in", () => {
+  const L = (s) => Array.from(s).length;
+  assert.equal(rules.messageLength("[[pos:90]] " + "ก".repeat(500)), 500);
+  assert.equal(rules.messageLength("ก".repeat(501)), 501);
+  assert.equal(rules.messageLength("[[neg:85]] ส่งช้า"), L("ส่งช้า"));
+  assert.equal(rules.messageLength("[[pos:90]]"), 0);
+  const mid = "ส่ง [[pos:90]] x"; // lead-in only counts as one when it starts the line
+  assert.equal(rules.messageLength(mid), L(mid));
+});

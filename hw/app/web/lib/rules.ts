@@ -68,6 +68,11 @@ export function unicodeLength(str) {
   return Array.from(String(str || "").trim()).length;
 }
 
+// G2 cap: the "[[label:conf]] " lead-in is not counted (problem 02 §4)
+export function messageLength(str) {
+  return unicodeLength(String(str || "").trim().replace(/^\[\[[^:\]]+:\d+\]\]\s?/, ""));
+}
+
 export function computeOkRate(ok, warn, alert) {
   const denom = ok + warn + alert;
   if (denom === 0) return "NA";

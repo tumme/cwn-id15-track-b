@@ -38,8 +38,8 @@ export default function SubmitPage() {
   const lines = text.split(/\r?\n/).filter((l) => l.length > 0);
   const lim = urgent ? MAX_URG : MAX;
   const n = lines.length;
-  // count code points like the server (unicodeLength), not UTF-16 units
-  const longLines = lines.map((l, i) => (Array.from(l).length > 500 ? i + 1 : 0)).filter(Boolean);
+  // count code points like the server (messageLength): the "[[label:conf]] " lead-in is not counted
+  const longLines = lines.map((l, i) => (Array.from(l.trim().replace(/^\[\[[^:\]]+:\d+\]\]\s?/, "")).length > 500 ? i + 1 : 0)).filter(Boolean);
   const overLen = longLines.length;
   let clientErr = "";
   if (n > lim) clientErr = urgent ? `งานด่วนส่งได้ไม่เกิน ${MAX_URG} ข้อความ · ลบออก ${n - lim} บรรทัด หรือยกเลิกงานด่วน` : `ส่งได้ไม่เกิน ${MAX} ข้อความต่อชุด · ลบออก ${n - lim} บรรทัด`;
