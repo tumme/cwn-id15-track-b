@@ -63,3 +63,5 @@ SLO ของข้อ 2: p95 ของ `ttft_ms` ≤ **2,000 ms** · p5 ขอ�
 error 64 รายการใน [0, 30) ของ `summary.json` นับตามเวลาเริ่มคำขอ: ทั้ง 64 รายการเป็น stream ที่เริ่มก่อนวินาทีที่ 30 และกำลังถูกตอบจาก 8002 ตอนที่ถูกหยุด (`stream_broken`) · คำขอที่เริ่มหลังหยุดมี 6,086 รายการ: 6,078 ไป 8001 ตรง และ 8 รายการลอง 8002 ก่อนแล้ว NGINX ส่งต่อไป 8001 สำเร็จ (`x_upstream` = `127.0.0.1:8002, 127.0.0.1:8001`) จึงไม่มี error ในช่วง [30, 90)
 
 ภาพหน้าเว็บระหว่างโหลดและ failover: [`evidence/gif/gpu-load.gif`](../../evidence/gif/gpu-load.gif) · [`evidence/gif/gpu-failover.gif`](../../evidence/gif/gpu-failover.gif)
+
+**ที่มาของ `nginx_access.log`:** ไฟล์นี้คือล็อก NGINX ของ 2 รอบต่อกันตามเวลา โดยไม่แก้บรรทัดใด · 17,714 บรรทัดแรกมาจากรอบ real15b8 (eval: คำขอของ `predictions.jsonl` และ `baseline_predictions.jsonl`) · 105,562 บรรทัดถัดมามาจากรอบ real15b9 (serve · load · failover) · ไม่มี `request_id` ซ้ำกันระหว่าง 2 รอบ
