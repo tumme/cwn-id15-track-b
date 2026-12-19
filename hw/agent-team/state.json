@@ -1,0 +1,151 @@
+{
+ "reconstructed": true,
+ "source": "reconstructed 2026-12-19 from plan/REPORT.md (git commit times, heartbeat.jsonl, Claude Code transcript usage); not written by agent-team",
+ "run_id": "hw-15b-t0",
+ "nodes": {
+  "B01": {
+   "title": "Read interview & author 15+ User Stories",
+   "skill": "agile-product-owner",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [],
+   "when_th": "11/12 15:51–22:23 (รวมใน commit เดียวกับ B02–B08)",
+   "rounds": "3 commit"
+  },
+  "B02": {
+   "title": "Write FR/BR (G1-G12, R1-R4) & NFR",
+   "skill": "product-manager-toolkit",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B01"
+   ],
+   "when_th": "11/12 (รวม) · แก้ 18/12",
+   "rounds": "3 commit"
+  },
+  "B03": {
+   "title": "Design system architecture & PostgreSQL outbox",
+   "skill": "senior-architect",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B02"
+   ],
+   "when_th": "11/12 (รวม) · แก้ 18/12",
+   "rounds": "3 commit"
+  },
+  "B04": {
+   "title": "Author test data matrix & 3 secret boundary bugs",
+   "skill": "senior-qa",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B02"
+   ],
+   "when_th": "11/12 (รวม)",
+   "rounds": "1 commit"
+  },
+  "B05": {
+   "title": "Review Phase A docs against rubric A1-A4",
+   "skill": "review",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "when_th": "11/12 (รวม) · แก้ 18/12",
+   "rounds": "3 commit"
+  },
+  "B06": {
+   "title": "Build PostgreSQL outbox, rules engine & dispatcher",
+   "skill": "senior-backend",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B05"
+   ],
+   "when_th": "11/12 (รวม) · แก้ 18–19/12",
+   "rounds": "3 commit"
+  },
+  "B07": {
+   "title": "Build Next.js UI (/login, /submit, /results, /report, /telemetry)",
+   "skill": "senior-frontend",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B06"
+   ],
+   "when_th": "11/12 (รวม) · ปรับ UI 18/12 15:00–18:00",
+   "rounds": "20 commit"
+  },
+  "B08": {
+   "title": "Configure NGINX least_conn failover & mock-ai-0/1",
+   "skill": "senior-devops",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B06"
+   ],
+   "when_th": "11/12 (รวม) · แก้ 18/12",
+   "rounds": "5 commit"
+  },
+  "B09": {
+   "title": "Run Playwright E2E V1-V17, charters & bug-hunt GIFs",
+   "skill": "pw",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B07",
+    "B08"
+   ],
+   "when_th": "14/12 · TEST-PLAN/REPORT 19/12 09:00–10:00",
+   "rounds": "7 commit"
+  },
+  "B10": {
+   "title": "Train Qwen3-4B-Instruct-2507 (LoRA 4 classes: pos / neu / neg / q) on 2x GPU DDP (<=60m)",
+   "skill": "senior-ml-engineer",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B05"
+   ],
+   "when_th": "รอบที่ส่ง 19/12 09:08–19/12 09:46 (38 นาที)",
+   "rounds": "5 รอบ GPU"
+  },
+  "B11": {
+   "title": "Serve 2-GPU behind NGINX, run hidden_eval, loadgen & failover",
+   "skill": "senior-devops",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B08",
+    "B10"
+   ],
+   "when_th": "รอบที่ส่ง 19/12 10:32–19/12 11:08 (36 นาที)",
+   "rounds": "3 รอบ GPU"
+  },
+  "B12": {
+   "title": "Final review, hw_checker precheck, DELIVERY.md & hw-final tag",
+   "skill": "review",
+   "status": "ok",
+   "account": "Kaitbanjong.c@chanwanich.digital",
+   "depends_on": [
+    "B09",
+    "B11"
+   ],
+   "when_th": "18/12 08:30 · 19/12 11:00–12:00",
+   "rounds": "3 commit"
+  }
+ },
+ "accounts": {
+  "Kaitbanjong.c@chanwanich.digital": {
+   "cli": "claude-code",
+   "role": "author"
+  },
+  "kiatbanjong.cha@gmail.com": {
+   "cli": "agy",
+   "role": "cross-vendor reviewer"
+  }
+ }
+}
