@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--traffic-dir", required=True, help="file with validation texts (one per line) used as web traffic")
     ap.add_argument("--playwright", required=True)
     ap.add_argument("--attach", action="store_true", help="re-attach to the running app (log in --work) after the driver died")
+    ap.add_argument("--resume", action="store_true", help="reuse train/eval outputs on the volume; redo serve/load/failover only")
     a = ap.parse_args()
     os.makedirs(a.out_gif_dir, exist_ok=True)
     os.makedirs(a.work, exist_ok=True)
@@ -56,6 +57,8 @@ def main():
     cmd = [modal_bin, "run", "--detach", os.path.join(HERE, "modal_pipeline.py"), "--epochs", str(a.epochs), "--max-samples", str(a.max_samples)]
     if a.dry_run:
         cmd.append("--dry-run")
+    if a.resume:
+        cmd.append("--resume")
     if a.attach:  # the app keeps running remotely; only the driver loop restarts
         log = open(os.path.join(a.work, "modal_run.log"), "a")
         proc = None
