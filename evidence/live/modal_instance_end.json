@@ -1,0 +1,12 @@
+{
+  "platform": "modal",
+  "task_id": "ta-01MA6FXM58FY8A37VS282KRFJR",
+  "label": "hw-15b-msa8j5",
+  "gpu": "A10G:2",
+  "gpu_count": 2,
+  "cpu": 16,
+  "memory_mb": 65536,
+  "image": "debian_slim py3.11 + vllm",
+  "start_utc": "2026-12-19T06:30:43.729Z",
+  "end_utc": "2026-12-19T07:46:06.452Z"
+}
