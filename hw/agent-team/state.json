@@ -1,0 +1,732 @@
+{
+ "run_id": "p02-voc-20261219-144350",
+ "mode": "run",
+ "goal": "Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.",
+ "created": "2026-12-19T14:43:50+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 101,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B01 (1 ใน 14 บล็อก): Project skeleton hw/\nรายละเอียดงาน: Create the folder tree of section 'โครงของ repository ที่ส่ง' in HOMEWORK-README.md. README.md must have the student's examinee number and problem. Add PROMPTS.md (start a log of prompts used) and results/answers/.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/README.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): README.md names examinee 15, problem 07, repo, tag; folders docs/ app/ plan/ results/ test/ evidence/ exist with .gitkeep; .gitignore ignores .env, node_modules, weights\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ README.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo2",
+   "started": "2026-12-19T14:43:57+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/p02-voc/app/README.md`, `submission.json`, `PROMPTS.md`, `.gitignore` และโฟลเดอร์พร้อม `.gitkeep` (รวม `results/answers/`) ผ่านเกณฑ์ (ตรวจโฟลเดอร์และ `git check-ignore` แล้ว) โดย \"problem 07\" อยู่ในบรรทัดแทร็ก A ส่วนข้อของ repo นี้คือ 2 · **ชื่อ-นามสกุลและรหัสพนักงานยังเป็น placeholder ต้องกรอกเองก่อนส่ง**",
+   "error": "",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B01.md",
+   "ended": "2026-12-19T14:44:27+07:00",
+   "duration_s": 30.2,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B02",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B02 (1 ใน 14 บล็อก): User Stories, Requirements, Test Data (A1 A2 A4a)\nรายละเอียดงาน: Steps A1, A2 and the test-data half of A4 in HOMEWORK-README.md. Read the customer interview in PROBLEM.md section 1.1 and the rules tables. Also write docs/USER-STORIES.md and docs/TEST-DATA.md.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/docs/REQUIREMENTS.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docs/USER-STORIES.md has >=15 stories with Must/Should/Could and interview quotes; docs/REQUIREMENTS.md has FR, BR G1-G12 and R1-R4 with 3 boundary points each, >=6 NFR with SLO, story->requirement table; docs/TEST-DATA.md has data for every boundary\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/README.md (ผลของ B01: Project skeleton hw/)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ docs/REQUIREMENTS.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-19T14:44:28+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `docs/USER-STORIES.md`, `docs/REQUIREMENTS.md` and `docs/TEST-DATA.md`, plus a self-checking script at `docs/test-data/make_test_data.py` that produces `cases.json` and `batches.json`. All done-criteria pass: 23 stories (19 Must, 3 Should, 1 Could) each with an interview quote; FR-01 to FR-20; all 16 rules (G1–G12, R1–R4) with 3 boundary points; 11 NFRs with the problem's SLO numbers; a story-to-requirement table; and test data for every boundary. The script recomputes all 96 expected results with reference rules and prints `PASS`.\n\n\nI also appended this block's prompt to `PROMPTS.md` and wrote short summaries to `results/answers/A1-B02.md`, `A2-B02.md` and `A4-B02.md`. `BUGS-SECRET.md`, the other half of A4, is not part of this block.",
+   "error": "",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B02.md",
+   "ended": "2026-12-19T14:54:07+07:00",
+   "duration_s": 578.8,
+   "review": null
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B03",
+    "depends_on": [
+     "B02"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B03 (1 ใน 14 บล็อก): System design (A3)\nรายละเอียดงาน: Step A3. Read docs/REQUIREMENTS.md. The reviewer checks it against HOMEWORK-README.md sections A3 and 'ข้อกำหนดของเว็บเพื่อการตรวจ'.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/docs/DESIGN.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): 4 Mermaid diagrams (architecture, ER, sequence, state); Dispatcher<->NGINX API contract; outbox + dispatcher design for G3-G6; every data-testid of 'ข้อกำหนดของเว็บเพื่อการตรวจ'\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/docs/REQUIREMENTS.md (ผลของ B02: User Stories, Requirements, Test Data (A1 A2 A4a))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ docs/DESIGN.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "gyolo",
+    "criteria": "4 Mermaid diagrams (architecture, ER, sequence, state); Dispatcher<->NGINX API contract; outbox + dispatcher design for G3-G6; every data-testid of 'ข้อกำหนดของเว็บเพื่อการตรวจ' · ไฟล์ /workspace/plans/p02-voc/app/docs/DESIGN.md มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B02"
+   ],
+   "started": "2026-12-19T15:11:49+07:00",
+   "account": "gyolo1",
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "medium",
+   "value": "ตรวจทานและแก้ `/workspace/plans/p02-voc/app/docs/DESIGN.md` ที่รอบก่อนเขียนไว้แล้ว ผ่านเกณฑ์เสร็จครบ: Mermaid 4 ภาพ (architecture, ER, sequence, state) render ผ่านจริงด้วย mermaid 11 บน Chromium, มี API contract Dispatcher↔NGINX, มีการออกแบบ outbox และ dispatcher ของ G3–G6, และ data-testid กับ attribute ของข้อกำหนดเว็บครบ 48/48 ตามที่สคริปต์ตรวจ\nที่แก้รอบนี้: ย้ายการตรวจ G1–G3 ไปไว้ใน `lib/validate-batch.ts` ให้ตรงกับที่ B04 เลือก, ลบรายละเอียดตำแหน่ง BUG_MODE ออกจาก DESIGN (กฎ D5), เพิ่มหมายเหตุเรื่องสิทธิ์ 403 และ `depends_on` ของ NGINX",
+   "error": "",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B03.md",
+   "ended": "2026-12-19T15:14:06+07:00",
+   "duration_s": 136.6,
+   "review": "APPROVED รอบ 1 โดย gyolo1",
+   "rounds": 1
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "debate",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [
+     "B02"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B08 (1 ใน 14 บล็อก): Training recipe decision\nรายละเอียดงาน: Base model and metric are fixed by PROBLEM.md. Seed formula: HOMEWORK-README.md 'ค่าที่ได้จาก nonce'.\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/p02-voc/app/app/ai/train/RECIPE.md — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ถูกลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): one recipe (base model, LoRA rank/alpha, epochs, max length, batch, DDP on 2 GPUs, seed from the nonce formula, checkpoint selection on validation only) that fits the 60-minute train limit on 2 x A10G, with 2 reasons\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/docs/REQUIREMENTS.md (ผลของ B02: User Stories, Requirements, Test Data (A1 A2 A4a))\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "debate",
+    "accounts": [
+     "yolo",
+     "gyolo"
+    ],
+    "judge": "yolo",
+    "judge_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B02"
+   ],
+   "started": "2026-12-19T14:54:08+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "judge": {
+    "account": "yolo1",
+    "verdict": {
+     "winner": "A",
+     "answer": "# RECIPE · สูตรการเทรน (บล็อก B08)\n\n> ข้อ 02 VoiceOfCustomer · แทร็ก B · เลขผู้สอบ 15 · ป้ายเครื่อง `hw-15b-msa8j5` · nonce `msa8j5xlvo2p`\n> โมเดลตั้งต้นและตัวชี้วัดกำหนดโดย PROBLEM.md §3 และ §6 · ไฟล์นี้กำหนดสูตรเดียวที่สคริปต์เทรน (`app/ai/train/`) ต้องใช้\n> อ้างอิง: PROBLEM.md §2 §3 §6 · HOMEWORK-README.md \"ค่าที่ได้จาก nonce\" · ข้อกำหนดของไฟล์ผล · K2 K4 K5 K6 · REQUIREMENTS.md FR-19 NFR-04 NFR-05 NFR-09 ASM-04\n\n## 1. สูตร (ค่าเดียว ไม่มีทางเลือก)\n\n| เรื่อง | ค่า |\n|---|---|\n| โมเดลตั้งต้น | `Qwen/Qwen3-4B-Instruct-2507` (4.02B params · 36 ชั้น · hidden 2560 · vocab 151,936 · `tie_word_embeddings=true`) โหลดเป็น **bf16** จาก volume `hf-cache` |\n| วิธีเทรน (`method`) | **`lora`** (LoRA บนน้ำหนัก bf16 · ไม่ใช้ QLoRA) |\n| LoRA | `r = 16` · `lora_alpha = 32` · `lora_dropout = 0.05` · `bias = \"none\"` · `task_type = CAUSAL_LM` · target = `q_proj k_proj v_proj o_proj gate_proj up_proj down_proj` ของทั้ง 36 ชั้น → พารามิเตอร์ที่เทรนได้ **33,030,144** (0.82%) |\n| จำนวน epoch | **2** (เทรนข้อมูลทั้ง 8,000 แถวครบ 2 รอบ) |\n| batch | per-device **8** × 2 GPU × gradient accumulation **2** = global **32** · 250 optimizer step ต่อ epoch · รวม **500 step** |\n| ความยาวสูงสุด (`max_length`) | **640 token** ต่อแถว (prompt + ข้อความ + คำตอบ) · ห้ามตัดส่วนคำตอบ ถ้าแถวไหนยาวเกิน ให้ตัด token ท้ายของข้อความลูกค้าแทน แล้วนับจำนวนแถวที่ถูกตัดใน `train-config.json` → `truncated_rows` (ผลวัดจริงคาดว่าเป็น 0 ดู §3) |\n| ก่อนส่งเข้าโมเดล | `text = raw[:500].strip()` คือตัดเหลือ 500 code point แรกตาม PROBLEM §2 แล้วตัดช่องว่างหัวท้ายตาม ASM-04 · ใช้ฟังก์ชันเดียวกันทั้งตอนเทรน วัดผล และ serve |\n| คำตอบเป้าหมาย | ตรงตัวอักษร `{\"label\": \"<pos|neu|neg|q>\"}` + `<|im_end|>` (ได้ 8 token เมื่อวัดด้วย tokenizer จริง) · map จาก `category`: 0 → `pos` · 1 → `neu` · 2 → `neg` · 3 → `q` |\n| loss | cross-entropy เฉพาะ token ของคำตอบ (คำตอบ + `<|im_end|>`) · token ของ system, user และ template ตั้ง label เป็น `-100` |\n| prompt | system prompt และ user message ชุดเดียวกับ `results/train/prompt.md` (ชุดเดียวกับที่ใช้ทั้ง Baseline, โมเดลที่เทรน และ Serving) · ใช้ `tokenizer.apply_chat_template(..., add_generation_prompt=True)` · **system prompt ควรยาวไม่เกิน 64 token** (เหตุผลอยู่ใน §3) |\n| optimizer | AdamW (torch fused) · `learning_rate = 2e-4` · `weight_decay = 0` · β = (0.9, 0.999) · grad clip 1.0 |\n| schedule | warmup 15 step (3%) แล้ว cosine ลงถึง 0 ที่ step 500 |\n| ความแม่นยำ | base เป็น bf16 · น้ำหนัก LoRA เป็น fp32 (ค่าตั้งต้นของ PEFT `autocast_adapter_dtype`) · คำนวณด้วย bf16 autocast · attention ใช้ `sdpa` |\n| หน่วยความจำ | gradient checkpointing **เปิด** (`gradient_checkpointing_kwargs={\"use_reentrant\": False}` และ `model.enable_input_require_grads()`) |\n| การจัด batch | `group_by_length=True` (ใช้คอลัมน์ `length` ที่คำนวณไว้ก่อน) · HF จะวาง mega-batch ที่ยาวที่สุดไว้เป็นก้อนแรก ถ้าหน่วยความจำไม่พอจะเห็นที่ step 1 ทันที |\n| DDP บน 2 GPU | `torchrun --standalone --nproc_per_node 2` · backend NCCL · แต่ละ rank ถือโมเดลเต็มชุดบน `cuda:LOCAL_RANK` (ใช้ประมาณ 8 GB จาก 24 GB) · `ddp_find_unused_parameters=False` · sampler แบบ distributed length-grouped ใช้ seed = `SEED` · log, checkpoint และไฟล์ผลเขียนโดย rank 0 เท่านั้น |\n| seed | `SEED = int(hashlib.sha256(\"msa8j5xlvo2p\".encode()).hexdigest()[:8], 16)` = **2700152016** (ตรวจแล้ว น้อยกว่า 2³² จึงใช้กับ numpy ได้) · เรียก `transformers.set_seed(SEED)` **ก่อน**โหลดโมเดลและก่อน `get_peft_model` (ค่าเริ่มต้นของ LoRA A ใช้ RNG ของ torch) · `TrainingArguments(seed=SEED, data_seed=SEED)` · ใส่ในช่อง `seed` ของ `train-config.json` · ใช้ SEED เดียวกันในการแบ่งข้อมูล |\n| ข้อมูล | train: `sorted(random.Random(SEED).sample(range(21628), 8000))` จาก split `train` · val: `sorted(random.Random(SEED).sample(range(2404), 800))` จาก split `validation` (เลขแถวเริ่มที่ 0 ตามลำดับของ dataset บน HF) · คอลัมน์ `texts`, `category` |\n| framework | HF `Trainer` + PEFT ภายใต้ torchrun (รูปแบบเดียวกับ course lab `02_receipt_desk/app/ai/train/train_lora.py`) พร้อม callback 3 ตัว: (1) เขียน log (2) วัด validation ทุกปลาย epoch (3) time guard |\n| การวัดระหว่างเทรน | ทุกปลาย epoch: `val_loss` = loss แบบ teacher-forcing ของ 800 แถว (นับเฉพาะ token คำตอบ) · `val_metric` = **`macro_f1`** ตาม PROBLEM §6 จาก greedy decode (`do_sample=False`, `max_new_tokens=16` เท่า serving) · แบ่ง 400 แถวต่อ rank แล้ว all_gather · batch 32 · left padding · parse ด้วย parser ชุดเดียวกับ eval · JSON ผิดหรือ label นอก 4 ค่า = ตอบผิด (นับเป็น FN และไม่เป็น FP) |\n| เลือก checkpoint | เลือกจาก **validation 800 แถวเท่านั้น**: ค่า `val_metric` (ไม่ปัด) สูงสุด · ถ้าเท่ากันเลือก `val_loss` ต่ำกว่า · ถ้ายังเท่าอีกเลือก step ที่น้อยกว่า · ผู้เข้าชิงคือ adapter ของทุกปลาย epoch (`checkpoint-250` · `checkpoint-500`) และ checkpoint ที่ time guard หยุดไว้ (ถ้ามี) · บันทึกใน `selected_checkpoint` |\n| สิ่งที่บันทึก | adapter ของผู้เข้าชิงทุกตัวเก็บที่ `/vol/run15b/train/checkpoint-<step>/` (ประมาณ 130 MB ต่อตัว) · ตัวที่เลือกแพ็กเป็น `~/hw/results/train/weights/adapter.tar.gz` (`adapter_config.json` + `adapter_model.safetensors`) **ก่อนจบช่วง `train`** |\n\n## 2. งบเวลา (ช่วง `train` ต้องไม่เกิน 60 นาที)\n\nช่วง `train` ของ K5 นับจาก heartbeat แรกถึงบรรทัดสุดท้ายของช่วง ดังนั้นการโหลดโมเดลก็นับรวมด้วย ตัวโมเดลต้องอยู่ใน `hf-cache` มาตั้งแต่ช่วง `setup` (ห้ามดาวน์โหลดในช่วง `train`)\n\n**วิธีประมาณ:** FLOPs ต่อ token ≈ 6N = 6 × 4.02e9 = 2.4e10 (forward 2N + recompute จาก checkpointing 2N + backward ถึง activation 2N · base ถูก freeze จึงไม่ต้องคิด gradient ของน้ำหนัก base · ส่วนของ LoRA น้อยกว่า 1%) · ตัวเลข A10G ใช้ค่าคร่าว ๆ ประมาณ 70 TFLOPS dense bf16 ต่อใบ และ**สมมติว่าใช้ได้จริงเพียง 20–30%** คือ 14–21 TFLOPS ต่อใบ หรือ 28–42 TFLOPS เมื่อรวม 2 ใบ · all-reduce ของ DDP ส่งเฉพาะ gradient ของ LoRA (33M × 4 B = 132 MB ต่อ step ผ่าน PCIe ประมาณ 15 ms) จึงไม่ใช่คอขวด\n\n| รายการ | system prompt 121 token (กรณีแย่) | system prompt 49 token (ตามคำแนะนำ) |\n|---|---|---|\n| token ต่อ epoch (รวม padding 2.5%) | 1.55 M | 0.955 M |\n| โหลดโมเดลจาก volume + tokenize + เริ่ม DDP | 3.0 นาที | 3.0 นาที |\n| epoch 1 (ใช้ได้ 20% → 30%) | 22.0 → 14.7 นาที | 13.7 → 9.1 นาที |\n| วัด validation epoch 1 | 1.5 นาที | 1.5 นาที |\n| epoch 2 | 22.0 → 14.7 นาที | 13.7 → 9.1 นาที |\n| วัด validation epoch 2 | 1.5 นาที | 1.5 นาที |\n| เลือก checkpoint · แพ็ก tar · sha256 · `curves.png` · `model-card.json` | 1.0 นาที | 1.0 นาที |\n| **รวม** | **51.0 → 36.4 นาที** | **33.4 → 24.2 นาที** |\n\n**Time guard (บังคับใช้ ทำให้ไม่เกิน 60 นาทีแม้ประมาณผิด):** ตัวจัดลำดับงาน (orchestrator) ส่งเวลาที่เขียน `train` ลง `~/hw/PHASE` ผ่าน env `TRAIN_PHASE_START_UTC` · deadline = เวลานั้น + **52 นาที** · ทุก optimizer step ให้ rank 0 คำนวณว่า `now + เวลาเฉลี่ยต่อ step + 90 วินาที (eval) + 120 วินาที (finalize) > deadline` หรือไม่ ถ้าใช่ ให้ broadcast ธงหยุดไปทุก rank → วัด validation ของ step นั้น (เขียนเป็นแถวใน `val-log.csv` โดย `epoch` เป็นทศนิยม) → นับเป็นผู้เข้าชิง → finalize · บันทึก `stop_reason = \"time_budget\"` · ถ้าเทรนจบเองบันทึก `\"completed\"` · orchestrator เขียน `eval` ลง `PHASE` ทันทีที่ torchrun จบ\n\n## 3. ค่าที่วัดจริงประกอบสูตร (2026-12-19)\n\nวัดด้วย `tokenizer.json` ของ `Qwen/Qwen3-4B-Instruct-2507` บนแถวที่เลือกด้วย SEED จาก parquet ของ `pythainlp/wisesight_sentiment` (เฉพาะ split `train` และ `validation`) และครอบข้อความด้วย chat template ของ Qwen\n\n| ค่า | train (8,000) | validation (800) |\n|---|---|---|\n| คลาส pos / neu / neg / q | 1,435 / 4,369 / 2,004 / 192 | 140 / 414 / 228 / 18 |\n| ความยาวข้อความ (ตัวอักษร) เฉลี่ย / สูงสุด | 80.5 / 500 | 80.9 / 500 |\n| token ของข้อความ เฉลี่ย / p99 / สูงสุด | 46.5 / 284 / 354 | 47.0 / 291 / 338 |\n| ทั้งแถว (system prompt 121 token) เฉลี่ย / p99 / สูงสุด | 188.5 / 426 / 496 | 189.1 / 433 / 480 |\n| ทั้งแถว (system prompt ภาษาอังกฤษ 49 token) เฉลี่ย / สูงสุด | 116.5 / 424 | — |\n| padding ต่อ epoch: จัดตามความยาว vs สุ่ม (micro-batch 8) | +2.5% vs **+89.9%** | — |\n\nสรุป: `max_length = 640` เผื่อที่ว่างให้ system prompt ยาวขึ้นได้อีกประมาณ 140 token โดยไม่ต้องตัดแถวใด · system prompt กินประมาณ 64% ของ token ในแต่ละแถว ถ้ายาวไม่เกิน 64 token จะลดเวลาเทรนได้ประมาณ 40% · ถ้าไม่จัด batch ตามความยาว token ที่ต้องคำนวณจะเพิ่มเกือบเท่าตัว · คลาส q ใน validation มีเพียง 18 แถว (q ตอบถูกหรือผิด 1 แถว ทำให้ recall ของ q เปลี่ยน 5.6%) ค่า val_metric ระหว่าง epoch จึงแกว่งได้ จึงต้องมีลำดับการตัดสินเมื่อเสมอกันตาม §1\n\n## 4. เหตุผลที่เลือกสูตรนี้ (2 ข้อ)\n\n1. **เทรนเสร็จในเวลาที่กำหนดโดยมีเวลาเหลือ และ GPU ทั้ง 2 ใบทำงานเต็มที่**\n   LoRA บน bf16 ใช้น้ำหนักประมาณ 8 GB ต่อใบ จึงใช้ DDP แบบถือโมเดลเต็มชุดต่อใบได้ (ไม่ต้องใช้ FSDP) และ GPU 2 ใบลดเวลาได้ประมาณครึ่ง ส่วน all-reduce ส่งแค่ 132 MB ต่อ step · ไม่เลือก QLoRA เพราะการ dequantize 4-bit ทำให้แต่ละ step ช้าลง ทั้งที่หน่วยความจำ 24 GB พออยู่แล้ว · จาก §2 กรณีแย่ที่สุด (prompt ยาวและใช้ GPU ได้เพียง 20%) ใช้ 51 นาที กรณีที่แนะนำใช้ 24–33 นาที และ time guard ที่ 52 นาทีรับประกันว่าไม่เกิน 60 นาที (K5 · M2a 3 คะแนน) · เลือก 2 epoch แทน 3 เพราะ 3 epoch ในกรณีแย่จะเกินงบ · การจัด batch ตามความยาว (+2.5% แทน +90%) และ micro-batch 8 ที่มี gradient checkpointing ทำให้ใช้ GPU ได้มากในหน่วยความจำที่ปลอดภัย และทำให้มัธยฐานของ util ช่วง `train` เกิน 30% ตาม K4\n2. **สิ่งที่เทรนเหมือนกับสิ่งที่วัดและ serve ทุกจุด ผลที่ได้จึงต่างจาก Baseline เพราะ adapter อย่างเดียว**\n   คำตอบเป้าหมายคือ `{\"label\": \"...\"}` ตรงตัวอักษรตาม PROBLEM §4 ยาว 8 token จึงอยู่ใน `max_tokens = 16` พอดี และ `conf_pct = exp(Σlogprob)` สะท้อนความมั่นใจของ token label จริง · prompt ชุดเดียวกับ Baseline บน base bf16 ตัวเดียวกัน · `r = 16` เท่ากับค่าตั้งต้น `--max-lora-rank 16` ของ vLLM จึงเปิด Baseline และโมเดลที่เทรนใน replica เดียวกันด้วย `--lora-modules` ได้ (PROBLEM §3) · การเลือก checkpoint ใช้ `macro_f1` จาก greedy decode 16 token ซึ่งเป็นตัวชี้วัดหลักและวิธีถอดรหัสเดียวกับที่ใช้คิดคะแนน C2b/C2c (ไม่ใช้ loss แทน) และใช้เฉพาะ validation 800 แถว จึงไม่ผิดข้อห้ามของ K6 · ไม่ถ่วงน้ำหนักคลาส (แม้ q มีแค่ 2.4%) เพราะจะทำให้ logprob ซึ่งเป็นฐานของ `conf_pct` และกติกา R1 (≥ 80) กับ R3 (< 50) เพี้ยนไป · ทางเลือกนี้เก็บไว้เป็น \"สิ่งที่ควรทำต่อ\" ใน M4c\n\n## 5. ข้อห้ามและการป้องกัน (ต้องเขียนลงโค้ด)\n\n- สคริปต์เทรนอ่านเฉพาะ `/data/voc/train` และ `/data/voc/validation` · assert ว่าขนาด split เป็น 21,628 และ 2,404 · ห้ามมีโค้ดอ่าน split `test` · `split.json` เขียนในช่วง `setup` (มี `id` และ sha256 ของข้อความหลัง trim ตามข้อกำหนด)\n- zip ของชุดวัดผลลับมากับ image อยู่แล้ว แต่**ห้ามแตะในช่วง `train`** · สคริปต์ eval แตก zip หลัง `PHASE = eval` และหลังตรวจว่า `train-config.json` มี `selected_checkpoint` แล้วเท่านั้น\n- ห้ามปรับ prompt หรือค่าใดตามผลของชุดวัดผลลับ · ค่าในตาราง §1 ตรึงไว้ ถ้าต้องเปลี่ยนต้องแก้ไฟล์นี้และบันทึกเหตุผลก่อนเช่าเครื่อง\n- ถ้า OOM ที่ step 1 (mega-batch ที่ยาวที่สุดอยู่ก้อนแรก) ให้แก้เฉพาะ per-device 4 × accumulation 4 (global ยังเป็น 32 · step, LR และ schedule เหมือนเดิม) แล้วบันทึกใน `train-config.json` · ห้ามแก้ค่าอื่น\n\n## 6. ไฟล์ผลที่สูตรนี้ต้องสร้าง (ในช่วง `train`)\n\n- `train-log.csv`: 1 บรรทัดต่อ optimizer step (500 บรรทัด) ตามรูปแบบ `tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb` · `tag = hw-15b-msa8j5` · `train_loss` = ค่าเฉลี่ยของ micro-batch ที่สะสมใน step นั้น เฉลี่ยข้าม rank · `gpu_mem_mb` = peak ที่ allocate ของ rank 0 ใน step นั้น\n- `val-log.csv`: 1 บรรทัดต่อ epoch ตามรูปแบบ `tag,ts_utc,epoch,step,val_loss,val_metric` (val_metric ปัด 4 ตำแหน่ง · ตอนเลือกใช้ค่าที่ไม่ปัด) · มีอย่างน้อย 2 epoch ให้ M4c อ้าง\n- `train-config.json`: `tag` · `base_model` · `method: \"lora\"` · `seed: 2700152016` · `epochs: 2` · `batch_size: 32` · `per_device_batch_size: 8` · `gradient_accumulation_steps: 2` · `learning_rate: 0.0002` · `lora_rank: 16` · `lora_alpha: 32` · `lora_dropout: 0.05` · `lora_target` · `max_length: 640` · `truncated_rows` · `gpus: 2` · `warmup_steps: 15` · `lr_scheduler: \"cosine\"` · `gradient_checkpointing: true` · `group_by_length: true` · `val_metric: \"macro_f1 (PROBLEM §6) greedy max_new_tokens=16 on 800 val rows\"` · `selected_checkpoint` · `stop_reason` · `train_seconds` · `prompt_sha256` · versions\n- `weights/adapter.tar.gz` · `model-card.json` (`tag` · `base_model` · `train_seconds` · `best_epoch` · `files` พร้อม sha256 และ bytes) · `curves.png` (train_loss ต่อ step และ val_loss / val_metric ต่อ epoch)\n\n**หมายเหตุ:** `val_metric` ใน `val-log.csv` ใช้เลือก checkpoint เท่านั้น ส่วนตัวเลขใน `COMPARE.md` (M4a) ต้องคำนวณจาก `val_predictions.jsonl` ที่ได้จาก vLLM ผ่าน NGINX ในช่วง `eval` ซึ่งอาจต่างจาก HF generate ไม่กี่แถวเพราะความต่างทางตัวเลข ห้ามคัดลอกค่าข้ามกัน\n\n## 7. รายการตรวจ (ทำซ้ำได้โดยไม่ใช้ GPU)\n\n| # | ตรวจ | วิธี |\n|---|---|---|\n| 1 | seed ตรงสูตร | `python3 -c \"import hashlib;print(int(hashlib.sha256(b'msa8j5xlvo2p').hexdigest()[:8],16))\"` → `2700152016` = `train-config.json.seed` |\n| 2 | ค่าในสูตรตรงกับไฟล์ | `method = lora` · `lora_rank = 16` · `epochs = 2` · `batch_size = 32` · `gpus = 2` · `learning_rate = 0.0002` · `max_length = 640` |\n| 3 | เทรนบน 2 GPU | `train-config.json` มี `world_size = 2` และชื่อ GPU 2 ใบ · heartbeat ช่วง `train` แสดง util ทั้ง 2 ใบ |\n| 4 | ไม่เกิน 60 นาที | ts แรกถึง ts สุดท้ายของ `train-log.csv` และช่วง `train` ใน heartbeat ≤ 60 นาที · `stop_reason` เป็น `completed` หรือ `time_budget` |\n| 5 | เลือกจาก validation เท่านั้น | `selected_checkpoint` = step ของแถวใน `val-log.csv` ที่มี `val_metric` สูงสุด (ตัดสินเสมอด้วย `val_loss` แล้ว step) · `split.json` ไม่มีแถวของ `test` (K6) |\n| 6 | จำนวนแถวตรง | `split.json` มี train 8,000 แถว (pos 1,435 · neu 4,369 · neg 2,004 · q 192) และ val 800 แถว (140 · 414 · 228 · 18) |\n",
+     "reason": "มีคำตอบเดียวคือ A และใช้ได้ ส่วนที่ตรวจซ้ำได้ตรงทั้งหมด: (1) โมเดลตั้งต้น Qwen/Qwen3-4B-Instruct-2507 และตัวชี้วัด macro_f1 ตรงกับ PROBLEM §3 และ §6 (2) คำนวณ SEED ใหม่จาก sha256(nonce)[:8] ได้ 2700152016 ตรงกัน (3) คำนวณจำนวนพารามิเตอร์ LoRA r16 บน 7 projection × 36 ชั้นใหม่ได้ 33,030,144 ตรงกัน (4) สูตรเลือกแถว train 8,000 / val 800 ตรง PROBLEM §2 และไม่ใช้ split test. ครบทุกข้อในเกณฑ์เสร็จ: LoRA r16/alpha32 · 2 epoch · max_length 640 · global batch 32 (8 × 2 GPU × accum 2) · DDP ด้วย torchrun บน 2 GPU · เลือก checkpoint จาก validation เท่านั้นพร้อมกติกาเมื่อเสมอ · งบเวลากรณีแย่ 51 นาทีพร้อม time guard ที่ 52 นาที · เหตุผล 2 ข้อ. ข้อเท็จจริงทางเทคนิคที่อ้างถึง (PEFT เก็บ adapter เป็น fp32 · vLLM --max-lora-rank ค่าตั้งต้น 16) ถูกต้องเท่าที่ทราบ. ส่วนที่ยังไม่ได้ตรวจ: จำนวนแถวต่อคลาสและความยาว token ใน §3 ยังไม่ได้วัดซ้ำ เพราะในเครื่องไม่มี dataset (สัดส่วนคลาสใกล้กับของ split test ที่ PROBLEM ให้มา) และตัวเลขเวลาเทรนเป็นค่าประมาณจาก FLOPs ยังไม่ได้วัดบน A10G จริง. แก้จากต้นฉบับ: ตัดคำนำและ code fence ที่ครอบเนื้อหาออก และตัดหัวข้อ '## 8. ข้อเท็จจริงสำหรับทีม' ที่ว่างอยู่ท้ายไฟล์ออก"
+    }
+   },
+   "value": "# RECIPE · สูตรการเทรน (บล็อก B08)\n\n> ข้อ 02 VoiceOfCustomer · แทร็ก B · เลขผู้สอบ 15 · ป้ายเครื่อง `hw-15b-msa8j5` · nonce `msa8j5xlvo2p`\n> โมเดลตั้งต้นและตัวชี้วัดกำหนดโดย PROBLEM.md §3 และ §6 · ไฟล์นี้กำหนดสูตรเดียวที่สคริปต์เทรน (`app/ai/train/`) ต้องใช้\n> อ้างอิง: PROBLEM.md §2 §3 §6 · HOMEWORK-README.md \"ค่าที่ได้จาก nonce\" · ข้อกำหนดของไฟล์ผล · K2 K4 K5 K6 · REQUIREMENTS.md FR-19 NFR-04 NFR-05 NFR-09 ASM-04\n\n## 1. สูตร (ค่าเดียว ไม่มีทางเลือก)\n\n| เรื่อง | ค่า |\n|---|---|\n| โมเดลตั้งต้น | `Qwen/Qwen3-4B-Instruct-2507` (4.02B params · 36 ชั้น · hidden 2560 · vocab 151,936 · `tie_word_embeddings=true`) โหลดเป็น **bf16** จาก volume `hf-cache` |\n| วิธีเทรน (`method`) | **`lora`** (LoRA บนน้ำหนัก bf16 · ไม่ใช้ QLoRA) |\n| LoRA | `r = 16` · `lora_alpha = 32` · `lora_dropout = 0.05` · `bias = \"none\"` · `task_type = CAUSAL_LM` · target = `q_proj k_proj v_proj o_proj gate_proj up_proj down_proj` ของทั้ง 36 ชั้น → พารามิเตอร์ที่เทรนได้ **33,030,144** (0.82%) |\n| จำนวน epoch | **2** (เทรนข้อมูลทั้ง 8,000 แถวครบ 2 รอบ) |\n| batch | per-device **8** × 2 GPU × gradient accumulation **2** = global **32** · 250 optimizer step ต่อ epoch · รวม **500 step** |\n| ความยาวสูงสุด (`max_length`) | **640 token** ต่อแถว (prompt + ข้อความ + คำตอบ) · ห้ามตัดส่วนคำตอบ ถ้าแถวไหนยาวเกิน ให้ตัด token ท้ายของข้อความลูกค้าแทน แล้วนับจำนวนแถวที่ถูกตัดใน `train-config.json` → `truncated_rows` (ผลวัดจริงคาดว่าเป็น 0 ดู §3) |\n| ก่อนส่งเข้าโมเดล | `text = raw[:500].strip()` คือตัดเหลือ 500 code point แรกตาม PROBLEM §2 แล้วตัดช่องว่างหัวท้ายตาม ASM-04 · ใช้ฟังก์ชันเดียวกันทั้งตอนเทรน วัดผล และ serve |\n| คำตอบเป้าหมาย | ตรงตัวอักษร `{\"label\": \"<pos|neu|neg|q>\"}` + `<|im_end|>` (ได้ 8 token เมื่อวัดด้วย tokenizer จริง) · map จาก `category`: 0 → `pos` · 1 → `neu` · 2 → `neg` · 3 → `q` |\n| loss | cross-entropy เฉพาะ token ของคำตอบ (คำตอบ + `<|im_end|>`) · token ของ system, user และ template ตั้ง label เป็น `-100` |\n| prompt | system prompt และ user message ชุดเดียวกับ `results/train/prompt.md` (ชุดเดียวกับที่ใช้ทั้ง Baseline, โมเดลที่เทรน และ Serving) · ใช้ `tokenizer.apply_chat_template(..., add_generation_prompt=True)` · **system prompt ควรยาวไม่เกิน 64 token** (เหตุผลอยู่ใน §3) |\n| optimizer | AdamW (torch fused) · `learning_rate = 2e-4` · `weight_decay = 0` · β = (0.9, 0.999) · grad clip 1.0 |\n| schedule | warmup 15 step (3%) แล้ว cosine ลงถึง 0 ที่ step 500 |\n| ความแม่นยำ | base เป็น bf16 · น้ำหนัก LoRA เป็น fp32 (ค่าตั้งต้นของ PEFT `autocast_adapter_dtype`) · คำนวณด้วย bf16 autocast · attention ใช้ `sdpa` |\n| หน่วยความจำ | gradient checkpointing **เปิด** (`gradient_checkpointing_kwargs={\"use_reentrant\": False}` และ `model.enable_input_require_grads()`) |\n| การจัด batch | `group_by_length=True` (ใช้คอลัมน์ `length` ที่คำนวณไว้ก่อน) · HF จะวาง mega-batch ที่ยาวที่สุดไว้เป็นก้อนแรก ถ้าหน่วยความจำไม่พอจะเห็นที่ step 1 ทันที |\n| DDP บน 2 GPU | `torchrun --standalone --nproc_per_node 2` · backend NCCL · แต่ละ rank ถือโมเดลเต็มชุดบน `cuda:LOCAL_RANK` (ใช้ประมาณ 8 GB จาก 24 GB) · `ddp_find_unused_parameters=False` · sampler แบบ distributed length-grouped ใช้ seed = `SEED` · log, checkpoint และไฟล์ผลเขียนโดย rank 0 เท่านั้น |\n| seed | `SEED = int(hashlib.sha256(\"msa8j5xlvo2p\".encode()).hexdigest()[:8], 16)` = **2700152016** (ตรวจแล้ว น้อยกว่า 2³² จึงใช้กับ numpy ได้) · เรียก `transformers.set_seed(SEED)` **ก่อน**โหลดโมเดลและก่อน `get_peft_model` (ค่าเริ่มต้นของ LoRA A ใช้ RNG ของ torch) · `TrainingArguments(seed=SEED, data_seed=SEED)` · ใส่ในช่อง `seed` ของ `train-config.json` · ใช้ SEED เดียวกันในการแบ่งข้อมูล |\n| ข้อมูล | train: `sorted(random.Random(SEED).sample(range(21628), 8000))` จาก split `train` · val: `sorted(random.Random(SEED).sample(range(2404), 800))` จาก split `validation` (เลขแถวเริ่มที่ 0 ตามลำดับของ dataset บน HF) · คอลัมน์ `texts`, `category` |\n| framework | HF `Trainer` + PEFT ภายใต้ torchrun (รูปแบบเดียวกับ course lab `02_receipt_desk/app/ai/train/train_lora.py`) พร้อม callback 3 ตัว: (1) เขียน log (2) วัด validation ทุกปลาย epoch (3) time guard |\n| การวัดระหว่างเทรน | ทุกปลาย epoch: `val_loss` = loss แบบ teacher-forcing ของ 800 แถว (นับเฉพาะ token คำตอบ) · `val_metric` = **`macro_f1`** ตาม PROBLEM §6 จาก greedy decode (`do_sample=False`, `max_new_tokens=16` เท่า serving) · แบ่ง 400 แถวต่อ rank แล้ว all_gather · batch 32 · left padding · parse ด้วย parser ชุดเดียวกับ eval · JSON ผิดหรือ label นอก 4 ค่า = ตอบผิด (นับเป็น FN และไม่เป็น FP) |\n| เลือก checkpoint | เลือกจาก **validation 800 แถวเท่านั้น**: ค่า `val_metric` (ไม่ปัด) สูงสุด · ถ้าเท่ากันเลือก `val_loss` ต่ำกว่า · ถ้ายังเท่าอีกเลือก step ที่น้อยกว่า · ผู้เข้าชิงคือ adapter ของทุกปลาย epoch (`checkpoint-250` · `checkpoint-500`) และ checkpoint ที่ time guard หยุดไว้ (ถ้ามี) · บันทึกใน `selected_checkpoint` |\n| สิ่งที่บันทึก | adapter ของผู้เข้าชิงทุกตัวเก็บที่ `/vol/run15b/train/checkpoint-<step>/` (ประมาณ 130 MB ต่อตัว) · ตัวที่เลือกแพ็กเป็น `~/hw/results/train/weights/adapter.tar.gz` (`adapter_config.json` + `adapter_model.safetensors`) **ก่อนจบช่วง `train`** |\n\n## 2. งบเวลา (ช่วง `train` ต้องไม่เกิน 60 นาที)\n\nช่วง `train` ของ K5 นับจาก heartbeat แรกถึงบรรทัดสุดท้ายของช่วง ดังนั้นการโหลดโมเดลก็นับรวมด้วย ตัวโมเดลต้องอยู่ใน `hf-cache` มาตั้งแต่ช่วง `setup` (ห้ามดาวน์โหลดในช่วง `train`)\n\n**วิธีประมาณ:** FLOPs ต่อ token ≈ 6N = 6 × 4.02e9 = 2.4e10 (forward 2N + recompute จาก checkpointing 2N + backward ถึง activation 2N · base ถูก freeze จึงไม่ต้องคิด gradient ของน้ำหนัก base · ส่วนของ LoRA น้อยกว่า 1%) · ตัวเลข A10G ใช้ค่าคร่าว ๆ ประมาณ 70 TFLOPS dense bf16 ต่อใบ และ**สมมติว่าใช้ได้จริงเพียง 20–30%** คือ 14–21 TFLOPS ต่อใบ หรือ 28–42 TFLOPS เมื่อรวม 2 ใบ · all-reduce ของ DDP ส่งเฉพาะ gradient ของ LoRA (33M × 4 B = 132 MB ต่อ step ผ่าน PCIe ประมาณ 15 ms) จึงไม่ใช่คอขวด\n\n| รายการ | system prompt 121 token (กรณีแย่) | system prompt 49 token (ตามคำแนะนำ) |\n|---|---|---|\n| token ต่อ epoch (รวม padding 2.5%) | 1.55 M | 0.955 M |\n| โหลดโมเดลจาก volume + tokenize + เริ่ม DDP | 3.0 นาที | 3.0 นาที |\n| epoch 1 (ใช้ได้ 20% → 30%) | 22.0 → 14.7 นาที | 13.7 → 9.1 นาที |\n| วัด validation epoch 1 | 1.5 นาที | 1.5 นาที |\n| epoch 2 | 22.0 → 14.7 นาที | 13.7 → 9.1 นาที |\n| วัด validation epoch 2 | 1.5 นาที | 1.5 นาที |\n| เลือก checkpoint · แพ็ก tar · sha256 · `curves.png` · `model-card.json` | 1.0 นาที | 1.0 นาที |\n| **รวม** | **51.0 → 36.4 นาที** | **33.4 → 24.2 นาที** |\n\n**Time guard (บังคับใช้ ทำให้ไม่เกิน 60 นาทีแม้ประมาณผิด):** ตัวจัดลำดับงาน (orchestrator) ส่งเวลาที่เขียน `train` ลง `~/hw/PHASE` ผ่าน env `TRAIN_PHASE_START_UTC` · deadline = เวลานั้น + **52 นาที** · ทุก optimizer step ให้ rank 0 คำนวณว่า `now + เวลาเฉลี่ยต่อ step + 90 วินาที (eval) + 120 วินาที (finalize) > deadline` หรือไม่ ถ้าใช่ ให้ broadcast ธงหยุดไปทุก rank → วัด validation ของ step นั้น (เขียนเป็นแถวใน `val-log.csv` โดย `epoch` เป็นทศนิยม) → นับเป็นผู้เข้าชิง → finalize · บันทึก `stop_reason = \"time_budget\"` · ถ้าเทรนจบเองบันทึก `\"completed\"` · orchestrator เขียน `eval` ลง `PHASE` ทันทีที่ torchrun จบ\n\n## 3. ค่าที่วัดจริงประกอบสูตร (2026-12-19)\n\nวัดด้วย `tokenizer.json` ของ `Qwen/Qwen3-4B-Instruct-2507` บนแถวที่เลือกด้วย SEED จาก parquet ของ `pythainlp/wisesight_sentiment` (เฉพาะ split `train` และ `validation`) และครอบข้อความด้วย chat template ของ Qwen\n\n| ค่า | train (8,000) | validation (800) |\n|---|---|---|\n| คลาส pos / neu / neg / q | 1,435 / 4,369 / 2,004 / 192 | 140 / 414 / 228 / 18 |\n| ความยาวข้อความ (ตัวอักษร) เฉลี่ย / สูงสุด | 80.5 / 500 | 80.9 / 500 |\n| token ของข้อความ เฉลี่ย / p99 / สูงสุด | 46.5 / 284 / 354 | 47.0 / 291 / 338 |\n| ทั้งแถว (system prompt 121 token) เฉลี่ย / p99 / สูงสุด | 188.5 / 426 / 496 | 189.1 / 433 / 480 |\n| ทั้งแถว (system prompt ภาษาอังกฤษ 49 token) เฉลี่ย / สูงสุด | 116.5 / 424 | — |\n| padding ต่อ epoch: จัดตามความยาว vs สุ่ม (micro-batch 8) | +2.5% vs **+89.9%** | — |\n\nสรุป: `max_length = 640` เผื่อที่ว่างให้ system prompt ยาวขึ้นได้อีกประมาณ 140 token โดยไม่ต้องตัดแถวใด · system prompt กินประมาณ 64% ของ token ในแต่ละแถว ถ้ายาวไม่เกิน 64 token จะลดเวลาเทรนได้ประมาณ 40% · ถ้าไม่จัด batch ตามความยาว token ที่ต้องคำนวณจะเพิ่มเกือบเท่าตัว · คลาส q ใน validation มีเพียง 18 แถว (q ตอบถูกหรือผิด 1 แถว ทำให้ recall ของ q เปลี่ยน 5.6%) ค่า val_metric ระหว่าง epoch จึงแกว่งได้ จึงต้องมีลำดับการตัดสินเมื่อเสมอกันตาม §1\n\n## 4. เหตุผลที่เลือกสูตรนี้ (2 ข้อ)\n\n1. **เทรนเสร็จในเวลาที่กำหนดโดยมีเวลาเหลือ และ GPU ทั้ง 2 ใบทำงานเต็มที่**\n   LoRA บน bf16 ใช้น้ำหนักประมาณ 8 GB ต่อใบ จึงใช้ DDP แบบถือโมเดลเต็มชุดต่อใบได้ (ไม่ต้องใช้ FSDP) และ GPU 2 ใบลดเวลาได้ประมาณครึ่ง ส่วน all-reduce ส่งแค่ 132 MB ต่อ step · ไม่เลือก QLoRA เพราะการ dequantize 4-bit ทำให้แต่ละ step ช้าลง ทั้งที่หน่วยความจำ 24 GB พออยู่แล้ว · จาก §2 กรณีแย่ที่สุด (prompt ยาวและใช้ GPU ได้เพียง 20%) ใช้ 51 นาที กรณีที่แนะนำใช้ 24–33 นาที และ time guard ที่ 52 นาทีรับประกันว่าไม่เกิน 60 นาที (K5 · M2a 3 คะแนน) · เลือก 2 epoch แทน 3 เพราะ 3 epoch ในกรณีแย่จะเกินงบ · การจัด batch ตามความยาว (+2.5% แทน +90%) และ micro-batch 8 ที่มี gradient checkpointing ทำให้ใช้ GPU ได้มากในหน่วยความจำที่ปลอดภัย และทำให้มัธยฐานของ util ช่วง `train` เกิน 30% ตาม K4\n2. **สิ่งที่เทรนเหมือนกับสิ่งที่วัดและ serve ทุกจุด ผลที่ได้จึงต่างจาก Baseline เพราะ adapter อย่างเดียว**\n   คำตอบเป้าหมายคือ `{\"label\": \"...\"}` ตรงตัวอักษรตาม PROBLEM §4 ยาว 8 token จึงอยู่ใน `max_tokens = 16` พอดี และ `conf_pct = exp(Σlogprob)` สะท้อนความมั่นใจของ token label จริง · prompt ชุดเดียวกับ Baseline บน base bf16 ตัวเดียวกัน · `r = 16` เท่ากับค่าตั้งต้น `--max-lora-rank 16` ของ vLLM จึงเปิด Baseline และโมเดลที่เทรนใน replica เดียวกันด้วย `--lora-modules` ได้ (PROBLEM §3) · การเลือก checkpoint ใช้ `macro_f1` จาก greedy decode 16 token ซึ่งเป็นตัวชี้วัดหลักและวิธีถอดรหัสเดียวกับที่ใช้คิดคะแนน C2b/C2c (ไม่ใช้ loss แทน) และใช้เฉพาะ validation 800 แถว จึงไม่ผิดข้อห้ามของ K6 · ไม่ถ่วงน้ำหนักคลาส (แม้ q มีแค่ 2.4%) เพราะจะทำให้ logprob ซึ่งเป็นฐานของ `conf_pct` และกติกา R1 (≥ 80) กับ R3 (< 50) เพี้ยนไป · ทางเลือกนี้เก็บไว้เป็น \"สิ่งที่ควรทำต่อ\" ใน M4c\n\n## 5. ข้อห้ามและการป้องกัน (ต้องเขียนลงโค้ด)\n\n- สคริปต์เทรนอ่านเฉพาะ `/data/voc/train` และ `/data/voc/validation` · assert ว่าขนาด split เป็น 21,628 และ 2,404 · ห้ามมีโค้ดอ่าน split `test` · `split.json` เขียนในช่วง `setup` (มี `id` และ sha256 ของข้อความหลัง trim ตามข้อกำหนด)\n- zip ของชุดวัดผลลับมากับ image อยู่แล้ว แต่**ห้ามแตะในช่วง `train`** · สคริปต์ eval แตก zip หลัง `PHASE = eval` และหลังตรวจว่า `train-config.json` มี `selected_checkpoint` แล้วเท่านั้น\n- ห้ามปรับ prompt หรือค่าใดตามผลของชุดวัดผลลับ · ค่าในตาราง §1 ตรึงไว้ ถ้าต้องเปลี่ยนต้องแก้ไฟล์นี้และบันทึกเหตุผลก่อนเช่าเครื่อง\n- ถ้า OOM ที่ step 1 (mega-batch ที่ยาวที่สุดอยู่ก้อนแรก) ให้แก้เฉพาะ per-device 4 × accumulation 4 (global ยังเป็น 32 · step, LR และ schedule เหมือนเดิม) แล้วบันทึกใน `train-config.json` · ห้ามแก้ค่าอื่น\n\n## 6. ไฟล์ผลที่สูตรนี้ต้องสร้าง (ในช่วง `train`)\n\n- `train-log.csv`: 1 บรรทัดต่อ optimizer step (500 บรรทัด) ตามรูปแบบ `tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb` · `tag = hw-15b-msa8j5` · `train_loss` = ค่าเฉลี่ยของ micro-batch ที่สะสมใน step นั้น เฉลี่ยข้าม rank · `gpu_mem_mb` = peak ที่ allocate ของ rank 0 ใน step นั้น\n- `val-log.csv`: 1 บรรทัดต่อ epoch ตามรูปแบบ `tag,ts_utc,epoch,step,val_loss,val_metric` (val_metric ปัด 4 ตำแหน่ง · ตอนเลือกใช้ค่าที่ไม่ปัด) · มีอย่างน้อย 2 epoch ให้ M4c อ้าง\n- `train-config.json`: `tag` · `base_model` · `method: \"lora\"` · `seed: 2700152016` · `epochs: 2` · `batch_size: 32` · `per_device_batch_size: 8` · `gradient_accumulation_steps: 2` · `learning_rate: 0.0002` · `lora_rank: 16` · `lora_alpha: 32` · `lora_dropout: 0.05` · `lora_target` · `max_length: 640` · `truncated_rows` · `gpus: 2` · `warmup_steps: 15` · `lr_scheduler: \"cosine\"` · `gradient_checkpointing: true` · `group_by_length: true` · `val_metric: \"macro_f1 (PROBLEM §6) greedy max_new_tokens=16 on 800 val rows\"` · `selected_checkpoint` · `stop_reason` · `train_seconds` · `prompt_sha256` · versions\n- `weights/adapter.tar.gz` · `model-card.json` (`tag` · `base_model` · `train_seconds` · `best_epoch` · `files` พร้อม sha256 และ bytes) · `curves.png` (train_loss ต่อ step และ val_loss / val_metric ต่อ epoch)\n\n**หมายเหตุ:** `val_metric` ใน `val-log.csv` ใช้เลือก checkpoint เท่านั้น ส่วนตัวเลขใน `COMPARE.md` (M4a) ต้องคำนวณจาก `val_predictions.jsonl` ที่ได้จาก vLLM ผ่าน NGINX ในช่วง `eval` ซึ่งอาจต่างจาก HF generate ไม่กี่แถวเพราะความต่างทางตัวเลข ห้ามคัดลอกค่าข้ามกัน\n\n## 7. รายการตรวจ (ทำซ้ำได้โดยไม่ใช้ GPU)\n\n| # | ตรวจ | วิธี |\n|---|---|---|\n| 1 | seed ตรงสูตร | `python3 -c \"import hashlib;print(int(hashlib.sha256(b'msa8j5xlvo2p').hexdigest()[:8],16))\"` → `2700152016` = `train-config.json.seed` |\n| 2 | ค่าในสูตรตรงกับไฟล์ | `method = lora` · `lora_rank = 16` · `epochs = 2` · `batch_size = 32` · `gpus = 2` · `learning_rate = 0.0002` · `max_length = 640` |\n| 3 | เทรนบน 2 GPU | `train-config.json` มี `world_size = 2` และชื่อ GPU 2 ใบ · heartbeat ช่วง `train` แสดง util ทั้ง 2 ใบ |\n| 4 | ไม่เกิน 60 นาที | ts แรกถึง ts สุดท้ายของ `train-log.csv` และช่วง `train` ใน heartbeat ≤ 60 นาที · `stop_reason` เป็น `completed` หรือ `time_budget` |\n| 5 | เลือกจาก validation เท่านั้น | `selected_checkpoint` = step ของแถวใน `val-log.csv` ที่มี `val_metric` สูงสุด (ตัดสินเสมอด้วย `val_loss` แล้ว step) · `split.json` ไม่มีแถวของ `test` (K6) |\n| 6 | จำนวนแถวตรง | `split.json` มี train 8,000 แถว (pos 1,435 · neu 4,369 · neg 2,004 · q 192) และ val 800 แถว (140 · 414 · 228 · 18) |",
+   "error": "",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B08.md",
+   "ended": "2026-12-19T15:01:45+07:00",
+   "duration_s": 456.9,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "best_of",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B04",
+    "depends_on": [
+     "B02"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B04 (1 ใน 14 บล็อก): Secret bugs for BUG_MODE (A4b)\nรายละเอียดงาน: Step A4 (BUGS-SECRET part). Read docs/REQUIREMENTS.md and docs/TEST-DATA.md.\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/p02-voc/app/docs/BUGS-SECRET.md — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ชนะลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): exactly 3 bugs chosen from R1-R4 and G3-G6, each wrong only at a boundary value, with the exact code change BUG_MODE=1 makes\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/docs/REQUIREMENTS.md (ผลของ B02: User Stories, Requirements, Test Data (A1 A2 A4a))\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "best_of",
+    "accounts": [
+     "yolo",
+     "yolo"
+    ],
+    "judge": "gyolo",
+    "criteria": "exactly 3 bugs chosen from R1-R4 and G3-G6, each wrong only at a boundary value, with the exact code change BUG_MODE=1 makes",
+    "judge_difficulty": 2,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B02"
+   ],
+   "started": "2026-12-19T15:11:49+07:00",
+   "account": "gyolo1",
+   "model": "gemini-4-hydrogen-medium",
+   "effort": "medium",
+   "value": "# BUGS-SECRET · โหมด `BUG_MODE=1` (บั๊กลับ 3 ข้อ)\n\n> **ความลับ:** ผู้ทำ Charter · Test Plan · Playwright · Bug Hunt (D1–D5) ห้ามเปิดไฟล์นี้และห้ามอ่านโค้ดกติกาใน `app/web/` ก่อนบันทึก `test/BUG-HUNT.md` เสร็จ\n> **อ้างอิง:** [REQUIREMENTS.md](REQUIREMENTS.md) (BR-R1 · BR-R3 · BR-G3) · [TEST-DATA.md](TEST-DATA.md) (TC-R1-2 · TC-R3-2 · TC-R3-5 · TD-G3-2) · DESIGN §3.1 · §3.4 · ข้อกำหนด V17\n\n## 1. สรุป\n\n`BUG_MODE=1` ทำให้กติกา **3 ข้อ** ผิดเฉพาะที่ **ค่าขอบ (ค่าที่เท่ากับเส้น)** โดยเลือกจาก R1–R4 และ G3–G6 ค่าอื่นทุกค่าของ 3 ข้อนี้ถูกตามเดิม และกติกาอื่นทั้งหมดไม่ถูกแตะ\n\n| # | กติกา | ค่าขอบที่ผิด | พฤติกรรมที่ถูก (`BUG_MODE=0`) | พฤติกรรมที่ผิด (`BUG_MODE=1`) | Test Case ที่จับได้ |\n|---|---|---|---|---|---|\n| 1 | **BR-R1** ข้อความเชิงลบ | `label = neg` · `conf_pct = 80` | `ALERT` | `WARN` | TC-R1-2 |\n| 2 | **BR-R3** ไม่มั่นใจ (`pos` · `neu`) | `label = pos` หรือ `neu` · `conf_pct = 50` | `OK` | `WARN` | TC-R3-2 · TC-R3-5 |\n| 3 | **BR-G3** งานด่วน | ชุดด่วน **5** ข้อความ | รับ | ปฏิเสธทั้งชุด | TD-G3-2 |\n\n## 2. ตารางค่าที่ถูกและค่าที่ผิด (ต่ำกว่าเส้น · เท่ากับเส้น · สูงกว่าเส้น)\n\nช่อง **ตัวหนา** คือค่าที่ `BUG_MODE=1` ให้ผิด\n\n| กติกา | ต่ำกว่าเส้น | เท่ากับเส้น | สูงกว่าเส้น |\n|---|---|---|---|\n| R1 (`neg`) | 79 → `WARN` (ถูก) | 80 → ถูก `ALERT` · **บั๊ก `WARN`** | 81 → `ALERT` (ถูก) |\n| R3 (`pos`) | 49 → `WARN` (ถูก) | 50 → ถูก `OK` · **บั๊ก `WARN`** | 51 → `OK` (ถูก) |\n| R3 (`neu`) | 49 → `WARN` (ถูก) | 50 → ถูก `OK` · **บั๊ก `WARN`** | 51 → `OK` (ถูก) |\n| G3 (ชุดด่วน) | 4 ข้อความ → รับ (ถูก) | 5 → ถูกรับ · **บั๊กปฏิเสธทั้งชุด** | 6 → ปฏิเสธ (ถูก) |\n\n## 3. การเปลี่ยนโค้ดที่ `BUG_MODE=1` ทำ (ตรงตัว)\n\n`BUG_MODE` อ่านจาก env ครั้งเดียวตอนเริ่มระบบ (`process.env.BUG_MODE === '1'`) เป็นค่าคงที่ `BUG_MODE: boolean` และต้องแก้ **เฉพาะ 3 จุดด้านล่าง** เท่านั้น\n\n### 3.1 บั๊กที่ 1 · R1 · `app/web/lib/rules.ts`\n\nเปลี่ยนตัวเปรียบเทียบจาก `>=` เป็น `>` (ขอบ 80 ตกไปฝั่ง `WARN`)\n\n```ts\n// ถูก (BUG_MODE=0)\nif (label === 'neg') {\n  results.push(confPct >= 80 ? 'ALERT' : 'WARN');\n}\n\n// บั๊ก (BUG_MODE=1)\nif (label === 'neg') {\n  const hit = BUG_MODE ? confPct > 80 : confPct >= 80;   // ← บั๊ก: ขอบ 80 ผิด\n  results.push(hit ? 'ALERT' : 'WARN');\n}\n```\n\n- ผลต่าง: `conf_pct = 80` ได้ `WARN` แทน `ALERT` · ค่า 0–79 ได้ `WARN` และ 81–100 ได้ `ALERT` เหมือนเดิม\n- ตัวอย่าง: `[[neg:80]] ส่งช้า` → ควรเป็น `ALERT` แต่ได้ `WARN`\n\n### 3.2 บั๊กที่ 2 · R3 · `app/web/lib/rules.ts`\n\nเปลี่ยนตัวเปรียบเทียบจาก `<` เป็น `<=` (ขอบ 50 ตกไปฝั่ง `WARN`)\n\n```ts\n// ถูก (BUG_MODE=0)\nif (label === 'pos' || label === 'neu') {\n  results.push(confPct < 50 ? 'WARN' : 'OK');\n}\n\n// บั๊ก (BUG_MODE=1)\nif (label === 'pos' || label === 'neu') {\n  const unsure = BUG_MODE ? confPct <= 50 : confPct < 50;  // ← บั๊ก: ขอบ 50 ผิด\n  results.push(unsure ? 'WARN' : 'OK');\n}\n```\n\n- ผลต่าง: `conf_pct = 50` ของทั้ง `pos` และ `neu` ได้ `WARN` แทน `OK` · ค่า 0–49 ได้ `WARN` และ 51–100 ได้ `OK` เหมือนเดิม\n- ตัวอย่าง: `[[pos:50]] ใช้ได้` และ `[[neu:50]] ใช้ได้` → ควรเป็น `OK` แต่ได้ `WARN`\n- ข้อความที่ไม่มีส่วนนำ (`neu` 90) ไม่ได้รับผลกระทบ\n\n### 3.3 บั๊กที่ 3 · G3 · `app/web/lib/admission.ts` (ขั้นตรวจ G3 ของ `POST /api/batches`)\n\nเปลี่ยนเงื่อนไขปฏิเสธจาก `> 5` เป็น `>= 5`\n\n```ts\n// ถูก (BUG_MODE=0)\nif (urgent && lines.length > 5) {\n  return reject('URGENT_TOO_MANY');          // 6 ข้อความขึ้นไปถูกปฏิเสธ\n}\n\n// บั๊ก (BUG_MODE=1)\nconst tooMany = BUG_MODE ? lines.length >= 5 : lines.length > 5;  // ← บั๊ก: ขอบ 5 ผิด\nif (urgent && tooMany) {\n  return reject('URGENT_TOO_MANY');\n}\n```\n\n- ผลต่าง: ชุดด่วน 5 ข้อความถูกปฏิเสธทั้งชุดและแสดง `submit-error` (ข้อความเดียวกับกรณี 6) · ชุดด่วน 1–4 ข้อความรับตามปกติ · 6 ข้อความขึ้นไปถูกปฏิเสธเหมือนเดิม · ชุดปกติ (ไม่ติ๊กด่วน) ไม่ได้รับผลกระทบ\n- ตัวอย่าง: ติ๊ก \"ด่วน\" แล้วส่ง 5 บรรทัด (TD-G3-2) → ควรรับและทุกแถว `data-urgent=\"true\"` แต่ถูกปฏิเสธ\n\n> หมายเหตุ: ใน DESIGN ขั้นตรวจ G3 อยู่ที่ `lib/admission.ts` (ไม่ใช่ `validate-batch.ts` ตามที่ลงกระดานไว้ก่อนหน้า) ให้ใช้ `admission.ts`\n\n## 4. ข้อกำหนดการใส่บั๊ก\n\n1. มีเงื่อนไข `BUG_MODE` **เพียง 3 จุด** ข้างต้น (2 จุดใน `rules.ts` · 1 จุดใน `admission.ts`) ห้ามแตะ R2 · R4 · G4 · G5 · G6 · G7 · G9 · G10 หรือกติกาอื่น\n2. ผิดเฉพาะ **ค่าขอบ** เท่านั้น: R1 ที่ 80 · R3 ที่ 50 · G3 ที่ 5 ค่าอื่นของกติกาเดียวกันต้องถูกต้อง\n3. `BUG_MODE=0` (ค่าตั้งต้นใน `.env.example`) ต้องให้ผลถูกทุกข้อ · โค้ดกติกาเป็นชุดเดียวทั้ง `AI_MODE=mock` และ `AI_MODE=gpu`\n4. **ห้ามแสดง `BUG_MODE`** ในหน้าใด ๆ · `build-stamp` · `/api/health` · log หรือ response (ให้ผู้ตรวจต้องหาเอง)\n5. ผิดตรงตัวเดียวกันทั้ง 3 บั๊กแม้เปลี่ยน `AI_MODE`\n\n## 5. วิธียืนยัน (ใช้ตรวจ V17 และ D5)\n\nเปิดเว็บด้วย `BUG_MODE=1` แล้วรัน Test Case ต่อไปนี้ ต้อง **ไม่ผ่านพอดี 3 กติกา** (5 Test Case ใน 3 กลุ่ม):\n\n| กติกา | Test Case | ข้อมูลทดสอบ | ผลที่ควรได้ | ผลเมื่อ `BUG_MODE=1` |\n|---|---|---|---|---|\n| R1 | TC-R1-2 | `[[neg:80]] ส่งช้า` | `ALERT` | `WARN` ✘ |\n| R3 | TC-R3-2 | `[[pos:50]] ใช้ได้` | `OK` | `WARN` ✘ |\n| R3 | TC-R3-5 | `[[neu:50]] ใช้ได้` | `OK` | `WARN` ✘ |\n| G3 | TD-G3-2 | ติ๊กด่วน 5 บรรทัด | รับ | ปฏิเสธ ✘ |\n\nTest Case ที่ต้อง **ยังผ่าน** (พิสูจน์ว่าผิดเฉพาะค่าขอบ): TC-R1-1 · TC-R1-3 · TC-R1-4 · TC-R1-5 · TC-R3-1 · TC-R3-3 · TC-R3-4 · TC-R3-6 · TC-R3-7 · TC-R3-8 · TC-R2-1 · TC-R2-2 · TC-R4-1…4 · TC-PRI-1 · TD-G3-1 · TD-G3-3 · TD-G3-4 · TD-G4-1…4 · TD-G6-1…7 และ TC-MOCK-1\n\nเมื่อ `BUG_MODE=0` Test Case ทั้งหมดข้างต้นต้องผ่านครบ\n\n## 6. เหตุผลที่เลือก 3 ข้อนี้\n\n- **R1 · R3 · G3** มีค่าขอบเป็นจำนวนเต็มชัด (80 · 50 · 5) และเปลี่ยนด้วยตัวเปรียบเทียบตัวเดียว (`>=`↔`>` · `<`↔`<=`) จึงเป็นบั๊ก off-by-one ที่พบบ่อยจริง\n- ผิดที่ค่าขอบเท่านั้น ผู้ทดสอบที่ลองเฉพาะค่ากลาง (เช่น `neg:95` · `pos:90` · ด่วน 2 ข้อความ) จะไม่เห็นบั๊ก ต้องมี Test Case ค่าเท่ากับเส้นจึงจับได้\n- ไม่เลือก G4 · G5 · G6 เพราะต้องแก้ Dispatcher/transaction และตรวจด้วยเวลา/ลำดับซึ่งเสี่ยงต่อความไม่แน่นอนของการทดสอบ ส่วน R2 ไม่มีเส้น และ R4 (L < 3) ถูกใช้เป็นหลักฐานตัวนับ code point จึงเก็บไว้ถูกต้อง",
+   "error": "",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B04.md",
+   "ended": "2026-12-19T15:12:50+07:00",
+   "duration_s": 60.3,
+   "review": null,
+   "judge": {
+    "account": "gyolo1",
+    "verdict": {
+     "scores": {
+      "A": 9,
+      "B": 10
+     },
+     "best": "B",
+     "reason": "ทั้ง A และ B เลือกบั๊ก 3 ข้อเดียวกันจาก R1-R4 และ G3-G6 (BR-R1 ที่ขอบ 80, BR-R3 ที่ขอบ 50, BR-G3 ที่ขอบ 5 ข้อความ) พร้อมโค้ดที่ BUG_MODE=1 เปลี่ยนอย่างชัดเจนและผิดเฉพาะค่าขอบ แต่ B ระบุไฟล์ของ G3 ตรงกับ DESIGN.md §3.1 (`app/web/lib/admission.ts`) รวมถึงระบุตารางค่าขอบ 3 จุดและชุด Test Case ที่ต้องไม่ผ่าน/ต้องยังผ่านได้ครบถ้วนกว่า ส่วน A ยังอ้างอิงชื่อไฟล์เดิม `web/lib/validate-batch.ts`"
+    }
+   }
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [
+     "B08"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B09 (1 ใน 14 บล็อก): Train / eval / serve code\nรายละเอียดงาน: Follow app/ai/train/RECIPE.md and HOMEWORK-README.md phases M and C2 (schemas, tag column, timelapse). No hidden-eval data in training or checkpoint choice.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): app/ai/train writes train-log.csv (1 row per step), val-log.csv, train-config.json, curves.png, model-card.json, split.json, DATA-CARD.md, adapter weights; app/ai/eval writes val_predictions.jsonl and quality predictions per README schema; app/ai/serve runs the model behind NGINX with the API contract of docs/DESIGN.md; CPU smoke test passes\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- {{file:B08}} (ผลของ B08: Training recipe decision)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/ai/train/train.py) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B08"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-19T15:11:49+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "value": "เขียน [train.py](/workspace/plans/p02-voc/app/app/ai/train/train.py), [eval.py](/workspace/plans/p02-voc/app/app/ai/eval/eval.py) และไฟล์ serve/NGINX; CPU smoke ผ่าน แต่ยังยืนยันเกณฑ์เต็มไม่ได้ เพราะไม่มี CUDA, ชุดข้อมูล และ GPU stack ใน container นี้",
+   "error": "",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B09.md",
+   "ended": "2026-12-19T15:29:19+07:00",
+   "duration_s": 1049.9,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B05",
+    "depends_on": [
+     "B03",
+     "B04"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B05 (1 ใน 14 บล็อก): Web backend: DB, outbox, rules, dispatcher, APIs\nรายละเอียดงาน: Follow docs/DESIGN.md. The AI call goes through NGINX (mock mode uses mock-ai; gpu mode uses AI_BASE_URL + AI_API_KEY). Log every AI call with request_id so it is findable in nginx_access.log.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): Next.js + PostgreSQL backend in app/web: schema/outbox, rules R1-R4 and G1-G12 incl. BUG_MODE from docs/BUGS-SECRET.md, dispatcher with retry/urgent ratio/429, auth for 4 accounts, test reset API; unit tests for rules pass (npm test)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/docs/DESIGN.md (ผลของ B03: System design (A3))\n- {{file:B04}} (ผลของ B04: Secret bugs for BUG_MODE (A4b))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/web/lib/rules.ts) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T15:32:35+07:00",
+   "value": "เขียน [rules.ts](/workspace/plans/p02-voc/app/app/web/lib/rules.ts) พร้อม schema/outbox, dispatcher, auth และ APIs ใน `app/web`; `npm test` ผ่าน 8/8, build/type-check/audit ผ่าน แต่ยังยืนยัน PostgreSQL runtime ไม่ได้เพราะไม่มีฐานข้อมูลใน container",
+   "started": "2026-12-19T15:14:07+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B05.md",
+   "duration_s": 1108.7,
+   "review": null
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [
+     "B03"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B07 (1 ใน 14 บล็อก): NGINX + 2 mock AI + docker compose\nรายละเอียดงาน: Mock mode rules are in PROBLEM.md and HOMEWORK-README.md (โหมดจำลอง, รูปแบบล็อก NGINX).\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose (project id15-track-b, port 3432) starts db, web, nginx, mock-ai-0, mock-ai-1; mock answers label/conf_pct from the [[label:conf]] prefix per the problem's mock rules incl. fail2/poison; nginx log in the README pipe format; stopping one mock keeps service up\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/docs/DESIGN.md (ผลของ B03: System design (A3))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/docker-compose.yml) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T15:18:34+07:00",
+   "value": "เขียน `app/docker-compose.yml`, `.env.example`, `nginx/nginx.conf.template` และ `mock-ai/{Dockerfile,server.py}`; ทดสอบ NGINX/mock ใน Docker แล้วผ่าน prefix, `fail2`, `poison`, SSE, log format และ failover เมื่อหยุด mock หนึ่งตัว  \nเกณฑ์ทั้งชุดยังไม่ครบ: ยังรัน `db` และ `web` ร่วมกันไม่ได้ เพราะ `app/web/` ยังไม่มีไฟล์; ตรวจ `docker compose config` ผ่านแล้ว",
+   "started": "2026-12-19T15:14:07+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B07.md",
+   "duration_s": 267.6,
+   "review": null
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "gyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B06",
+    "depends_on": [
+     "B05"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B06 (1 ใน 14 บล็อก): Web UI pages + test ids\nรายละเอียดงาน: Clean, readable UI. Result cards show the message text, label (pos/neu/neg/q) and conf_pct.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/app/web/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): pages login, submit, results (text, label, conf_pct, status), report + CSV, telemetry, compare; every data-testid of 'ข้อกำหนดของเว็บเพื่อการตรวจ'; build-stamp on every page; next build passes\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/app/web/lib/rules.ts (ผลของ B05: Web backend: DB, outbox, rules, dispatcher, APIs)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/web/app/results/page.tsx) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "gyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B05"
+   ],
+   "planned": "gyolo2",
+   "error": "",
+   "ended": "2026-12-19T15:45:54+07:00",
+   "value": "สร้างหน้าเว็บ UI ทั้งหมดของบล็อก B06 ครบแล้ว หลักคือ [page.tsx](file:///workspace/plans/p02-voc/app/app/web/app/results/page.tsx) (และ [ResultsClient.tsx](file:///workspace/plans/p02-voc/app/app/web/app/results/ResultsClient.tsx), [layout.tsx](file:///workspace/plans/p02-voc/app/app/web/app/layout.tsx), [globals.css](file:///workspace/plans/p02-voc/app/app/web/app/globals.css), [NavBar.tsx](file:///workspace/plans/p02-voc/app/app/web/app/components/NavBar.tsx), [page.tsx](file:///workspace/plans/p02-voc/app/app/web/app/page.tsx), [page.tsx](file:///workspace/plans/p02-voc/app/app/web/app/login/page.tsx), [page.tsx](file:///workspace/plans/p02-voc/app/app/web/app/submit/page.tsx), [SubmitClient.tsx](file:///workspace/plans/p02-voc/app/app/web/app/submit/SubmitClient.tsx), [page.tsx](file:///workspace/plans/p02-voc/app/app/web/app/report/page.tsx), [ReportClient.tsx](file:///workspace/plans/p02-voc/app/app/web/app/report/ReportClient.tsx), [page.tsx](file:///workspace/plans/p02-voc/app/app/web/app/telemetry/page.tsx), [TelemetryClient.tsx](file:///workspace/plans/p02-voc/app/app/web/app/telemetry/TelemetryClient.tsx)) พร้อม `data-testid` และ `data-*` ครบตามข้อกำหนดของเว็บเพื่อการตรวจ และ `build-stamp` บนทุกหน้า\nผ่าน `npx tsc --noEmit`, `npm run build` (`next build`) และ `npm test` (8/8) ใน container นี้ (ยังไม่ได้รัน integration กับ browser เพราะไม่มี PostgreSQL ใน container และไม่มีหน้า `/compare` ใน `DESIGN.md` / `middleware.ts` โดยหน้า `/results` แสดงเทียบ `original_status` กับ `status` ปัจจุบันเมื่อถูกแก้ผลแล้ว)",
+   "started": "2026-12-19T15:42:40+07:00",
+   "account": "gyolo2",
+   "model": "gemini-4-hydrogen-high",
+   "effort": "high",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B06.md",
+   "duration_s": 194.0,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B10",
+    "depends_on": [
+     "B06",
+     "B07",
+     "B09"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B10 (1 ใน 14 บล็อก): Loadgen, failover, Modal pipeline, GPU scenes\nรายละเอียดงาน: Read /workspace/inputs/b/PLATFORM.md carefully (Modal volumes, secrets, hidden eval only inside the container, never printed).\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/app/ai/modal_pipeline.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): app/ai/loadgen measures c1/c2/c3 and failover exactly per 'การวัด Serving'; app/ai/modal_pipeline.py runs setup->teardown in ONE A10G:2 container with recorder.py first; a local driver switches the web to AI_MODE=gpu and records gpu-e2e/gpu-load/gpu-failover GIFs; a --dry-run mode works without a GPU\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/app/web/app/results/page.tsx (ผลของ B06: Web UI pages + test ids)\n- /workspace/plans/p02-voc/app/app/docker-compose.yml (ผลของ B07: NGINX + 2 mock AI + docker compose)\n- /workspace/plans/p02-voc/app/app/ai/train/train.py (ผลของ B09: Train / eval / serve code)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ app/ai/modal_pipeline.py) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่\nรอบแก้ (รอบ 2 ของ B10) — ผลจาก smoke test บน Modal A10G:2 จริง (สำเนาโค้ด เทรน 1 epoch, ให้ recorder push ไป git ภายใน container, ข้ามการรอสัญญาณจาก driver) แก้ทุกข้อในโค้ดจริงที่ต้นเหตุ (แก้ไฟล์ของ B09 ได้เท่าที่จำเป็น) ห้ามเริ่ม GPU run:\n1. ไม่มี `results/train/prompt.md` (PROBLEM.md §10 กำหนดให้ส่ง และ pipeline ต้องใช้) — เขียนไฟล์นี้ตามรูปแบบที่ `voc_common.load_prompt` อ่าน (หัวข้อ \"## System prompt\" + บล็อก ```text) ใช้ system prompt ชุดเดียวกับ DESIGN.md/RECIPE.md\n2. modal_pipeline.py: `@app.function` และ `@app.local_entrypoint` ประกาศซ้อนอยู่ใน `modal_app_setup()` ทำให้ Modal ล้ม (LocalFunctionError: functions must be global) — ย้ายให้เป็นฟังก์ชันระดับ module และให้ `modal run app/ai/modal_pipeline.py` ใช้ได้โดยไม่ต้องระบุ `::app.main`\n3. modal_pipeline.py: `torch==2.9.0` ชนกับ `vllm==0.11.0` (ต้องการ torch==2.8.0) → image build ล้ม ResolutionImpossible — pin ให้เข้ากันได้\n4. modal_pipeline.py: `from train.voc_common import load_prompt` ล้ม เพราะ loadgen ใส่ `ai/train` ไว้ใน sys.path ทำให้ `train` เป็น train.py ไม่ใช่ package — แก้ import ให้ไม่ชนกัน\n5. modal_pipeline.py: mount volume `hw-data` ที่ `/data/voc` แต่ใน volume ข้อมูลอยู่ที่ `voc/train`, `voc/validation` → train.py หา dataset ไม่เจอ — mount ที่ `/data`\n6. modal_pipeline.py: mount `hw-results` ที่ `/vol/run15b` ทำให้ไฟล์ไปอยู่ root ของ volume แต่ modal_driver.py อ่าน `run15b/control/status.json` และ `run15b/results/serving` — mount ที่ `/vol` ให้ path ตรงกัน\n7. modal_pipeline.py: path ของ recorder.py เป็น `/workspace/inputs/shared/t0_kit/recorder.py` ซึ่งไม่มีบนเครื่องที่สั่ง `modal run` (Mac) — อ่านจาก env `RECORDER_PY` ค่าเริ่มต้น `/Users/admin/Documents/GitHub/05_Final_Homework_id15/team-workspace/inputs/shared/t0_kit/recorder.py` (ห้ามแก้เนื้อหา recorder.py)\n8. train/train.py: ไม่ได้เรียก `model.train()` หลัง from_pretrained (โหมด eval) gradient checkpointing จึงไม่ทำงาน → CUDA OOM ทั้ง 2 GPU — เรียก model.train() ก่อนลูปเทรน\n9. modal_pipeline.py `run_capacity_level`: ส่ง `phase_file=` ให้ `loadgen.run_level()` ซึ่งไม่รับ → TypeError ตอนเริ่ม load — แก้ให้ signature ตรงกัน และเพิ่มเทสต์บน CPU ที่เรียกทุกฟังก์ชันของ loadgen ด้วย kwargs แบบที่ modal_pipeline ใช้จริง\n10. คุณภาพ: หลังเทรน 1 epoch บน validation โมเดลที่เทรนได้ macro_f1 0.444 ต่ำกว่า Baseline 0.490 (เกณฑ์ C2b: ต้องดีกว่า Baseline ≥ 0.030 และ C2c: ≥ 0.450) เพราะไม่เคยทายคลาส `q` (TP 0/18) และทาย `neu` มากเกิน (FP 208) — ปรับสูตรใน train.py ให้รองรับคลาสน้อย เช่น oversample คลาส `q` (×5) และ `pos` ใน train split เท่านั้น (ห้ามแตะ validation/ชุดลับ) ให้ยังจบในเวลาเทรน ≤ 60 นาที บน 2×A10G; อัปเดต RECIPE.md ด้วยเหตุผลและตัวเลขนี้\n11. ข้อสังเกตจาก load (ให้ตรวจต้นเหตุ ถ้าเป็นบั๊กให้แก้): c2 ที่ n=32 error 4.4% แต่ n=64 error 0%; failover มี error 5 และ stream_broken 4 ในช่วง [0,30) ก่อนหยุด GPU 1\nหลังแก้: `python3 app/ai/modal_pipeline.py --dry-run` ผ่าน, unit tests ผ่าน, เทสต์ใหม่ข้อ 9 ผ่าน; เขียนสรุปการแก้ต่อท้าย plan/INTEGRATION.md หัวข้อ \"B10 round 2 (smoke-test fixes)\"\n\nรอบแก้ (รอบ 5 ของ B10) — ผู้สอบรัน `load_c1_order` + `record_e2e` บน Mac กับ hidden zip จริงและเว็บ mock: ผ่าน (10 รายการ OK, request_id ครบ, ผ่านทั้ง 8001/8002, GIF 2.1 MB) แต่พบความเสี่ยงร้ายแรงใน `drive()`:\nถ้าขั้นใดของการเก็บหลักฐานฝั่ง Mac ล้ม (เช่น `_make_gif` \"shorter than ... seconds\"/\"larger than the 3 MB\", \"did not reach both GPU upstreams\", `write_e2e_report` หา request ใน log ไม่ครบ, nudge_dispatcher HTTP ≠ 200) บล็อก `finally` จะเรียก `call_control(..., \"abort\")` และ `call.cancel()` → GPU run จริงที่รันได้ครั้งเดียวถูกยกเลิกทั้งรอบ\nแก้ (ห้ามเริ่ม GPU run, ห้ามแตะ train.py):\n1. ความผิดพลาดของการเก็บหลักฐาน (GIF, E2E report, upstream check, nudge) ต้องไม่ abort/cancel pipeline: บันทึก warning + เก็บไฟล์ที่ได้ แล้วส่ง control event ที่ pipeline รอ (e2e_done, begin_c3, begin_failover) ต่อตามลำดับเพื่อให้ pipeline เดินจนจบ — abort/cancel เฉพาะเมื่อ pipeline รายงาน error เอง หรือผู้ใช้กด Ctrl-C\n2. `copy_serving_results()` และการสร้าง E2E.md ต้องเกิดหลัง pipeline จบเสมอแม้ฉากก่อนหน้ามี warning; ถ้าสร้าง E2E.md ไม่ได้ ให้บอกคำสั่งรันซ้ำ\n3. แสดงสรุป warning ทั้งหมดตอนจบ\nหลังแก้: unit tests ผ่าน + เทสต์ใหม่ (จำลอง _make_gif ล้ม → ไม่มีการเรียก abort/cancel และ event ถัดไปยังถูกส่ง); สรุปต่อท้าย plan/INTEGRATION.md หัวข้อ \"B10 round 5 (non-fatal evidence errors)\"\n",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B06",
+    "B07",
+    "B09"
+   ],
+   "planned": "cyolo2",
+   "error": "",
+   "ended": "2026-12-20T01:00:48+07:00",
+   "value": "แก้ [modal_driver.py](/workspace/plans/p02-voc/app/app/ai/modal_driver.py:480), เพิ่มเทสต์ และสรุปใน [INTEGRATION.md](/workspace/plans/p02-voc/app/plan/INTEGRATION.md:99); unit tests 11/11 และ `--dry-run` ผ่าน โดยไม่เริ่ม GPU run",
+   "started": "2026-12-20T00:46:47+07:00",
+   "account": "cyolo2",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B10.md",
+   "duration_s": 840.8,
+   "review": null
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [
+     "B06",
+     "B07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B11 (1 ใน 14 บล็อก): Charters, exploration, Test Plan (D1 D2)\nรายละเอียดงาน: Start the stack with docker compose and explore it with Playwright.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): >=4 charters explored on the running mock web (test/CHARTERS.md, test/EXPLORATION.md); TEST-PLAN.md has >=30 TC-… incl. every minimum test case of PROBLEM.md, every FR and BR covered, numeric exit criteria, traceability table\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/app/web/app/results/page.tsx (ผลของ B06: Web UI pages + test ids)\n- /workspace/plans/p02-voc/app/app/docker-compose.yml (ผลของ B07: NGINX + 2 mock AI + docker compose)\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ test/TEST-PLAN.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B06",
+    "B07"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T15:54:18+07:00",
+   "value": "เขียน [CHARTERS.md](/workspace/plans/p02-voc/app/test/CHARTERS.md), [EXPLORATION.md](/workspace/plans/p02-voc/app/test/EXPLORATION.md), [TEST-PLAN.md](/workspace/plans/p02-voc/app/test/TEST-PLAN.md) และ test harness; เกณฑ์ B11 ผ่าน: สำรวจจริง 4 charters, มี 42 TC, ขั้นต่ำครบ 17/17 และ traceability ครบ FR/BR",
+   "started": "2026-12-19T15:45:54+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B11.md",
+   "duration_s": 504.0,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B12",
+    "depends_on": [
+     "B11"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B12 (1 ใน 14 บล็อก): Cross-vendor Test Plan review (D3)\nรายละเอียดงาน: Step D3.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/test/PLAN-REVIEW.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): the reviewer is a different vendor than the Test Plan author; every high-severity finding has its fix applied in TEST-PLAN.md and recorded in PLAN-REVIEW.md with account and CLI of both sides\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/test/TEST-PLAN.md (ผลของ B11: Charters, exploration, Test Plan (D1 D2))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ test/PLAN-REVIEW.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "yolo",
+    "criteria": "the reviewer is a different vendor than the Test Plan author; every high-severity finding has its fix applied in TEST-PLAN.md and recorded in PLAN-REVIEW.md with account and CLI of both sides · ไฟล์ /workspace/plans/p02-voc/app/test/PLAN-REVIEW.md มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B11"
+   ],
+   "error": "",
+   "ended": "2026-12-19T19:23:48+07:00",
+   "value": "I wrote `/workspace/plans/p02-voc/app/test/PLAN-REVIEW.md` and updated `test/TEST-PLAN.md` to version 1.1. **The done criteria are met:** the plan author is B11 · `cyolo1` · Codex (OpenAI) and I reviewed it as B12 · `yolo1` · Claude Code (Anthropic), so different vendors. All 7 high-severity findings are fixed in TEST-PLAN.md and recorded in PLAN-REVIEW.md with both sides' account and CLI. The plan now has 49 TCs, 17/17 minimum cases, FR 20/20 and BR 16/16. I ran the fixed G4 and G6 steps on the real stack, then took the stack down.",
+   "started": "2026-12-19T19:15:26+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B12.md",
+   "duration_s": 501.6,
+   "review": "APPROVED รอบ 1 โดย yolo1",
+   "rounds": 1
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B13",
+    "depends_on": [
+     "B12"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B13 (1 ใน 14 บล็อก): Playwright E2E + GIFs + bug hunt (D4 D5)\nรายละเอียดงาน: Test messages: realistic customer texts with the [[label:conf]] prefix for mock mode.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/test/TEST-REPORT.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/e2e runs every TC in mock mode with one GIF each in evidence/gif (10 fps, 960 px, <=3 MB, <=20 s) using realistic Thai customer messages; TEST-REPORT.md has per-TC results with failures classified web/plan/script; BUG-HUNT.md from a BUG_MODE=1 run\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/test/PLAN-REVIEW.md (ผลของ B12: Cross-vendor Test Plan review (D3))\nเขียนไฟล์ทุกไฟล์ที่บล็อกนี้ต้องใช้ให้ครบ (ไฟล์หลักคือ test/TEST-REPORT.md) แต่ห้ามแก้หรือลบไฟล์ที่บล็อกอื่นเป็นเจ้าของ · รันและทดสอบของจริงใน container นี้ก่อนตอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B12"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T19:57:23+07:00",
+   "value": "เขียน [TEST-REPORT.md](/workspace/plans/p02-voc/app/test/TEST-REPORT.md), [BUG-HUNT.md](/workspace/plans/p02-voc/app/test/BUG-HUNT.md), ชุด Playwright และ GIF ครบ 49 TC; ตรวจ GIF ผ่าน 52/52 และ BUG_MODE=1 จับได้ 3/3  \nเกณฑ์ยังไม่ครบ: ผลคือ 40 PASS, 4 FAIL, 5 BLOCKED; รายละเอียดและสาเหตุอยู่ในรายงาน",
+   "started": "2026-12-19T19:23:48+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B13.md",
+   "duration_s": 2014.9,
+   "review": null
+  },
+  "B14": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B14",
+    "depends_on": [
+     "B10",
+     "B13"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/p02-voc/app",
+    "timeout": 5400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: Build the whole homework for Track B (problem 02 VoiceOfCustomer, examinee 15) under hw/ exactly as /workspace/inputs/shared/HOMEWORK-README.md specifies: docs (phase A), web app + NGINX + mock AI (phase B), training/eval/serving/loadgen code for one Modal A10G:2 container (phases M/C), tests with Playwright GIFs (phase D). Facts: /workspace/inputs/b/PLATFORM.md. Problem: /workspace/inputs/b/PROBLEM.md.\nคุณรับผิดชอบบล็อก B14 (1 ใน 14 บล็อก): Integrate + full test run\nรายละเอียดงาน: You may fix files of other blocks. Do not start any GPU run.\nไฟล์ผลที่ต้องเขียน: /workspace/plans/p02-voc/app/plan/INTEGRATION.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/p02-voc/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose up from a clean checkout works, unit tests and the full E2E suite pass, modal_pipeline --dry-run passes; INTEGRATION.md lists what was fixed\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/p02-voc/app/app/ai/modal_pipeline.py (ผลของ B10: Loadgen, failover, Modal pipeline, GPU scenes)\n- /workspace/plans/p02-voc/app/test/TEST-REPORT.md (ผลของ B13: Playwright E2E + GIFs + bug hunt (D4 D5))\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่\nรอบแก้ (รอบ 2) — รอบแรกของบล็อกนี้ไม่ผ่านเกณฑ์เสร็จตามที่ plan/INTEGRATION.md บันทึกไว้:\n1. E2E รันผิดพอร์ต (3433) ทำให้ล้ม 49 ข้อเพราะเชื่อมต่อไม่ได้ ให้ทำให้ test harness ใช้พอร์ตเดียวกับ Compose stack (อ่านจาก env เช่น BASE_URL/WEB_PORT, ค่าเริ่มต้นตรงกับ compose) แล้วรัน E2E ทั้งชุดใหม่จริง\n2. แก้บั๊ก multipart ที่ TC-BATCH-02 และ TEST-REPORT.md บันทึกไว้ที่ต้นเหตุ\n3. แก้ข้อที่ E2E ล้มจริงหลังรันพอร์ตถูก (ยกเว้นบั๊กลับที่ตั้งใจใส่ไว้ในโหมด BUG_MODE=1 ตาม docs/BUGS-SECRET.md ห้ามเปิดเผยหรือลบ)\n4. อัปเดต test/TEST-REPORT.md และ plan/INTEGRATION.md ด้วยผลจริง (จำนวน PASS/FAIL) ห้ามอ้างว่าผ่านถ้าไม่ได้รันจริง\n",
+    "account": "yolo2",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B10",
+    "B13"
+   ],
+   "planned": "yolo2",
+   "error": "",
+   "ended": "2026-12-19T20:23:45+07:00",
+   "value": "I wrote `/workspace/plans/p02-voc/app/plan/INTEGRATION.md` and updated `test/TEST-REPORT.md`. ผ่านเกณฑ์เสร็จทุกข้อที่รันได้โดยไม่ใช้ GPU: compose up จาก clean (`down -v`) ใช้ได้ ได้ 200 ที่ :3430 · unit 13/13 · E2E ครบ 49 ข้อ ได้ **45 PASS / 0 FAIL / 4 BLOCKED** · `modal_pipeline --dry-run` PASS · 4 ข้อที่ BLOCKED (TC-DATA-01, TC-SLO-01, TC-FAILOVER-02, TC-QUALITY-01) ต้องรอไฟล์ผลจากการรัน GPU ระยะ M/C จึงไม่นับเป็น PASS · ไม่ได้รัน bug hunt โหมด BUG_MODE=1 ซ้ำ และไม่ได้แตะบั๊กลับทั้ง 3 จุด",
+   "started": "2026-12-19T20:07:29+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/p02-voc-20261219-144350/out/B14.md",
+   "duration_s": 975.6,
+   "review": null
+  }
+ },
+ "accounts": {
+  "gyolo1": {
+   "check": "limit",
+   "check_detail": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 19h41m11s.",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "gyolo1",
+    "as_of": "2026-12-19T15:42:32+07:00",
+    "source": "/usage (remaining → used)",
+    "session_pct": 6,
+    "session_resets": "2026-12-19 16:23",
+    "week_pct": 99,
+    "week_resets": "2026-12-20 20:21",
+    "groups": {
+     "Gemini Models": {
+      "week": {
+       "remaining_pct": 1,
+       "used_pct": 99,
+       "resets": "2026-12-20 20:21"
+      },
+      "session": {
+       "remaining_pct": 94,
+       "used_pct": 6,
+       "resets": "2026-12-19 16:23"
+      }
+     },
+     "Claude and GPT models": {
+      "week": {
+       "remaining_pct": 50,
+       "used_pct": 50,
+       "resets": "2026-12-23 22:34"
+      },
+      "session": {
+       "remaining_pct": 100,
+       "used_pct": 0,
+       "resets": "1970-01-01 07:00"
+      }
+     }
+    },
+    "week_other": {
+     "Claude and GPT models": 50
+    }
+   },
+   "stop_reason": null,
+   "unusable": "โควตาหมด"
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.1s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-20T00:46:45+07:00",
+    "source": "/usage",
+    "session_pct": 0,
+    "session_resets": "",
+    "week_pct": 39,
+    "week_resets": ""
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-20T00:46:46+07:00",
+    "source": "/usage",
+    "session_pct": 3,
+    "session_resets": "",
+    "week_pct": 24,
+    "week_resets": ""
+   },
+   "stop_reason": null,
+   "unusable": null
+  },
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.0s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-19T16:52:43+07:00",
+    "primary": {
+     "used_percent": 69.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-18 15:01"
+    },
+    "week_pct": 69,
+    "plan": "free"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "gyolo2": {
+   "check": "limit",
+   "stopped": false,
+   "unusable": "โควตาหมด",
+   "stop_reason": null,
+   "role": "ลูกทีม",
+   "check_detail": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 158h43m59s.",
+   "quota": {
+    "account": "gyolo2",
+    "as_of": "2026-12-19T15:42:36+07:00",
+    "source": "/usage (remaining → used)",
+    "week_pct": 2,
+    "week_resets": "2026-12-26 15:24",
+    "groups": {
+     "Gemini Models": {
+      "week": {
+       "remaining_pct": 98,
+       "used_pct": 2,
+       "resets": "2026-12-26 15:24"
+      }
+     }
+    },
+    "week_other": {}
+   }
+  },
+  "cyolo2": {
+   "check": "ready",
+   "stopped": false,
+   "unusable": null,
+   "stop_reason": null,
+   "role": "ลูกทีม",
+   "check_detail": "ตอบ OK ใน 2.7s",
+   "quota": {
+    "account": "cyolo2",
+    "source": "sessions rollout",
+    "as_of": null,
+    "note": "ไม่มีข้อมูล (ยังไม่มี rollout ที่ไม่ใช่ ephemeral) ใช้ quota --refresh"
+   }
+  }
+ },
+ "running": [],
+ "switches": [
+  {
+   "node": "B07",
+   "from": "yolo2",
+   "to": "yolo1",
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-19T15:03:07+07:00"
+  }
+ ],
+ "lead_history": [],
+ "events": [
+  {
+   "account": "yolo2",
+   "reason": "โควตา 89% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-19T15:03:07+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "node": "B07",
+   "to": "yolo1",
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 89% ≥ เกณฑ์ 80%",
+   "from": "yolo2",
+   "ts": "2026-12-19T15:03:07+07:00",
+   "event": "worker_switch"
+  }
+ ],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "gyolo1",
+  "yolo1",
+  "yolo2",
+  "cyolo1",
+  "gyolo2",
+  "cyolo2"
+ ]
+}

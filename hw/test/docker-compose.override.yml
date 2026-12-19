@@ -1,0 +1,7 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: test/Dockerfile.web
+    ports:
+      - "3433:3430"

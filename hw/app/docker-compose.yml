@@ -1,0 +1,111 @@
+name: id15-track-b
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: voc
+      POSTGRES_USER: voc
+      POSTGRES_PASSWORD: voc
+      TZ: Asia/Bangkok
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voc -d voc"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-15b-msa8j5}
+      AI_BASE_URL: http://nginx:8080
+      AI_API_KEY: ${AI_API_KEY:-mock-local-key}
+      AI_MODEL: ${AI_MODEL:-voc-lora}
+      DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-4}
+      DATABASE_URL: ${DATABASE_URL:-postgres://voc:voc@db:5432/voc}
+      SESSION_SECRET: ${SESSION_SECRET:-mock-session-secret-change-me}
+      GIT_COMMIT: ${GIT_COMMIT:-unknown}
+      GPU_INSTANCE_ID: ${GPU_INSTANCE_ID:-}
+      TZ: Asia/Bangkok
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "3430"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3430/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  mock-ai-0:
+    build:
+      context: ./mock-ai
+    environment:
+      MOCK_PORT: "8001"
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+    expose:
+      - "8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  mock-ai-1:
+    build:
+      context: ./mock-ai
+    environment:
+      MOCK_PORT: "8002"
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+    expose:
+      - "8002"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    environment:
+      NGINX_ENVSUBST_FILTER: '^(NGINX_LOG_DIR|AI_API_KEY|UPSTREAM_0|UPSTREAM_1)$'
+      NGINX_LOG_DIR: /var/log/hw
+      AI_API_KEY: ${AI_API_KEY:-mock-local-key}
+      UPSTREAM_0: mock-ai-0:8001
+      UPSTREAM_1: mock-ai-1:8002
+    volumes:
+      - ./nginx/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./logs:/var/log/hw
+    ports:
+      - "${WEB_PORT:-3430}:8080"
+    depends_on:
+      mock-ai-0:
+        condition: service_healthy
+      mock-ai-1:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/nginx-health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  db-data:

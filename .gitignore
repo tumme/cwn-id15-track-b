@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies / build output
+node_modules/
+.next/
+__pycache__/
+*.py[cod]
+.venv/
+
+# model weights (ส่งเป็น asset ของ Release ไม่ commit)
+weights/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.gguf
+adapter.tar.gz

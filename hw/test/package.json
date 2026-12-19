@@ -1,0 +1,13 @@
+{
+  "name": "voc-playwright-evidence",
+  "private": true,
+  "scripts": {
+    "e2e": "node e2e/run.mjs",
+    "bug-hunt": "node e2e/bug-hunt.mjs"
+  },
+  "devDependencies": {
+    "gifenc": "^1.0.3",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0"
+  }
+}

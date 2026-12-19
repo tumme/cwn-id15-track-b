@@ -1,0 +1,1 @@
+export const SYSTEM_PROMPT = `Classify the customer's Thai message into exactly one label: pos, neu, neg, or q. Return only a JSON object with one string field named label, for example {"label":"neu"}. Do not explain.`;

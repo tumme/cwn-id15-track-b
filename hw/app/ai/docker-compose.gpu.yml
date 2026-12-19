@@ -1,0 +1,13 @@
+# Temporary local driver override. Keep the owning blocks' base compose file intact.
+services:
+  web:
+    environment:
+      AI_MODE: gpu
+      AI_BASE_URL: ${GPU_AI_BASE_URL:?set by modal_driver.py}
+      AI_API_KEY: ${GPU_PROXY_KEY:?set by modal_driver.py}
+      GPU_INSTANCE_ID: ${GPU_INSTANCE_ID:-modal}
+      TEST_KEY: ${GPU_TEST_KEY:-hw-test-key}
+      ENABLE_TEST_API: "1"
+      SEED_TEST_USERS: "1"
+    ports:
+      - "${GPU_WEB_PORT:-3442}:3430"

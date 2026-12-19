@@ -1,0 +1,537 @@
+{
+  "summary": {
+    "checked": 52,
+    "main_gifs": 49,
+    "bughunt_gifs": 3,
+    "expected_main": 49,
+    "pass": true,
+    "limits": {
+      "fps": 10,
+      "width_px": 960,
+      "max_duration_seconds": 20,
+      "max_bytes": 3145728
+    }
+  },
+  "results": [
+    {
+      "path": "evidence/gif/TC-AUTH-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 235631,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-AUTH-02.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 227031,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-BATCH-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 208481,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-BATCH-02.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 268751,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-BATCH-03.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 208661,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-BUILD-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 216571,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-CAP-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 228191,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-CAP-02.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 223751,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-CSV-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 253621,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-DATA-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 277491,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-DISPATCH-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 255891,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-FAILOVER-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 223521,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-FAILOVER-02.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 266801,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-FILTER-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 197301,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-LB-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 238571,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-MOCK-1.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 260361,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-NGINX-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 269451,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-OVERRIDE-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 232081,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-OVERRIDE-02.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 227771,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-PARSER-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 280921,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-PRI-1.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 247521,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-QUALITY-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 278431,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R1-1.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 260591,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R1-2.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 259821,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R1-3.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 253611,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R2-1.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 260231,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R2-2.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 263681,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R3-1.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 250831,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R3-2.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 258481,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R3-3.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 254481,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R3-4.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 259601,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R3-5.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 255361,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R3-6.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 257161,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R4-1.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 243711,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R4-2.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 242041,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R4-3.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 240471,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-R4-4.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 259941,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-RBAC-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 221531,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-REPORT-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 313141,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-REPORT-02.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 228761,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-RETRY-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 275191,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-RETRY-02.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 316571,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-SCHED-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 250111,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-SCHED-02.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 223391,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-SCHED-03.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 210801,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-SLO-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 260171,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-START-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 206581,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-TELEM-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 226881,
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/gif/TC-TESTAPI-01.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 230651,
+      "status": "PASS"
+    },
+    {
+      "path": "test/evidence/bughunt/TC-BATCH-03.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 312691,
+      "status": "PASS"
+    },
+    {
+      "path": "test/evidence/bughunt/TC-R1-2.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 250661,
+      "status": "PASS"
+    },
+    {
+      "path": "test/evidence/bughunt/TC-R3-2.gif",
+      "width": 960,
+      "height": 640,
+      "frames": 10,
+      "duration_ms": 1000,
+      "fps": 10,
+      "bytes": 246891,
+      "status": "PASS"
+    }
+  ]
+}

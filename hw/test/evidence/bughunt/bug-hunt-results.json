@@ -1,0 +1,34 @@
+{
+  "run": "2026-12-19T12:52:16.209Z",
+  "base_url": "http://127.0.0.1:3433",
+  "mode": "BUG_MODE=1",
+  "results": [
+    {
+      "id": "TC-R1-2",
+      "description": "neg confidence 80 ควรได้ ALERT",
+      "expected": "ALERT",
+      "observed": "WARN",
+      "submitted": 201,
+      "caught": true,
+      "build_stamp": "STUDENT_TAG=hw-15b-msa8j5 · AI_MODE=mock · commit=unknown"
+    },
+    {
+      "id": "TC-R3-2",
+      "description": "pos confidence 50 ควรได้ OK",
+      "expected": "OK",
+      "observed": "WARN",
+      "submitted": 201,
+      "caught": true,
+      "build_stamp": "STUDENT_TAG=hw-15b-msa8j5 · AI_MODE=mock · commit=unknown"
+    },
+    {
+      "id": "TC-BATCH-03",
+      "description": "ชุดด่วน 5 ข้อความต้องถูกรับตาม G3",
+      "expected": "HTTP 201; accepted count 5",
+      "observed": "HTTP 422; {\"error\":\"ชุดด่วนส่งได้ไม่เกิน 5 ข้อความ กรุณาแบ่งชุดแล้วส่งใหม่\",\"code\":\"G3\"}",
+      "submitted": 422,
+      "caught": true,
+      "build_stamp": "STUDENT_TAG=hw-15b-msa8j5 · AI_MODE=mock · commit=unknown"
+    }
+  ]
+}
