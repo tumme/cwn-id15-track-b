@@ -1,35 +1,35 @@
 {
   "problem": "02_VoiceOfCustomer",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
-  "gpus": "2x NVIDIA L4 (DDP torchrun)",
+  "gpus": "2x NVIDIA A10 (DDP torchrun)",
   "nonce": "msa8j5xlvo2p",
   "tag": "hw-15b-msa8j5",
-  "seed": 552668369,
-  "train_samples": 23532,
-  "epochs": 1,
-  "train_seconds": 2526.45,
+  "seed": 2700152016,
+  "train_samples": 8768,
+  "epochs": 2,
+  "train_seconds": 1889.27,
   "before": {
     "n": 200,
-    "macro_f1": 0.3916,
-    "accuracy": 0.465,
+    "macro_f1": 0.4789,
+    "accuracy": 0.545,
     "per_class_f1": {
-      "pos": 0.2581,
-      "neu": 0.4908,
+      "pos": 0.3958,
+      "neu": 0.5749,
       "neg": 0.6842,
-      "q": 0.1333
+      "q": 0.2609
     }
   },
   "after": {
     "n": 200,
-    "macro_f1": 0.569,
-    "accuracy": 0.685,
+    "macro_f1": 0.5982,
+    "accuracy": 0.7,
     "per_class_f1": {
-      "pos": 0.4138,
-      "neu": 0.7321,
-      "neg": 0.7664,
+      "pos": 0.5373,
+      "neu": 0.744,
+      "neg": 0.7478,
       "q": 0.3636
     }
   },
-  "delta_macro_f1": 0.1774,
+  "delta_macro_f1": 0.1193,
   "adapter_mb": 118.71
 }

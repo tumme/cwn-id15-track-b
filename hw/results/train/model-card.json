@@ -1,13 +1,13 @@
 {
   "tag": "hw-15b-msa8j5",
   "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-  "train_seconds": 2526.45,
-  "best_epoch": 1,
+  "train_seconds": 2087.0,
+  "epochs": 2,
   "files": [
     {
       "name": "adapter.tar.gz",
-      "sha256": "5e65b7e01c638ba39ece2fa79303f1ad0c3b11de71e0d57149ba3ae5bb13abe4",
-      "bytes": 124476173
+      "sha256": "5acbe3b09b36d04392cfaf35a2265d1a852784cc5d12505351373562c1c149aa",
+      "bytes": 124471642
     }
   ]
 }

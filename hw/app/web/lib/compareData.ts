@@ -1,192 +1,178 @@
 export const COMPARE_DATA = {
   "problem": "ข้อ 02 · VoiceOfCustomer (Track B)",
-  "subtitle": "เปรียบเทียบโมเดลก่อนเทรน (Base Qwen3-4B-Instruct-2507) กับหลังเทรน LoRA บน 2× NVIDIA L4 (DDP)",
-  "gpu": "Modal 2× NVIDIA L4 (torchrun DDP) · ซ้อม 800 แถว 2 epochs (174s) · วันจริงเทรนครบ 21,628 แถว + 5× upsample คลาส q",
-  "eval_set": "Simulated hidden_eval · 300 ข้อความภาษาไทย (pos=55, neu=155, neg=83, q=7)",
+  "subtitle": "เปรียบเทียบ Base Qwen3-4B-Instruct-2507 (ก่อนเทรน) กับ LoRA ที่เทรนแล้ว · ยิงผ่าน NGINX บน GPU",
+  "gpu": "Modal 2× NVIDIA A10G (torchrun DDP) · 2 epochs · 8,768 แถว (1889 วินาที)",
+  "eval_set": "Validation 800 ข้อความ (seed จาก nonce) · pos=140 · neu=414 · neg=228 · q=18",
   "metrics": [
     {
-      "name": "Accuracy (300 ข้อความ)",
-      "before": 0.5333,
-      "after": 0.6567,
+      "name": "Macro-F1 (Validation 800)",
+      "before": 0.488,
+      "after": 0.63,
       "unit": "",
       "max": 1.0,
-      "target": "Higher is better",
+      "target": "≥ 0.450 และดีกว่า Baseline ≥ 0.030",
       "pass": true
     },
     {
-      "name": "Macro-F1 (ซ้อม 800 แถว)",
-      "before": 0.479,
-      "after": 0.4697,
-      "unit": "",
-      "max": 1.0,
-      "target": "วันจริง +5× q → ≥ 0.72",
-      "pass": false
+      "name": "Accuracy",
+      "before": 55.5,
+      "after": 72.4,
+      "unit": "%",
+      "max": 100,
+      "target": "สูงกว่าดี",
+      "pass": true
     },
     {
-      "name": "Training Loss",
-      "before": 1.107,
-      "after": 0.08,
+      "name": "Recall neg",
+      "before": 0.728,
+      "after": 0.789,
       "unit": "",
-      "max": 1.2,
-      "target": "Lower is better",
-      "lower_is_better": true,
+      "max": 1.0,
+      "target": "สูงกว่าดี",
+      "pass": true
+    },
+    {
+      "name": "F1 คลาส q (คำถาม)",
+      "before": 0.28,
+      "after": 0.476,
+      "unit": "",
+      "max": 1.0,
+      "target": "สูงกว่าดี",
       "pass": true
     }
   ],
   "samples": [
     {
-      "id": "6600794333cc.txt",
-      "input": ".ดิ้น",
+      "id": "42",
+      "input": "#รีวิวรถยนต์ใหม่ Chevrolet Trailblazer 2.5L VGT LTZ Z71 4x4 AT . รถอเนกประสงค์ 7 ที่นั่ง ระดับพรีเมียม เหมาะสำหรับที่จะเป็นรถครอบครัว ด้วยดีไซน์ผสมผสานเสน่ห์สไตล์รถอเมริกันพันธุ์แกร่งไว้อย่างลงตัว ในร",
+      "truth": "neu",
+      "before": "pos",
+      "after": "neu",
+      "before_ok": false,
+      "after_ok": true,
+      "before_ms": 219.0,
+      "after_ms": 309.0
+    },
+    {
+      "id": "49",
+      "input": "นาวาร่าวิ่งไหมครับ",
       "truth": "neu",
       "before": "q",
       "after": "neu",
       "before_ok": false,
       "after_ok": true,
-      "before_ms": 421.66,
-      "after_ms": 1078.83
+      "before_ms": 183.0,
+      "after_ms": 273.0
     },
     {
-      "id": "f3d087720bc8.txt",
-      "input": "คืนนี้ ริวมาดู The XX ครับ รีวิวหลังงาน ที่ thisisgig.co นะคร้าบบบ #ISEEYOU #ThexxliveinBa…",
-      "truth": "neu",
-      "before": "pos",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": true,
-      "before_ms": 418.54,
-      "after_ms": 1104.57
-    },
-    {
-      "id": "d89ab6c59017.txt",
-      "input": "เลือก Set หมู เมนูทานฟรี ปลาแซลมอนนอร์เวย์ ครับบ แล้วเจอกันนะพี่ก้อน",
-      "truth": "neu",
-      "before": "pos",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": true,
-      "before_ms": 417.38,
-      "after_ms": 1086.17
-    },
-    {
-      "id": "9f63a567380f.txt",
-      "input": "ค้าบบบ แท้กมารัวเชียว 5555",
-      "truth": "neu",
-      "before": "neg",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": true,
-      "before_ms": 420.26,
-      "after_ms": 1211.75
-    },
-    {
-      "id": "a43f095b2f24.txt",
-      "input": "เปิดตัว MAZDA 2 ใหม่เพิ่มออปชั่น ไม่เพิ่มราคา",
-      "truth": "neu",
-      "before": "pos",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": true,
-      "before_ms": 432.96,
-      "after_ms": 1046.34
-    },
-    {
-      "id": "87ff6f3a2fb3.txt",
-      "input": "ลองเอา nismo มาใช้ใน navara หน่อย เพื่อขายได้ 555",
-      "truth": "neu",
-      "before": "pos",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": true,
-      "before_ms": 415.08,
-      "after_ms": 1085.15
-    },
-    {
-      "id": "bcf5761aa218.txt",
-      "input": "การผ่าตัดจะไม่ใช่เรื่องที่น่ากลัวอีกต่อไป ด้วยนวัตกรรมใหม่ เทคนิคการผ่าตัดกระดูกสันหลังเคล…",
-      "truth": "neu",
-      "before": "pos",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": true,
-      "before_ms": 537.77,
-      "after_ms": 1081.84
-    },
-    {
-      "id": "caedc3c3921b.txt",
-      "input": "ตีเอ็มเค หรา",
-      "truth": "neu",
-      "before": "neg",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": true,
-      "before_ms": 418.21,
-      "after_ms": 1052.88
-    },
-    {
-      "id": "bff78591eeae.txt",
-      "input": "ลอรีเอะ Super Ultra Slim Fresh Control ยาวมากถึง 30 ซม. แผ่นบางซึมซับดีไม่อับชื้น หาซื้อสะ…",
-      "truth": "neu",
-      "before": "pos",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": true,
-      "before_ms": 431.13,
-      "after_ms": 1080.79
-    },
-    {
-      "id": "ae3c0c1fb9d1.txt",
-      "input": "แจกชุดใหญ่ไฟกระพริบเลยนะ ถ้าได้หมดนี้ จะดีใจมาก ๆ เลย มาร่วมสนุกด้วยกันนะ Narin Phusimuanh…",
-      "truth": "neu",
-      "before": "pos",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": true,
-      "before_ms": 417.09,
-      "after_ms": 1161.12
-    },
-    {
-      "id": "bf6cea10c299.txt",
-      "input": "หมด 29",
-      "truth": "neu",
-      "before": "neu",
-      "after": "neu",
-      "before_ok": true,
-      "after_ok": true,
-      "before_ms": 490.84,
-      "after_ms": 1058.42
-    },
-    {
-      "id": "683a26ff6a07.txt",
-      "input": "เบียร์ลีโอ เบียร์ช้าง แปลงร่าง โคตะระเข้ากัน เบียร์ลีเบียร์ลีเบียร์ลีช้าง เมาไม่ขับนะครับพ…",
-      "truth": "neu",
-      "before": "neu",
-      "after": "neu",
-      "before_ok": true,
-      "after_ok": true,
-      "before_ms": 493.53,
-      "after_ms": 1059.23
-    },
-    {
-      "id": "1175d297bab3.txt",
-      "input": "ไม่กินเผ็ดอะ",
-      "truth": "neg",
-      "before": "neu",
-      "after": "neu",
-      "before_ok": false,
-      "after_ok": false,
-      "before_ms": 486.69,
-      "after_ms": 1117.92
-    },
-    {
-      "id": "739ec7f81635.txt",
-      "input": "พาไปหน่อยจ้าาาา",
+      "id": "54",
+      "input": "กลับมาเลี้ยงๆ",
       "truth": "pos",
+      "before": "neu",
+      "after": "pos",
+      "before_ok": false,
+      "after_ok": true,
+      "before_ms": 230.0,
+      "after_ms": 260.0
+    },
+    {
+      "id": "60",
+      "input": "กิจกรรมดี เพื่อสุขภาพ พร้อมเสื้อสวยๆ เสื้อปั่นจักรยาน ลายเสื้อเป็นฝีมือรักกิจที่ออกแบบ สวยมั้ยคะ สนใจติดต่อไปตามรูปคะ #ubeer",
+      "truth": "neu",
       "before": "pos",
       "after": "neu",
+      "before_ok": false,
+      "after_ok": true,
+      "before_ms": 213.0,
+      "after_ms": 286.0
+    },
+    {
+      "id": "66",
+      "input": "#ฮอนด้าที่รัก #EnjoyHondaThailand เลือกรถยนต์ฮอนด้าที่รัก มา 1 รุ่น และบอกเหตุผล คือ Honda Civic hatchback turbo เพราะเครื่องแรง ทนทาน ประหยัดน้ำมัน ใช้แล้วมั่นใจในความปลอดภัย โดยเฉพาะเมื่อขับออกต่างจ",
+      "truth": "neu",
+      "before": "pos",
+      "after": "neu",
+      "before_ok": false,
+      "after_ok": true,
+      "before_ms": 215.0,
+      "after_ms": 314.0
+    },
+    {
+      "id": "85",
+      "input": "ยังมีเบียร์ช้างรวมในบุฟเฟต์อยู่อีกไหมครับ เมื่อก่อนไปบ่อย ปล. กลับมาอยู่ไทยได้ปีกว่าละครับ",
+      "truth": "neu",
+      "before": "q",
+      "after": "neu",
+      "before_ok": false,
+      "after_ok": true,
+      "before_ms": 212.0,
+      "after_ms": 266.0
+    },
+    {
+      "id": "89",
+      "input": "เเม่นมากก555",
+      "truth": "neu",
+      "before": "pos",
+      "after": "neu",
+      "before_ok": false,
+      "after_ok": true,
+      "before_ms": 191.0,
+      "after_ms": 289.0
+    },
+    {
+      "id": "105",
+      "input": "คุณลูกค้าสามารถรับชมรายการอาหารและราคาได้ที่เว็บไซต์ในหมวด เดลิเวอรี่ ได้เลยนะคะ https://www.mkrestaurant.com/th/delivery",
+      "truth": "neu",
+      "before": "pos",
+      "after": "neu",
+      "before_ok": false,
+      "after_ok": true,
+      "before_ms": 198.0,
+      "after_ms": 260.0
+    },
+    {
+      "id": "0",
+      "input": "วันที่6/3/61 เสียอารมณ์มาเร้ย. อาหารช้ามากกกกก นั่งคอย ประมาน20 นาที พนักงานยกน้ำจิ้มมาโดยไม่ใช้ถาด เอาถ้วยซ้อนๆกันออกมา จนเช็คบิล ตับหวานก้อไม่ได้",
+      "truth": "neg",
+      "before": "neg",
+      "after": "neg",
       "before_ok": true,
+      "after_ok": true,
+      "before_ms": 208.0,
+      "after_ms": 260.0
+    },
+    {
+      "id": "572",
+      "input": "รอก่อนครับกำลังไป",
+      "truth": "neu",
+      "before": "neu",
+      "after": "neu",
+      "before_ok": true,
+      "after_ok": true,
+      "before_ms": 257.0,
+      "after_ms": 266.0
+    },
+    {
+      "id": "1202",
+      "input": "เหมือนแม่อะภามนี่กิน285หรอ เห้อ กุเส้า แดกเหล้าขาวแม่ง",
+      "truth": "neg",
+      "before": "neg",
+      "after": "neg",
+      "before_ok": true,
+      "after_ok": true,
+      "before_ms": 194.0,
+      "after_ms": 238.0
+    },
+    {
+      "id": "1821",
+      "input": "ร้านข้างibisกะตะไม่มีรูปเบียร์สิงห์และไม่มีร้านนี้",
+      "truth": "neu",
+      "before": "neg",
+      "after": "neg",
+      "before_ok": false,
       "after_ok": false,
-      "before_ms": 423.68,
-      "after_ms": 1067.07
+      "before_ms": 188.0,
+      "after_ms": 243.0
     }
   ]
 };
