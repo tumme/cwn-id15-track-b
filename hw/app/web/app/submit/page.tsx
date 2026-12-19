@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import AppShell from "../../components/AppShell";
 
@@ -12,30 +12,9 @@ export default function SubmitPage() {
   const [urgent, setUrgent] = useState(false);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
-  const [drag, setDrag] = useState(false);
-  const [loadedFiles, setLoadedFiles] = useState([]);
-  const fileRef = useRef(null);
-
-  async function onTxtFiles(fileList) {
-    const arr = Array.from<File>(fileList || []).filter((f) => /\.(txt|csv|log|md)$/i.test(f.name) || f.type.startsWith("text/"));
-    if (!arr.length) {
-      setError("กรุณาเลือกไฟล์ข้อความ (.txt / .csv)");
-      return;
-    }
-    setError("");
-    const extracted = [];
-    for (const f of arr) {
-      const content = await f.text();
-      const flines = content.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      extracted.push(...flines);
-    }
-    if (extracted.length) {
-      setText((prev) => (prev.trim() ? prev.trimEnd() + "\n" + extracted.join("\n") : extracted.join("\n")));
-      setLoadedFiles((prev) => [...prev, ...arr.map((f) => f.name)]);
-    }
-  }
-
-  const lines = text.split(/\r?\n/).filter((l) => l.length > 0);
+  // G2: a blank line inside the batch rejects the whole batch, so blank lines are sent as-is (only trailing ones are dropped)
+  const body = text.replace(/\s+$/, "");
+  const lines = body ? body.split(/\r?\n/) : [];
   const lim = urgent ? MAX_URG : MAX;
   const n = lines.length;
   // count code points like the server (messageLength): the "[[label:conf]] " lead-in is not counted
@@ -94,35 +73,12 @@ export default function SubmitPage() {
             <span className="r">1 บรรทัด / รายการ</span>
           </div>
           <div className="t-sub">1 บรรทัดต่อ 1 ข้อความ · ระบบจะแยกอารมณ์ (เชิงบวก / กลางๆ / เชิงลบ / คำถาม) และความมั่นใจอัตโนมัติ</div>
-          <label
-            className={`drop ${drag ? "drag" : ""}`}
-            style={{ minHeight: 112, marginTop: 14 }}
-            onDragEnter={(e) => { e.preventDefault(); setDrag(true); }}
-            onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
-            onDragLeave={(e) => { e.preventDefault(); setDrag(false); }}
-            onDrop={(e) => { e.preventDefault(); setDrag(false); onTxtFiles(e.dataTransfer.files); }}
-          >
-            <input
-              ref={fileRef}
-              type="file"
-              accept=".txt,.csv,text/plain"
-              multiple
-              style={{ position: "absolute", opacity: 0, width: 1, height: 1, pointerEvents: "none" }}
-              onChange={(e) => { onTxtFiles(e.target.files); e.target.value = ""; }}
-            />
-            <div className="drop-in" style={{ gap: 6, padding: 12 }}>
-              <div className="plus" style={{ width: 34, height: 34, fontSize: 20 }}>+</div>
-              <b style={{ fontSize: 14 }}>ลากไฟล์ .txt มาวาง หรือคลิกเพื่ออัปโหลด</b>
-              <span>รองรับหลายไฟล์ .txt พร้อมกัน (1 บรรทัดต่อ 1 ข้อความ)</span>
-            </div>
-          </label>
-          {(loadedFiles.length > 0 || n > 0) && (
+          {n > 0 && (
             <div className="thumbs-head">
               <span>
                 {n} บรรทัด
-                {loadedFiles.length > 0 && <> · จากไฟล์ {loadedFiles.map((fn, i) => <span key={i} className="tag-pill">{fn}</span>)}</>}
               </span>
-              <button type="button" className="link-btn" onClick={() => { setText(""); setLoadedFiles([]); setError(""); }}>
+              <button type="button" className="link-btn" onClick={() => { setText(""); setError(""); }}>
                 ล้างทั้งหมด
               </button>
             </div>

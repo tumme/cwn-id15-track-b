@@ -525,29 +525,6 @@ export default function ResultsPage() {
     load();
   }
 
-  async function onQuickTxtUpload(fileList) {
-    const arr = Array.from<File>(fileList || []);
-    if (!arr.length) return;
-    const texts: string[] = [];
-    for (const f of arr) {
-      const c = await f.text();
-      texts.push(...c.split(/\r?\n/).map((l) => l.trim()).filter(Boolean));
-    }
-    if (!texts.length) return;
-    setQuickSending(true);
-    try {
-      await fetch("/api/batches", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texts: texts.slice(0, 30), urgent: false }),
-      });
-      load();
-    } finally {
-      setQuickSending(false);
-      if (quickRef.current) quickRef.current.value = "";
-    }
-  }
-
   async function onQuickUpload(fileList) {
     const arr = Array.from<File>(fileList || []);
     if (!arr.length) return;
@@ -681,22 +658,8 @@ export default function ResultsPage() {
         <div className="quick-bar">
           {user?.role === "staff" && (PID === 2 || PID === 5) && (
             <>
-              <input
-                ref={quickRef}
-                type="file"
-                accept=".txt,.csv,text/plain"
-                multiple
-                hidden
-                onChange={(e) => onQuickTxtUpload(e.target.files)}
-              />
-              <button
-                type="button"
-                className="pill"
-                disabled={quickSending}
-                onClick={() => quickRef.current?.click()}
-              >
-                {quickSending ? "กำลังส่ง…" : "+ ส่งไฟล์ .txt เพิ่มทันที"}
-              </button>
+              {/* problem 2 accepts pasted text only, no files (G2) */}
+              <a className="pill" href="/submit">+ วางข้อความเพิ่ม</a>
             </>
           )}
           {user?.role === "staff" && PID !== 2 && PID !== 5 && (
