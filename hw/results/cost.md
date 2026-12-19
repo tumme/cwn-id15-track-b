@@ -1,10 +1,27 @@
-# Cost Summary — Track B · ข้อ 2 VoiceOfCustomer (`hw-15b-msa8j5`)
+# cost — Track B · ข้อ 2 VoiceOfCustomer (`hw-15b-msa8j5`)
 
-> **หมายเหตุ:** รันบน **Modal** (`2× NVIDIA L4`) ไม่ได้เช่า Vast.ai · กรุณากรอกยอดเงิน USD จริงจากหน้า Billing ของ Modal (https://modal.com/settings/tumme/usage) ก่อนส่งงาน · ตอนนี้ทุกแอปถูกสั่ง `stop` แล้ว (`0 tasks`)
+- **แพลตฟอร์ม:** Modal · GPU `A10G:2` (2 × NVIDIA A10G)
+- **ไม่ได้เช่า Vast.ai** จึงไม่มี `vast_billing.csv` · ใช้รายงานบิลของ Modal แทน
+- **ที่มาของตัวเลข:** `modal billing report --start 2026-12-17 --end 2026-12-20 -r h --show-resources --json` ดึงเมื่อ 2026-12-19 · แถวดิบของข้อนี้อยู่ใน [`modal_billing.csv`](modal_billing.csv) (60 แถว)
+- เวลาเป็น UTC ตามช่วงชั่วโมงที่ Modal คิดเงิน
 
-| App / Container ID | ป้ายเครื่อง | รุ่น GPU | เริ่ม (UTC) | จบ (UTC) | ระยะเวลา | สถานะ | ยอดรวม (USD) |
-|---|---|---|---|---|---:|---|---:|
-| `ap-VjiTnUPBnxdEsOuKDYnRiv` (`train` 2-ep, หยุดเพื่อกัน timeout) | `hw-15b-msa8j5` | 2× NVIDIA L4 | `2026-12-18 03:24Z` | `2026-12-18 03:31Z` | ~7 min | stopped | `<ตรวจจาก Modal Billing>` |
-| `ap-0QVfqtu9utPubaNYFMtiD2` (`train` 1-ep, หลุดตอนเครื่อง sleep) | `hw-15b-msa8j5` | 2× NVIDIA L4 | `2026-12-18 03:31Z` | `2026-12-18 03:56Z` | ~25 min | stopped | `<ตรวจจาก Modal Billing>` |
-| `ap-lN1XJwrGxINPVjVlolbUgn` / `fc-01MA3RGSXRX2WV7DD8DSZ2Y9GY` (`train` 1-ep spawn, สำเร็จ) | `hw-15b-msa8j5` | 2× NVIDIA L4 | `2026-12-18 05:02Z` | `2026-12-18 05:51Z` | ~49 min | stopped | `<ตรวจจาก Modal Billing>` |
-| `ap-QcpqsXzP8UH9H4O4HyBqLM` / `ta-01MA3W40VTB2C2EVRFCX22SWHR` (`serve`) | `hw-15b-msa8j5` | 2× NVIDIA L4 | `2026-12-18 06:02Z` | `2026-12-18 06:29Z` | ~27 min | stopped | `<ตรวจจาก Modal Billing>` |
+| App ID | ชั่วโมงที่คิดเงิน (UTC) | A10G | CPU | Memory | Network | รวม (USD) | ใช้ทำอะไร |
+|---|---|---:|---:|---:|---:|---:|---|
+| `ap-7hyj6hEJcxaXTU0ONMP6Ru` | 2026-12-18 17:00 | 0.0000 | 0.0038 | 0.0001 | 0.0001 | 0.0040 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-FwgJYj8Pfe9oVp68jLIXa5` | 2026-12-18 17:00 | 0.0000 | 0.0089 | 0.0003 | 0.0005 | 0.0097 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-S1PWk1JTldYzvKnMLAGE4H` | 2026-12-18 18:00 | 0.9824 | 0.3755 | 0.2540 | 0.0001 | 1.6121 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-U1lRTR72hb3Fzb37VS4uKz` | 2026-12-18 18:00 | 0.6415 | 0.2452 | 0.1659 | 0.0000 | 1.0526 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-twyJGEbtJdfmAxA1negF5D` | 2026-12-18 18:00 | 0.0330 | 0.0126 | 0.0085 | 0.0111 | 0.0652 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-4GpxQWy30eSJuvFTUyWud7` | 2026-12-18 19:00 | 0.7975 | 0.3048 | 0.2062 | 0.0000 | 1.3086 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-egOKrOLKwblVuWXuMOJ3WF` | 2026-12-18 19:00 | 0.0011 | 0.0004 | 0.0003 | 0.0000 | 0.0018 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-pwlKSNnAUlkDdVyqAjAUHt` | 2026-12-18 19:00 – 20:59 | 0.1243 | 0.0475 | 0.0321 | 0.0000 | 0.2040 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-JNN3TBFEXn8Y0vRGz1Jpde` | 2026-12-18 20:00 – 21:59 | 2.4718 | 0.9448 | 0.6392 | 0.0003 | 4.0560 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-mRR9mnZ8P7nITdmZBCEyXJ` | 2026-12-18 21:00 | 1.0967 | 0.4192 | 0.2836 | 0.0002 | 1.7996 | รอบทดลองหรือรอบที่ล้ม |
+| `ap-Sw8NnJiKiHu0RsSMD73dpl` | 2026-12-19 02:00 – 03:59 | 1.8360 | 0.7018 | 0.4748 | 0.0002 | 3.0127 | **รอบที่ส่ง ส่วนที่ 1 (b8)** · train · eval (หยุดเพราะ Modal ปิด workspace ระหว่าง load) |
+| `ap-2h51hWr5Df2hBmrzHnVQlS` | 2026-12-19 03:00 – 04:59 | 1.2727 | 0.4865 | 0.3291 | 0.0001 | 2.0883 | **รอบที่ส่ง ส่วนที่ 2 (b9, `--resume`)** · serve · load · failover |
+| **รวม** | | | | | | **15.2147** | |
+
+- **ค่าใช้จ่ายของรอบที่ส่ง:** 5.1010 USD
+- **ค่าใช้จ่ายรวมทุกรอบของข้อนี้ใน workspace นี้:** 15.2147 USD (เท่ากับผลรวมของ `modal_billing.csv`)
+- **ที่ไม่รวมในตาราง:** รอบ L4 ช่วงแรก (18 ธ.ค.) รันใน workspace เดิมก่อนเปลี่ยน API key รายงานบิลของ workspace นี้จึงไม่เห็น · ถ้าต้องการให้ครบต้อง export จากหน้า Billing ของ workspace เดิม
+- **ปิดเครื่อง:** ทุก app ของข้อนี้อยู่ในสถานะ `stopped` และไม่มี task ค้าง (ตรวจด้วย `modal app list`)

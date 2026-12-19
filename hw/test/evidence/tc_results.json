@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:3432",
-  "ran_utc": "2026-12-19T03:15:14.978Z",
+  "ran_utc": "2026-12-19T04:31:29.785Z",
   "results": [
     {
       "id": "TC-01",
@@ -11,9 +11,9 @@
       "error": null,
       "secs": 4.1,
       "gif": "evidence/gif/TC-01-v1-login-submit-ok.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.53
+      "mb": 0.6
     },
     {
       "id": "TC-02",
@@ -22,11 +22,11 @@
       "actual": "WARN",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-02-r1-neg79.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.56
+      "mb": 0.63
     },
     {
       "id": "TC-03",
@@ -35,11 +35,11 @@
       "actual": "ALERT",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 4,
       "gif": "evidence/gif/TC-03-r1-neg80.gif",
-      "gif_s": 3.84,
+      "gif_s": 4,
       "speed": 1,
-      "mb": 0.54
+      "mb": 0.59
     },
     {
       "id": "TC-04",
@@ -48,11 +48,11 @@
       "actual": "ALERT",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-04-r1-neg81.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.56
+      "mb": 0.58
     },
     {
       "id": "TC-05",
@@ -61,11 +61,11 @@
       "actual": "WARN",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 4,
       "gif": "evidence/gif/TC-05-r2-q10.gif",
-      "gif_s": 3.76,
+      "gif_s": 4,
       "speed": 1,
-      "mb": 0.56
+      "mb": 0.53
     },
     {
       "id": "TC-06",
@@ -74,11 +74,11 @@
       "actual": "WARN",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-06-r2-q99.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.88,
       "speed": 1,
-      "mb": 0.54
+      "mb": 0.53
     },
     {
       "id": "TC-07",
@@ -87,11 +87,11 @@
       "actual": "WARN",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-07-r3-pos49.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.92,
       "speed": 1,
-      "mb": 0.54
+      "mb": 0.56
     },
     {
       "id": "TC-08",
@@ -100,11 +100,11 @@
       "actual": "OK",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 4,
       "gif": "evidence/gif/TC-08-r3-pos50.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.52
+      "mb": 0.56
     },
     {
       "id": "TC-09",
@@ -113,11 +113,11 @@
       "actual": "WARN",
       "pass": true,
       "error": null,
-      "secs": 3.9,
+      "secs": 4,
       "gif": "evidence/gif/TC-09-r3-neu49.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.6
+      "mb": 0.57
     },
     {
       "id": "TC-10",
@@ -126,11 +126,11 @@
       "actual": "OK",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-10-r3-neu50.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.92,
       "speed": 1,
-      "mb": 0.57
+      "mb": 0.56
     },
     {
       "id": "TC-11",
@@ -139,11 +139,11 @@
       "actual": "INVALID",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-11-r4-len2.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.52
+      "mb": 0.5
     },
     {
       "id": "TC-12",
@@ -152,11 +152,11 @@
       "actual": "OK",
       "pass": true,
       "error": null,
-      "secs": 3.9,
+      "secs": 4,
       "gif": "evidence/gif/TC-12-r4-len3.gif",
-      "gif_s": 3.84,
+      "gif_s": 4,
       "speed": 1,
-      "mb": 0.54
+      "mb": 0.55
     },
     {
       "id": "TC-13",
@@ -165,11 +165,11 @@
       "actual": "OK",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-13-r4-len4.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.56
+      "mb": 0.53
     },
     {
       "id": "TC-14",
@@ -178,11 +178,11 @@
       "actual": "OK",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-14-g2-len500-prefix.gif",
-      "gif_s": 3.84,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.62
+      "mb": 0.64
     },
     {
       "id": "TC-15",
@@ -191,11 +191,11 @@
       "actual": "400",
       "pass": true,
       "error": null,
-      "secs": 3.5,
+      "secs": 3.6,
       "gif": "evidence/gif/TC-15-g2-len501.gif",
-      "gif_s": 4.56,
+      "gif_s": 4.64,
       "speed": 1,
-      "mb": 0.61
+      "mb": 0.56
     },
     {
       "id": "TC-16",
@@ -204,11 +204,11 @@
       "actual": "INVALID",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 4,
       "gif": "evidence/gif/TC-16-r4-label-xx.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.55
+      "mb": 0.59
     },
     {
       "id": "TC-17",
@@ -217,11 +217,11 @@
       "actual": "INVALID",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 4,
       "gif": "evidence/gif/TC-17-g7-invalid-over-alert.gif",
-      "gif_s": 3.84,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.55
+      "mb": 0.56
     },
     {
       "id": "TC-18",
@@ -230,11 +230,11 @@
       "actual": "INVALID",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-18-g7-invalid-over-warn.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.57
+      "mb": 0.56
     },
     {
       "id": "TC-19",
@@ -243,11 +243,11 @@
       "actual": "400",
       "pass": true,
       "error": null,
-      "secs": 3.5,
+      "secs": 3.6,
       "gif": "evidence/gif/TC-19-g1-batch-0.gif",
-      "gif_s": 4.68,
+      "gif_s": 4.76,
       "speed": 1,
-      "mb": 0.47
+      "mb": 0.41
     },
     {
       "id": "TC-20",
@@ -256,11 +256,11 @@
       "actual": "201",
       "pass": true,
       "error": null,
-      "secs": 5.9,
+      "secs": 6,
       "gif": "evidence/gif/TC-20-g1-batch-30.gif",
-      "gif_s": 5.52,
+      "gif_s": 5.56,
       "speed": 1,
-      "mb": 0.94
+      "mb": 0.87
     },
     {
       "id": "TC-21",
@@ -273,20 +273,20 @@
       "gif": "evidence/gif/TC-21-g1-batch-31.gif",
       "gif_s": 4.56,
       "speed": 1,
-      "mb": 0.59
+      "mb": 0.53
     },
     {
       "id": "TC-22",
       "rule": "G2",
-      "expected": "201",
-      "actual": "201",
+      "expected": "400",
+      "actual": "400",
       "pass": true,
       "error": null,
-      "secs": 3.8,
-      "gif": "evidence/gif/TC-22-g2-txt-upload.gif",
-      "gif_s": 3.8,
+      "secs": 5.5,
+      "gif": "evidence/gif/TC-22-g2-blank-line-no-file.gif",
+      "gif_s": 5.88,
       "speed": 1,
-      "mb": 0.57
+      "mb": 0.62
     },
     {
       "id": "TC-23",
@@ -299,7 +299,7 @@
       "gif": "evidence/gif/TC-23-g3-urgent-5.gif",
       "gif_s": 3.88,
       "speed": 1,
-      "mb": 0.65
+      "mb": 0.66
     },
     {
       "id": "TC-24",
@@ -308,11 +308,11 @@
       "actual": "400",
       "pass": true,
       "error": null,
-      "secs": 3.4,
+      "secs": 4.1,
       "gif": "evidence/gif/TC-24-g3-urgent-6.gif",
-      "gif_s": 4.56,
+      "gif_s": 5.16,
       "speed": 1,
-      "mb": 0.58
+      "mb": 0.56
     },
     {
       "id": "TC-25",
@@ -321,11 +321,11 @@
       "actual": "4:1 (UUUUNUUUUNUUNNNNNNNN)",
       "pass": true,
       "error": null,
-      "secs": 9.5,
+      "secs": 10.8,
       "gif": "evidence/gif/TC-25-g4-urgent-4to1.gif",
-      "gif_s": 9.6,
+      "gif_s": 10.76,
       "speed": 1,
-      "mb": 1.79
+      "mb": 1.84
     },
     {
       "id": "TC-26",
@@ -334,11 +334,11 @@
       "actual": "Isolated",
       "pass": true,
       "error": null,
-      "secs": 7.2,
+      "secs": 7.4,
       "gif": "evidence/gif/TC-26-g12-unit-isolation.gif",
-      "gif_s": 7.92,
+      "gif_s": 8.12,
       "speed": 1,
-      "mb": 0.94
+      "mb": 0.96
     },
     {
       "id": "TC-27",
@@ -347,11 +347,11 @@
       "actual": "200",
       "pass": true,
       "error": null,
-      "secs": 6.8,
+      "secs": 7,
       "gif": "evidence/gif/TC-27-g8-override-reason-10.gif",
-      "gif_s": 7.4,
+      "gif_s": 7.64,
       "speed": 1,
-      "mb": 0.93
+      "mb": 0.87
     },
     {
       "id": "TC-28",
@@ -360,11 +360,11 @@
       "actual": "400",
       "pass": true,
       "error": null,
-      "secs": 6.8,
+      "secs": 6.9,
       "gif": "evidence/gif/TC-28-g8-override-reason-9.gif",
-      "gif_s": 7.4,
+      "gif_s": 7.6,
       "speed": 1,
-      "mb": 0.86
+      "mb": 0.9
     },
     {
       "id": "TC-29",
@@ -373,11 +373,11 @@
       "actual": "Red + CSV",
       "pass": true,
       "error": null,
-      "secs": 6.4,
+      "secs": 6.7,
       "gif": "evidence/gif/TC-29-g10-report-red-csv.gif",
-      "gif_s": 7.44,
+      "gif_s": 7.68,
       "speed": 1,
-      "mb": 0.84
+      "mb": 0.86
     },
     {
       "id": "TC-30",
@@ -386,11 +386,11 @@
       "actual": "200/403",
       "pass": true,
       "error": null,
-      "secs": 7.4,
+      "secs": 7.6,
       "gif": "evidence/gif/TC-30-g12-telemetry-admin-only.gif",
-      "gif_s": 7.84,
+      "gif_s": 8.04,
       "speed": 1,
-      "mb": 1
+      "mb": 1.14
     },
     {
       "id": "TC-31",
@@ -399,11 +399,11 @@
       "actual": "OK",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 3.9,
       "gif": "evidence/gif/TC-31-r3-pos51.gif",
-      "gif_s": 3.8,
+      "gif_s": 3.96,
       "speed": 1,
-      "mb": 0.58
+      "mb": 0.53
     },
     {
       "id": "TC-32",
@@ -412,9 +412,9 @@
       "actual": "OK",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 4,
       "gif": "evidence/gif/TC-32-r3-neu51.gif",
-      "gif_s": 3.8,
+      "gif_s": 4,
       "speed": 1,
       "mb": 0.54
     },
@@ -425,11 +425,11 @@
       "actual": "OK",
       "pass": true,
       "error": null,
-      "secs": 3.8,
+      "secs": 4,
       "gif": "evidence/gif/TC-33-mock-no-lead-in.gif",
-      "gif_s": 3.8,
+      "gif_s": 4,
       "speed": 1,
-      "mb": 0.54
+      "mb": 0.5
     },
     {
       "id": "TC-34",
@@ -438,11 +438,11 @@
       "actual": "OK/3",
       "pass": true,
       "error": null,
-      "secs": 5.1,
+      "secs": 5.3,
       "gif": "evidence/gif/TC-34-g5-fail2-retry.gif",
-      "gif_s": 5.76,
+      "gif_s": 5.88,
       "speed": 1,
-      "mb": 0.67
+      "mb": 0.69
     },
     {
       "id": "TC-35",
@@ -451,11 +451,11 @@
       "actual": "ERROR/3",
       "pass": true,
       "error": null,
-      "secs": 5.1,
+      "secs": 5.4,
       "gif": "evidence/gif/TC-35-g5-poison-error.gif",
-      "gif_s": 5.76,
+      "gif_s": 6,
       "speed": 1,
-      "mb": 0.64
+      "mb": 0.66
     },
     {
       "id": "TC-36",
@@ -464,11 +464,11 @@
       "actual": "429/60 + urgent 201",
       "pass": true,
       "error": null,
-      "secs": 5.6,
+      "secs": 5.9,
       "gif": "evidence/gif/TC-36-g6-queue-cap-429.gif",
-      "gif_s": 6.2,
+      "gif_s": 6.28,
       "speed": 1,
-      "mb": 0.86
+      "mb": 0.9
     },
     {
       "id": "TC-37",
@@ -477,11 +477,11 @@
       "actual": "NA",
       "pass": true,
       "error": null,
-      "secs": 6.7,
+      "secs": 7,
       "gif": "evidence/gif/TC-37-g9-ok-rate-na.gif",
-      "gif_s": 7.44,
+      "gif_s": 7.72,
       "speed": 1,
-      "mb": 0.83
+      "mb": 0.87
     },
     {
       "id": "TC-38",
@@ -490,11 +490,11 @@
       "actual": "60.0 not red",
       "pass": true,
       "error": null,
-      "secs": 6.7,
+      "secs": 6.9,
       "gif": "evidence/gif/TC-38-g10-exact-60-not-red.gif",
-      "gif_s": 7.44,
+      "gif_s": 7.64,
       "speed": 1,
-      "mb": 0.89
+      "mb": 0.91
     },
     {
       "id": "TC-39",
@@ -503,11 +503,11 @@
       "actual": "stamp on 5 pages + health 200",
       "pass": true,
       "error": null,
-      "secs": 8.4,
+      "secs": 8.5,
       "gif": "evidence/gif/TC-39-fr13-build-stamp-health.gif",
-      "gif_s": 8.72,
+      "gif_s": 8.92,
       "speed": 1,
-      "mb": 1.07
+      "mb": 0.97
     },
     {
       "id": "TC-40",
@@ -516,11 +516,11 @@
       "actual": "real A10G metrics",
       "pass": true,
       "error": null,
-      "secs": 5.4,
+      "secs": 5.6,
       "gif": "evidence/gif/TC-40-fr16-compare-real-training.gif",
-      "gif_s": 6.68,
+      "gif_s": 6.8,
       "speed": 1,
-      "mb": 0.68
+      "mb": 0.78
     },
     {
       "id": "TC-41",
@@ -529,13 +529,13 @@
       "actual": "detected",
       "pass": true,
       "error": null,
-      "secs": 3.9,
+      "secs": 4.1,
       "gif": "evidence/gif/TC-41-fr15-bug-mode-detected.gif",
-      "gif_s": 3.8,
+      "gif_s": 4.04,
       "speed": 1,
-      "mb": 0.58,
+      "mb": 0.52,
       "web": "BUG_MODE=1"
     }
   ],
-  "bug_mode_ran_utc": "2026-12-19T03:15:25.667Z"
+  "bug_mode_ran_utc": "2026-12-19T04:31:43.641Z"
 }

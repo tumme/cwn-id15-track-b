@@ -26,7 +26,7 @@
 | TC-19 | G1 | Batch size 0 → 400 | `400` |
 | TC-20 | G1 | Batch size 30 (boundary) → 201 | `201` |
 | TC-21 | G1 | Batch size 31 (boundary) → 400 | `400` |
-| TC-22 | G2 | Upload .txt file multi-line split into items | `201` |
+| TC-22 | G2 | บรรทัดว่างแทรกกลางชุด 3 บรรทัด → ปฏิเสธทั้งชุด ไม่บันทึกแถวใด · หน้า `/submit` ไม่มีช่องอัปโหลดไฟล์ (โจทย์: "ไม่รับไฟล์") | `400` |
 | TC-23 | G3 | Urgent batch 5 texts (boundary) → 201 | `201` |
 | TC-24 | G3 | Urgent batch 6 texts (boundary) → 400 | `400` |
 | TC-25 | G4 | Urgent 4:1 scheduling fairness over normal queue (by `data-seq`) | `4:1` |
@@ -73,10 +73,10 @@
 | FR-02 RBAC | TC-26, TC-30 |
 | FR-03 การส่งชุดข้อความ | TC-14, TC-15, TC-19..TC-24 |
 | FR-04 Outbox และ Dispatcher | TC-25, TC-36 |
-| FR-05 การเรียกโมเดลและแปลงคำตอบ | TC-01..TC-18, TC-33 (ผ่าน mock) |
+| FR-05 การเรียกโมเดลและแปลงคำตอบ | TC-01..TC-14, TC-16..TC-18, TC-33 (ผ่าน mock) |
 | FR-06 การลองซ้ำ | TC-34, TC-35 |
-| FR-07 การคำนวณสถานะ | TC-02..TC-18, TC-31, TC-32 |
-| FR-08 หน้า /results | TC-01..TC-18 |
+| FR-07 การคำนวณสถานะ | TC-02..TC-14, TC-16..TC-18, TC-31, TC-32 |
+| FR-08 หน้า /results | TC-01..TC-14, TC-16..TC-18, TC-22 |
 | FR-09 การแก้สถานะ | TC-27, TC-28 |
 | FR-10 รายงานรายวัน | TC-29, TC-37, TC-38 |
 | FR-11 CSV | TC-29 |
@@ -91,6 +91,6 @@
 ส่งมอบได้เมื่อครบทุกข้อ
 
 1. Test Case ที่จัดเป็น "เว็บผิด" ที่ยังไม่ได้แก้ = 0 ข้อ
-2. Test Case ของกฎ R1–R4 (TC-02..TC-13, TC-16..TC-18, TC-31, TC-32) ผ่าน 100 %
+2. Test Case ของกฎ R1–R4 และ Test Case ขั้นต่ำ TC-MOCK-1 (TC-02..TC-13, TC-16..TC-18, TC-31..TC-33) ผ่าน 100 %
 3. Test Case ทั้งหมดผ่าน ≥ 95 % (≥ 39 จาก 41 ข้อ)
 4. ทุกข้อที่ไม่ผ่านถูกจัดเป็น เว็บผิด / แผนผิด / สคริปต์ผิด พร้อมแนวทางแก้

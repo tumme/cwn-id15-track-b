@@ -1,0 +1,61 @@
+object_id,description,interval_start_utc,resource,cost_usd
+ap-7hyj6hEJcxaXTU0ONMP6Ru,cwn-id15-track-b-pipeline,2026-12-18T17:00:00,CPU,0.00377065
+ap-7hyj6hEJcxaXTU0ONMP6Ru,cwn-id15-track-b-pipeline,2026-12-18T17:00:00,Memory,0.00008263
+ap-7hyj6hEJcxaXTU0ONMP6Ru,cwn-id15-track-b-pipeline,2026-12-18T17:00:00,Network Egress,0.00010864
+ap-FwgJYj8Pfe9oVp68jLIXa5,cwn-id15-track-b-pipeline,2026-12-18T17:00:00,CPU,0.00886783
+ap-FwgJYj8Pfe9oVp68jLIXa5,cwn-id15-track-b-pipeline,2026-12-18T17:00:00,Memory,0.00031406
+ap-FwgJYj8Pfe9oVp68jLIXa5,cwn-id15-track-b-pipeline,2026-12-18T17:00:00,Network Egress,0.00048738
+ap-S1PWk1JTldYzvKnMLAGE4H,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,A10G,0.98243291
+ap-S1PWk1JTldYzvKnMLAGE4H,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,CPU,0.37550769
+ap-S1PWk1JTldYzvKnMLAGE4H,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,Memory,0.25404326
+ap-S1PWk1JTldYzvKnMLAGE4H,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,Network Egress,0.00010563
+ap-U1lRTR72hb3Fzb37VS4uKz,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,A10G,0.64151998
+ap-U1lRTR72hb3Fzb37VS4uKz,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,CPU,0.24520319
+ap-U1lRTR72hb3Fzb37VS4uKz,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,Memory,0.16588799
+ap-U1lRTR72hb3Fzb37VS4uKz,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,Network Egress,0.00002925
+ap-twyJGEbtJdfmAxA1negF5D,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,A10G,0.03300018
+ap-twyJGEbtJdfmAxA1negF5D,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,CPU,0.01261340
+ap-twyJGEbtJdfmAxA1negF5D,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,Memory,0.00853338
+ap-twyJGEbtJdfmAxA1negF5D,cwn-id15-track-b-pipeline,2026-12-18T18:00:00,Network Egress,0.01109584
+ap-4GpxQWy30eSJuvFTUyWud7,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,A10G,0.79751284
+ap-4GpxQWy30eSJuvFTUyWud7,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,CPU,0.30482713
+ap-4GpxQWy30eSJuvFTUyWud7,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,Memory,0.20622554
+ap-4GpxQWy30eSJuvFTUyWud7,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,Network Egress,0.00002383
+ap-egOKrOLKwblVuWXuMOJ3WF,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,A10G,0.00110948
+ap-egOKrOLKwblVuWXuMOJ3WF,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,CPU,0.00042407
+ap-egOKrOLKwblVuWXuMOJ3WF,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,Memory,0.00028689
+ap-pwlKSNnAUlkDdVyqAjAUHt,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,A10G,0.02640024
+ap-pwlKSNnAUlkDdVyqAjAUHt,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,CPU,0.01009076
+ap-pwlKSNnAUlkDdVyqAjAUHt,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,Memory,0.00682673
+ap-pwlKSNnAUlkDdVyqAjAUHt,cwn-id15-track-b-pipeline,2026-12-18T19:00:00,Network Egress,0.00000161
+ap-JNN3TBFEXn8Y0vRGz1Jpde,cwn-id15-track-b-pipeline,2026-12-18T20:00:00,A10G,1.84910009
+ap-JNN3TBFEXn8Y0vRGz1Jpde,cwn-id15-track-b-pipeline,2026-12-18T20:00:00,CPU,0.70676715
+ap-JNN3TBFEXn8Y0vRGz1Jpde,cwn-id15-track-b-pipeline,2026-12-18T20:00:00,Memory,0.47815113
+ap-JNN3TBFEXn8Y0vRGz1Jpde,cwn-id15-track-b-pipeline,2026-12-18T20:00:00,Network Egress,0.00022262
+ap-pwlKSNnAUlkDdVyqAjAUHt,cwn-id15-track-b-pipeline,2026-12-18T20:00:00,A10G,0.09792767
+ap-pwlKSNnAUlkDdVyqAjAUHt,cwn-id15-track-b-pipeline,2026-12-18T20:00:00,CPU,0.03743013
+ap-pwlKSNnAUlkDdVyqAjAUHt,cwn-id15-track-b-pipeline,2026-12-18T20:00:00,Memory,0.02532271
+ap-pwlKSNnAUlkDdVyqAjAUHt,cwn-id15-track-b-pipeline,2026-12-18T20:00:00,Network Egress,0E-8
+ap-JNN3TBFEXn8Y0vRGz1Jpde,cwn-id15-track-b-pipeline,2026-12-18T21:00:00,A10G,0.62270368
+ap-JNN3TBFEXn8Y0vRGz1Jpde,cwn-id15-track-b-pipeline,2026-12-18T21:00:00,CPU,0.23801118
+ap-JNN3TBFEXn8Y0vRGz1Jpde,cwn-id15-track-b-pipeline,2026-12-18T21:00:00,Memory,0.16102237
+ap-JNN3TBFEXn8Y0vRGz1Jpde,cwn-id15-track-b-pipeline,2026-12-18T21:00:00,Network Egress,0.00004409
+ap-mRR9mnZ8P7nITdmZBCEyXJ,cwn-id15-track-b-pipeline,2026-12-18T21:00:00,A10G,1.09670035
+ap-mRR9mnZ8P7nITdmZBCEyXJ,cwn-id15-track-b-pipeline,2026-12-18T21:00:00,CPU,0.41918324
+ap-mRR9mnZ8P7nITdmZBCEyXJ,cwn-id15-track-b-pipeline,2026-12-18T21:00:00,Memory,0.28359120
+ap-mRR9mnZ8P7nITdmZBCEyXJ,cwn-id15-track-b-pipeline,2026-12-18T21:00:00,Network Egress,0.00017400
+ap-Sw8NnJiKiHu0RsSMD73dpl,cwn-id15-track-b-pipeline,2026-12-19T02:00:00,A10G,1.71828409
+ap-Sw8NnJiKiHu0RsSMD73dpl,cwn-id15-track-b-pipeline,2026-12-19T02:00:00,CPU,0.65676636
+ap-Sw8NnJiKiHu0RsSMD73dpl,cwn-id15-track-b-pipeline,2026-12-19T02:00:00,Memory,0.44432397
+ap-Sw8NnJiKiHu0RsSMD73dpl,cwn-id15-track-b-pipeline,2026-12-19T02:00:00,Network Egress,0.00022554
+ap-2h51hWr5Df2hBmrzHnVQlS,cwn-id15-track-b-pipeline,2026-12-19T03:00:00,A10G,1.00429996
+ap-2h51hWr5Df2hBmrzHnVQlS,cwn-id15-track-b-pipeline,2026-12-19T03:00:00,CPU,0.38386576
+ap-2h51hWr5Df2hBmrzHnVQlS,cwn-id15-track-b-pipeline,2026-12-19T03:00:00,Memory,0.25969777
+ap-2h51hWr5Df2hBmrzHnVQlS,cwn-id15-track-b-pipeline,2026-12-19T03:00:00,Network Egress,0.00002815
+ap-Sw8NnJiKiHu0RsSMD73dpl,cwn-id15-track-b-pipeline,2026-12-19T03:00:00,A10G,0.11770050
+ap-Sw8NnJiKiHu0RsSMD73dpl,cwn-id15-track-b-pipeline,2026-12-19T03:00:00,CPU,0.04498775
+ap-Sw8NnJiKiHu0RsSMD73dpl,cwn-id15-track-b-pipeline,2026-12-19T03:00:00,Memory,0.03043568
+ap-2h51hWr5Df2hBmrzHnVQlS,cwn-id15-track-b-pipeline,2026-12-19T04:00:00,A10G,0.26839998
+ap-2h51hWr5Df2hBmrzHnVQlS,cwn-id15-track-b-pipeline,2026-12-19T04:00:00,CPU,0.10258844
+ap-2h51hWr5Df2hBmrzHnVQlS,cwn-id15-track-b-pipeline,2026-12-19T04:00:00,Memory,0.06940444
+ap-2h51hWr5Df2hBmrzHnVQlS,cwn-id15-track-b-pipeline,2026-12-19T04:00:00,Network Egress,0.00003320

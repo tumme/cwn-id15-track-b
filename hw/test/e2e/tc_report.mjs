@@ -51,10 +51,9 @@ async function logout(page) {
 
 const P = (s) => `[[pos:90]] ${s}`;
 // Submit text lines through the UI textarea (or a .txt file); returns HTTP status of POST /api/batches or "client-blocked".
-async function submit(page, lines, urgent = false, txtFile = null) {
+async function submit(page, lines, urgent = false) {
   await page.goto(`${BASE}/submit`, { waitUntil: "networkidle" });
-  if (txtFile) await page.locator('input[type="file"]').setInputFiles(txtFile);
-  else await page.getByTestId("submit-text").fill(lines.join("\n"));
+  await page.getByTestId("submit-text").fill(lines.join("\n"));
   if (urgent) await page.getByTestId("submit-urgent").check();
   await page.waitForTimeout(500);
   const resp = page.waitForResponse((r) => r.url().endsWith("/api/batches") && r.request().method() === "POST", { timeout: 15000 }).catch(() => null);
@@ -141,13 +140,17 @@ const CASES = [
     return String(s);
   }],
   ["TC-21", "g1-batch-31", "G1", "400", async (page) => { await login(page, "staff1"); return String(await submit(page, many(31, "b"))); }],
-  ["TC-22", "g2-txt-upload", "G2", "201", async (page) => {
+  ["TC-22", "g2-blank-line-no-file", "G2", "400", async (page) => {
     await login(page, "staff1");
-    const lines = ["[[pos:90]] ของดีมาก", "[[neg:85]] ส่งช้ามาก", "[[q:70]] มีไซส์ L ไหม"];
-    const s = await submit(page, null, false, { name: "reviews.txt", mimeType: "text/plain", buffer: Buffer.from(lines.join("\n")) });
-    if (s !== 201) return String(s);
-    const n = await (await rowsDone(page, 3)).count();
-    return n === 3 ? "201" : `201 but ${n} rows`;
+    await page.goto(`${BASE}/submit`, { waitUntil: "networkidle" });
+    const fileInputs = await page.locator('input[type="file"]').count();
+    if (fileInputs) return `file input present (${fileInputs})`;
+    const s = await submit(page, ["[[pos:90]] ของดีมาก", "", "[[neg:85]] ส่งช้ามาก"]);
+    if (s !== 400) return String(s);
+    await page.goto(`${BASE}/results`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
+    const n = await page.locator('[data-testid="result-row"]').count();
+    return n === 0 ? "400" : `400 but ${n} rows saved`;
   }],
   ["TC-23", "g3-urgent-5", "G3", "201", async (page) => { await login(page, "staff1"); return String(await submit(page, many(5, "u"), true)); }],
   ["TC-24", "g3-urgent-6", "G3", "400", async (page) => { await login(page, "staff1"); return String(await submit(page, many(6, "u"), true)); }],
