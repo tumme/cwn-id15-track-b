@@ -70,7 +70,7 @@ US-17 และ US-18 (คุณภาพโมเดล · SLO · Failover) ท
 | เรื่อง | สถานะ | ผลกระทบ |
 |---|---|---|
 | `results/cost.md` (E1a) | ใช้รายงานบิลของ Modal แทน `vast_billing.csv` · ไม่รวมรอบ L4 ช่วงแรกที่รันใน workspace เดิม | E1a |
-| ไฟล์ Vast.ai ใน `evidence-live` | ใช้ Modal แทน: มี `modal_instance_start/end.json` และ `instances_empty.txt` (จาก `modal app list`) · บิลอยู่ใน `results/modal_billing.csv` · วิดีโอย้อนตรวจ `vast_backcheck.mp4` ยังไม่มี | E1b · E1c |
+| ไฟล์ Vast.ai ใน `evidence-live` | ใช้ Modal แทน: มี `modal_instance_start/end.json` และ `instances_empty.txt` (จาก `modal app list`) · บิลอยู่ใน `results/modal_billing.csv` · วิดีโอย้อนตรวจ `evidence/live/modal_backcheck.mp4` (41 วินาที, 1280×720: หน้า Apps ไม่มี app ทำงาน + หน้า Usage & billing, เบลออีเมลและยอดเงิน) | E1b · E1c |
 | `agent-team/` (`board.md` · `state.json` · `ledger.jsonl`) | ไม่มี · งานไม่ได้รันผ่าน `agent-team` · `plan/REPORT.md` ใช้เวลาจาก git และ heartbeat กับ token จาก transcript ของ Claude Code แทน | B3b |
 | รอบ GPU 2 ช่วง | รอบ b8 เทรนและวัดผลเสร็จแล้ว แต่ Modal ปิด workspace ระหว่างวัด Serving · รอบ b9 ใช้ผลเทรน/วัดผลเดิมจาก volume แล้วทำ serve · load · failover ใหม่ทั้งหมด (`--resume`) · heartbeat ของ b9 ครอบคลุมทุกไฟล์ผล | แจ้งผู้สอน |
 | รายการที่ตอบผิดใน `COMPARE.md` (M4b) | ระบุ 5 `id` ตามเกณฑ์ใหม่ของ t0_kit (3–10 `id` ผิดจริง ≥ 80%) · เลือกจากการอ่านและสถิติป้ายของข้อความคล้ายกัน ไม่ได้เทียบเฉลยลับ | M4b |
