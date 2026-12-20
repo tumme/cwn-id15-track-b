@@ -1,0 +1,65 @@
+{
+  "tag": "hw-15b-msa8j5",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "method": "lora",
+  "seed": 2700152016,
+  "epochs": 1,
+  "batch_size": 32,
+  "per_device_batch_size": 8,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 0.0002,
+  "train_source_rows": 8000,
+  "train_effective_rows": 10208,
+  "train_effective_class_counts": {
+    "pos": 2871,
+    "neu": 4370,
+    "neg": 2007,
+    "q": 960
+  },
+  "oversample_multipliers": {
+    "pos": 2,
+    "neu": 1,
+    "neg": 1,
+    "q": 5
+  },
+  "optimizer_steps_per_epoch": 319,
+  "total_optimizer_steps": 319,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "lora_target": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "max_length": 640,
+  "truncated_rows": 0,
+  "gpus": 2,
+  "world_size": 2,
+  "gpu_names": [
+    "NVIDIA A10",
+    "NVIDIA A10"
+  ],
+  "warmup_steps": 10,
+  "lr_scheduler": "cosine",
+  "gradient_checkpointing": true,
+  "group_by_length": true,
+  "val_metric": "macro_f1 (PROBLEM §6) greedy max_new_tokens=16 on 800 val rows",
+  "selected_checkpoint": "checkpoint-319",
+  "selected_metric_raw": 0.5963223322207258,
+  "selected_val_loss": 0.08747510399504302,
+  "stop_reason": "completed",
+  "train_seconds": 590.961,
+  "prompt_sha256": "0c5472ef6ee2207046bf809c1ff4cfc99bea89cb680e3c9311ac838e8773d8bd",
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "peft": "0.18.0",
+    "numpy": "2.2.6"
+  }
+}

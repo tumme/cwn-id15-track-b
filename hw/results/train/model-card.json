@@ -1,0 +1,15 @@
+{
+  "tag": "hw-15b-msa8j5",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "train_seconds": 590.961,
+  "best_epoch": 1.0,
+  "selected_checkpoint": "checkpoint-319",
+  "selection": "validation macro_f1 descending, val_loss ascending, step ascending",
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "93e005ccd480e277a06d7ddc2411fa5df74a0d873ba16f36df39d923185dbbe0",
+      "bytes": 122382443
+    }
+  ]
+}
