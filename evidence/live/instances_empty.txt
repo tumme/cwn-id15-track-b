@@ -1,0 +1,11 @@
+checked_utc: 2026-12-20T02:19:53Z
+tag: hw-15b-msa8j5
+platform: Modal workspace tumme (no Vast.ai instances were rented)
+command: modal app list --json
+apps_listed: 2
+apps_running_or_with_tasks: 0
+apps_of_this_track_running: 0
+
+app_id	description	state	tasks	created_at	stopped_at
+ap-4hHFhaxdTCuH0Y7yowH7yT	sitegate-p07-15a	stopped	0	2026-12-20 08:16:19+07:00	2026-12-20 09:11:44+07:00
+ap-sLjlyGyv1RRpY4PUvVj8rA	p02-voc-hw-15b	stopped	0	2026-12-20 08:16:19+07:00	2026-12-20 09:07:49+07:00
