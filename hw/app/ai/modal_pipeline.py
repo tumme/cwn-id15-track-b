@@ -366,6 +366,8 @@ def _clone_and_start_recorder(results: Path) -> subprocess.Popen:
     env.update({"GIT_ASKPASS": str(askpass), "GIT_TERMINAL_PROMPT": "0"})
     _run(["git", "clone", "--branch", "evidence-live", "--single-branch",
           f"https://github.com/{REPO}.git", str(repo_dir)], env=env, timeout=300)
+    # The recorder pushes from this checkout without our env, so pin the askpass in repo config.
+    _run(["git", "-C", str(repo_dir), "config", "core.askPass", str(askpass)], env=env, timeout=30)
     hw_home = Path.home() / "hw"
     hw_home.mkdir(parents=True, exist_ok=True)
     results_link = hw_home / "results"
